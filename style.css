@@ -59,7 +59,7 @@
   --color-champagne-beige: #D5C4AE;     /* Exact Swatch #5 - Core Canvas Theme */
   --color-warm-stone: #D5C4AE;          /* Exact Swatch #5 */
   --color-warm-stone-light: #DFD0BE;    /* Soft internal card rule on #D5C4AE */
-  --color-warm-ivory: #D5C4AE;          /* Anchored directly to #D5C4AE as Base Canvas */
+  --color-warm-ivory: #FFFFFF;          /* Base canvas: clean white (was #D5C4AE beige; #D5C4AE lives on in the Gold palette) */
   --color-soft-offwhite: #E4D7C5;       /* Elevated card canvas with soft luminous warmth */
   --color-antique-white: #CDB9A0;       /* Richer contrast section / inset wells */
   --color-champagne-light: #EDE3D4;     /* Subtle interactive highlight / pill cards */
@@ -151,7 +151,7 @@
   --shadow-drawer: -6px 0 28px rgba(26, 18, 14, 0.12);
 
   /* Typography */
-  --font-serif: 'Cinzel', 'Cormorant Garamond', 'Lawrence', serif;
+  --font-serif: 'Cormorant Garamond', 'Cinzel', 'Lawrence', serif; /* refined mixed-case serif; Cinzel (all caps) stays as fallback */
   --font-display: 'Playfair Display', 'Cormorant Garamond', serif;
   --font-sans: 'Manrope', 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -7420,5 +7420,5 @@ body:has(.checkout-container), body:has(.lx-cart-page) { background: #FFFFFF; }
 .free-shipping-progress-box { background: var(--sv-mist) !important; border: 0 !important; color: #2E2A2C !important; }
 
 /* Inner pages (about, contact, FAQ, craft, policies): white GIVA-style palette by re-pointing the colour variables they already use */
-body[data-inner="1"] { background: #FFFFFF; }
-body[data-inner="1"] #app-view { --color-warm-ivory: #FFFFFF; --color-soft-offwhite: #FFFFFF; --color-champagne-light: var(--sv-mist); --color-warm-stone-light: var(--sv-mist); --color-deep-heritage-brown: var(--sv-wine); }
+:root { --color-soft-offwhite: #FFFFFF; --color-champagne-light: #E8E6EB; --color-warm-stone-light: #E8E6EB; } /* the whole site uses the white palette */
+body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
