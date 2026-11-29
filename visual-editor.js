@@ -85,7 +85,7 @@
     }
     .hj-img-edit-badge:hover {
       background: #C5A059;
-      color: #121212;
+      color: #1C1417;
     }
 
     /* Floating Luxury Toolbar */
@@ -150,7 +150,7 @@
     }
     .hj-btn-save {
       background: #C5A059;
-      color: #121212;
+      color: #1C1417;
     }
     .hj-btn-save:hover {
       background: #d4b068;
@@ -186,7 +186,7 @@
       padding: 1rem;
     }
     .hj-modal-box {
-      background: #121212;
+      background: #1C1417;
       border: 1px solid #C5A059;
       border-radius: 12px;
       max-width: 600px;

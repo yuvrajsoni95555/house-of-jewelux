@@ -98,7 +98,7 @@
   // houseofjewelux.com/?hjsize shows this screen's size, to copy into the Studio's canvas size (e.g. your own phone)
   if (new URLSearchParams(location.search).has('hjsize')) {
     const tag = document.createElement('div');
-    tag.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647;background:#121212;color:#FAFAFA;font:600 20px/1.4 system-ui,sans-serif;padding:18px 24px;border-radius:16px;text-align:center;pointer-events:none';
+    tag.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647;background:#1C1417;color:#FFF3F5;font:600 20px/1.4 system-ui,sans-serif;padding:18px 24px;border-radius:16px;text-align:center;pointer-events:none';
     const put = () => { tag.innerHTML = `Your screen<br><span style="font-size:34px">${document.documentElement.clientWidth} × ${window.innerHeight}</span><br><span style="font-size:13px;opacity:.75">Enter these in Design Studio → Width / Height</span>`; };
     put(); window.addEventListener('resize', put);
     document.addEventListener('DOMContentLoaded', () => document.body.appendChild(tag));
@@ -352,16 +352,16 @@
 
     return `
       <div class="product-card" data-product-id="${p.id}">
-        <div class="product-card-media" style="position: relative; width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #FFFFFF;">
+        <div class="product-card-media" style="position: relative; width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #FFF3F5;">
           <a href="/products/${p.handle || p.id}/" class="card-img-wrap" aria-label="${p.name}" style="display: block; position: relative; width: 100%; height: 100%; aspect-ratio: 1/1; overflow: hidden;">
             <img class="product-card-img main-img" src="${mainImg}" alt="${p.imageAlt || p.name}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/images/authentic_solitaire_ring.jpg';" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;" />
             <img class="product-card-img hover-img card-img-hover" src="${hoverImg}" alt="${p.hoverImageAlt || p.name + ' - Atelier Detail'}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/images/authentic_diamond_ring_macro.jpg';" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;" />
           </a>
-          <span class="card-badge" style="border-radius: 9999px; font-size: 0.72rem; padding: 0.25rem 0.7rem; background: rgba(255, 253, 246, 0.95); color: var(--color-espresso); font-weight: 700; border: 1px solid rgba(47,36,26,0.08);">${badgeText}</span>
+          <span class="card-badge" style="border-radius: 9999px; font-size: 0.72rem; padding: 0.25rem 0.7rem; background: #F3C3CF; color: #6A1E33; font-weight: 700; border: 1px solid #F3C3CF;">${badgeText}</span>
           <button class="card-wishlist-btn ${isWished ? 'active' : ''}" 
                   onclick="window.HJ.toggleWishlist('${p.id}', event)" 
                   aria-label="Save to Wishlist"
-                  style="border-radius: 50%; background: rgba(255,253,246,0.92);">
+                  style="border-radius: 50%; background: #FFFFFF; border: 1px solid #F3C3CF;">
             <svg viewBox="0 0 24 24" fill="${isWished ? 'var(--color-royal-lac)' : 'none'}" stroke="currentColor" stroke-width="1.3">
               <path d="M12 20.5L3.8 12.3C1.8 10.3 1.8 7.1 3.8 5.1C5.8 3.1 9 3.1 11 5.1L12 6.1L13 5.1C15 3.1 18.2 3.1 20.2 5.1C22.2 7.1 22.2 10.3 20.2 12.3L12 20.5Z"></path>
             </svg>
@@ -398,7 +398,7 @@
     container.innerHTML = `
       <!-- A. PREMIUM HERO SECTION (CINEMATIC ODYSSEY) -->
       <section class="hero-slider" id="hero-slider">
-        <div class="hero-slide active" style="background: linear-gradient(135deg, #FFFFFF 0%, #FFF5F7 50%, #F8F9FA 100%); min-height: 75vh; display: flex; align-items: center; justify-content: center; position: relative;">
+        <div class="hero-slide active" style="background: linear-gradient(135deg, #FFFFFF 0%, #FFF3F5 50%, #FFF3F5 100%); min-height: 75vh; display: flex; align-items: center; justify-content: center; position: relative;">
           <div class="scene-content-center" style="text-align: center; max-width: 800px; padding: 2rem; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 3.5rem;">
             <div class="hero-brand-center-lockup">
               <picture>
@@ -478,13 +478,13 @@
       <section class="material-pillars-section">
         <div class="container">
           <div class="section-header" style="text-align: center; margin-bottom: 2.75rem;">
-            <div class="section-pretitle" style="letter-spacing: 0.28em; font-size: 0.74rem; text-transform: uppercase; color: #D45B74; margin-bottom: 0.75rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.85rem;">
-              <span style="height: 1px; width: 45px; background: rgba(233, 112, 138, 0.45); display: inline-block;"></span>
+            <div class="section-pretitle" style="letter-spacing: 0.28em; font-size: 0.74rem; text-transform: uppercase; color: #6A1E33; margin-bottom: 0.75rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.85rem;">
+              <span style="height: 1px; width: 45px; background: rgba(197, 107, 130, 0.45); display: inline-block;"></span>
               <span>HOUSE OF JEWELUX</span>
-              <span style="height: 1px; width: 45px; background: rgba(233, 112, 138, 0.45); display: inline-block;"></span>
+              <span style="height: 1px; width: 45px; background: rgba(197, 107, 130, 0.45); display: inline-block;"></span>
             </div>
-            <h2 class="section-title" style="font-family: var(--font-serif); font-size: clamp(1.4rem, 3.8vw, 2.35rem); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 0.85rem; color: #121212; font-weight: 500; line-height: 1.25; padding: 0 0.5rem;">THE THREE PILLARS OF PRECIOUS ADORNMENT</h2>
-            <p style="max-width: 760px; margin: 0 auto; font-family: var(--font-serif); font-style: italic; font-size: clamp(0.95rem, 1.3vw, 1.1rem); color: #212529; line-height: 1.6; letter-spacing: 0.01em;">
+            <h2 class="section-title" style="font-family: var(--font-serif); font-size: clamp(1.4rem, 3.8vw, 2.35rem); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 0.85rem; color: #1C1417; font-weight: 500; line-height: 1.25; padding: 0 0.5rem;">THE THREE PILLARS OF PRECIOUS ADORNMENT</h2>
+            <p style="max-width: 760px; margin: 0 auto; font-family: var(--font-serif); font-style: italic; font-size: clamp(0.95rem, 1.3vw, 1.1rem); color: #6A1E33; line-height: 1.6; letter-spacing: 0.01em;">
               House of Jewelux operates across gold, silver, diamond and precious gemstone jewellery — uniting Jaipur ancestral benchcraft with contemporary global luxury aesthetics.
             </p>
           </div>
@@ -499,9 +499,9 @@
               <div class="material-pillar-body">
                 <div class="material-pillar-title">
                   <span>Heritage Craftsmanship</span>
-                  <span style="font-size: 1.1rem; color: #E9708A;">✦</span>
+                  <span style="font-size: 1.1rem; color: #C56B82;">✦</span>
                 </div>
-                <div style="font-family: var(--font-serif); font-style: italic; color: #E9708A; font-size: 0.95rem; margin-bottom: 0.65rem; font-weight: 500;">
+                <div style="font-family: var(--font-serif); font-style: italic; color: #C56B82; font-size: 0.95rem; margin-bottom: 0.65rem; font-weight: 500;">
                   "Rooted in tradition, refined through artistry."
                 </div>
                 <div class="material-pillar-desc">
@@ -523,9 +523,9 @@
               <div class="material-pillar-body">
                 <div class="material-pillar-title">
                   <span>Timeless Elegance</span>
-                  <span style="font-size: 1.1rem; color: #E9708A;">✦</span>
+                  <span style="font-size: 1.1rem; color: #C56B82;">✦</span>
                 </div>
-                <div style="font-family: var(--font-serif); font-style: italic; color: #E9708A; font-size: 0.95rem; margin-bottom: 0.65rem; font-weight: 500;">
+                <div style="font-family: var(--font-serif); font-style: italic; color: #C56B82; font-size: 0.95rem; margin-bottom: 0.65rem; font-weight: 500;">
                   "Designed to captivate, made to last."
                 </div>
                 <div class="material-pillar-desc">
@@ -547,9 +547,9 @@
               <div class="material-pillar-body">
                 <div class="material-pillar-title">
                   <span>Contemporary Indian Luxury</span>
-                  <span style="font-size: 1.1rem; color: #E9708A;">✦</span>
+                  <span style="font-size: 1.1rem; color: #C56B82;">✦</span>
                 </div>
-                <div style="font-family: var(--font-serif); font-style: italic; color: #E9708A; font-size: 0.95rem; margin-bottom: 0.65rem; font-weight: 500;">
+                <div style="font-family: var(--font-serif); font-style: italic; color: #C56B82; font-size: 0.95rem; margin-bottom: 0.65rem; font-weight: 500;">
                   "Indian soul, international elegance."
                 </div>
                 <div class="material-pillar-desc">
@@ -656,8 +656,8 @@
       <section class="client-reviews-section" style="padding: 5rem 0; background: var(--color-warm-ivory); border-top: 1px solid var(--color-warm-stone); overflow: hidden;">
         <div class="container">
           <div style="text-align: center; margin-bottom: 2.75rem;">
-            <span class="hero-badge-pill" style="display: inline-block; margin-bottom: 0.75rem; border-color: #E9708A; color: #495057; background: rgba(233, 112, 138, 0.08); font-weight: 600;">Client Commendations</span>
-            <h2 class="section-title" style="color: #121212;">Client Reviews</h2>
+            <span class="hero-badge-pill" style="display: inline-block; margin-bottom: 0.75rem; border-color: #C56B82; color: #495057; background: rgba(197, 107, 130, 0.08); font-weight: 600;">Client Commendations</span>
+            <h2 class="section-title" style="color: #1C1417;">Client Reviews</h2>
             <div class="section-divider"><span class="section-divider-gem"></span></div>
             <p style="max-width: 650px; margin: 0.75rem auto 0; font-size: 0.88rem; color: var(--color-stone-muted); font-family: var(--font-serif); font-style: italic;">
               Reflections of connoisseurs and collectors who have commissioned heirlooms from our Jaipur atelier.
@@ -761,28 +761,28 @@
         <div class="container">
           <div class="appointment-banner-grid">
             <div>
-              <span class="hero-badge-pill" style="border-color: #E9708A; color: #495057; background: rgba(233, 112, 138, 0.1); font-weight: 600;">Atelier Experience</span>
-              <h2 style="font-family: var(--font-serif); font-size: 2.5rem; margin: 0.85rem 0 1rem; color: #121212; line-height: 1.25; font-weight: 500;">
+              <span class="hero-badge-pill" style="border-color: #C56B82; color: #495057; background: rgba(197, 107, 130, 0.1); font-weight: 600;">Atelier Experience</span>
+              <h2 style="font-family: var(--font-serif); font-size: 2.5rem; margin: 0.85rem 0 1rem; color: #1C1417; line-height: 1.25; font-weight: 500;">
                 Book a Private Atelier Consultation
               </h2>
-              <p style="color: #212529; font-size: 0.98rem; line-height: 1.75; margin-bottom: 1.75rem; max-width: 540px;">
+              <p style="color: #6A1E33; font-size: 0.98rem; line-height: 1.75; margin-bottom: 1.75rem; max-width: 540px;">
                 Connect with our master artisans in Jaipur or via encrypted video concierge. Our senior goldsmiths will guide you through custom diamond sizing, bridal curations, and bespoke jewellery commissions.
               </p>
               <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2.25rem;">
-                <div style="display: flex; align-items: center; gap: 0.85rem; font-size: 0.92rem; color: #121212; font-weight: 500;">
-                  <span style="color: #E9708A; font-size: 1rem;">✦</span>
+                <div style="display: flex; align-items: center; gap: 0.85rem; font-size: 0.92rem; color: #1C1417; font-weight: 500;">
+                  <span style="color: #C56B82; font-size: 1rem;">✦</span>
                   <span>Personal 1-on-1 session with Master Goldsmith Yuvraj Soni</span>
                 </div>
-                <div style="display: flex; align-items: center; gap: 0.85rem; font-size: 0.92rem; color: #121212; font-weight: 500;">
-                  <span style="color: #E9708A; font-size: 1rem;">✦</span>
+                <div style="display: flex; align-items: center; gap: 0.85rem; font-size: 0.92rem; color: #1C1417; font-weight: 500;">
+                  <span style="color: #C56B82; font-size: 1rem;">✦</span>
                   <span>Hands-on gemological inspection of uncut Polki & VVS1 solitaires</span>
                 </div>
-                <div style="display: flex; align-items: center; gap: 0.85rem; font-size: 0.92rem; color: #121212; font-weight: 500;">
-                  <span style="color: #E9708A; font-size: 1rem;">✦</span>
+                <div style="display: flex; align-items: center; gap: 0.85rem; font-size: 0.92rem; color: #1C1417; font-weight: 500;">
+                  <span style="color: #C56B82; font-size: 1rem;">✦</span>
                   <span>Complimentary ring sizing & bespoke gouache sketch rendering</span>
                 </div>
               </div>
-              <a href="https://wa.me/916377061020?text=Hello%20House%20of%20Jewelux,%20I%20would%20like%20to%20schedule%20a%20private%20atelier%20consultation." target="_blank" class="btn-outline" style="border: 1.5px solid #121212; color: #121212; font-weight: 600; padding: 0.85rem 1.8rem; background: transparent;">
+              <a href="https://wa.me/916377061020?text=Hello%20House%20of%20Jewelux,%20I%20would%20like%20to%20schedule%20a%20private%20atelier%20consultation." target="_blank" class="btn-outline" style="border: 1.5px solid #1C1417; color: #1C1417; font-weight: 600; padding: 0.85rem 1.8rem; background: transparent;">
                 Instant WhatsApp Concierge (+91 63770 61020)
               </a>
             </div>
@@ -814,7 +814,7 @@
                     <option>Bespoke Bridal Suite Consultation</option>
                   </select>
                 </div>
-                <div style="background: rgba(233, 112, 138, 0.08); border: 1px solid rgba(233, 112, 138, 0.25); border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem;">
+                <div style="background: rgba(197, 107, 130, 0.08); border: 1px solid rgba(197, 107, 130, 0.25); border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem;">
                   <span style="font-size: 1.2rem; color: #25D366;">💬</span>
                   <p style="font-size: 0.78rem; color: var(--color-stone-muted); margin: 0; line-height: 1.45;">
                     <strong style="color: var(--color-espresso);">Direct WhatsApp Scheduling:</strong> Our atelier concierge will contact you on WhatsApp to coordinate your preferred date & time.
@@ -930,7 +930,7 @@
         <div class="store-slide-dots">${banners.map((b, i) => `<button type="button" aria-label="Show banner ${i + 1}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
       </section>`}
       <div class="container">
-        <nav class="lx-circles store-circles" aria-label="${escHtml(store.name)} categories">${circlesHtml(all, base, catId)}</nav>
+        ${catRail(circlesHtml(all, base, catId), store.name + ' categories', 'store-circles')}
         ${intro ? `<div class="store-intro">${intro.split(/\n\n+/).map((para) => `<p>${escHtml(para)}</p>`).join('')}</div>` : ''}
         ${!cat ? [['Bestsellers', all.filter((p) => p.badge === 'Bestseller')], ['New arrivals', all.filter((p) => p.isNew && p.badge !== 'Bestseller')]]
           .filter(([, list]) => list.length).map(([h, list]) => `<section class="store-row" aria-label="${h}"><h2 class="store-row-title">${h}</h2><div class="products-grid">${list.slice(0, 4).map(renderProductCard).join('')}</div></section>`).join('') : ''}
@@ -948,7 +948,7 @@
             ${store.finish === 'gold' ? `<p class="store-cross">Prefer silver with a gold finish? <a href="/silver-jewellery/?finish=gold-plated">Shop gold-plated silver →</a></p>` : other ? `<p class="store-cross">Looking for solid gold? <a href="/${other.slug}/">Shop ${escHtml(other.name)} →</a></p>` : ''}`;
     const activeCount = [store.finish === 'silver' && f.finish, f.price, f.stone, f.tag].filter(Boolean).length;
     if (!all.length) {
-      container.innerHTML = `${shellTop.replace(/<nav class="lx-circles store-circles"[\s\S]*?<\/nav>/, '')}</div>
+      container.innerHTML = `${shellTop.replace(/<div class="lx-rail lx-cat-rail"[\s\S]*?<\/nav>[\s\S]*?<\/button><\/div>/, '')}</div>
         <div class="store-soon"><p>${escHtml(store.comingSoon || 'New pieces are on their way.')}</p>
           <p><a class="btn-primary" href="/silver-jewellery/?finish=gold-plated">Shop gold-plated silver</a> <a class="btn-gold" href="#appointment">Book a consultation</a></p></div>
         </div></div>`;
@@ -978,10 +978,13 @@
       </div>
       </div>`;
     initStoreSlider(container);
+    container.querySelectorAll('[data-rail]').forEach(initRail);
   }
 
   // Category circles for a store (homepage and store pages). activeId: null = no "All" circle (homepage), '' = All is active.
   // Each photo is one whose alt text shows that kind of piece (some product photos show a different piece), never the same photo twice.
+  // Category tiles in the same rail as the product rows: arrows, drag and swipe (initRail)
+  const catRail = (inner, label, cls) => `<div class="lx-rail lx-cat-rail" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous categories">‹</button><nav class="lx-circles lx-rail-track ${cls || ''}" tabindex="0" aria-label="${escHtml(label)}">${inner}</nav><button type="button" class="lx-rail-btn next" aria-label="More categories">›</button></div>`;
   function circlesHtml(all, base, activeId) {
     const cats = state.stores.categories;
     const circles = cats.filter((c) => !c.all && !c.maxPrice).map((c) => ({ c, list: all.filter((p) => inCategory(c, p)) }))
@@ -998,7 +1001,7 @@
     if (activeId !== null) circles.unshift({ c: { id: '', name: 'All' }, list: all, image: (all.find((p) => p.image && !used.has(p.image)) || all[0] || {}).image });
     return circles.map(({ c, list, image }) => {
       const on = activeId !== null && c.id === activeId;
-      return `<a class="lx-circle ${on ? 'is-active' : ''}" href="${base}${c.id ? c.id + '/' : ''}" ${on ? 'aria-current="page"' : ''}><span class="lx-circle-img"><img src="${escHtml(image || '')}" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg></span><span class="lx-circle-name">${escHtml(c.name)}${activeId !== null ? ` <span class="lx-circle-count">${list.length}</span>` : ''}</span></a>`;
+      return `<a class="lx-circle ${on ? 'is-active' : ''}" href="${base}${c.id ? c.id + '/' : ''}" ${on ? 'aria-current="page"' : ''}><span class="lx-circle-img"><img src="${escHtml(image || '')}" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" rx="18" pathLength="100"/></svg></span><span class="lx-circle-name">${escHtml(c.name)}${activeId !== null ? ` <span class="lx-circle-count">${list.length}</span>` : ''}</span></a>`;
     }).join('');
   }
 
@@ -1059,7 +1062,7 @@
 
         ${all.length ? `<section class="container lx-section" aria-label="Shop by category">
           ${head('Shop by category', 'Find your piece')}
-          <div class="lx-circles">${circlesHtml(all, base, null)}</div>
+          ${catRail(circlesHtml(all, base, null), 'Shop by category')}
         </section>` : ''}
 
         ${H.madeForYou ? `<section class="container lx-section" aria-label="Made for you">
@@ -1775,7 +1778,7 @@
                 </div>
               </div>
 
-              <div style="margin-top: 1.25rem; padding: 0.85rem 1rem; background: rgba(233, 112, 138, 0.08); border-radius: 6px; font-size: 0.8rem; color: #6E5339; display: flex; align-items: center; gap: 0.6rem;">
+              <div style="margin-top: 1.25rem; padding: 0.85rem 1rem; background: rgba(197, 107, 130, 0.08); border-radius: 6px; font-size: 0.8rem; color: #6E5339; display: flex; align-items: center; gap: 0.6rem;">
                 <span>🔒</span>
                 <span>For security and insured armored courier transit of fine jewellery, all acquisitions are secured digitally prior to atelier dispatch. Cash on Delivery is disabled.</span>
               </div>
@@ -1851,7 +1854,7 @@
             </div>
 
             <!-- Quick Social / Google Login -->
-            <button type="button" onclick="window.HJ.clientGoogleLogin()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 0.85rem; border-radius: 9999px; border: 1px solid rgba(233, 112, 138, 0.35); background: #FFFFFF; color: #2B2520; font-size: 0.82rem; font-weight: 600; cursor: pointer; margin-bottom: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+            <button type="button" onclick="window.HJ.clientGoogleLogin()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 0.85rem; border-radius: 9999px; border: 1px solid rgba(197, 107, 130, 0.35); background: #FFF3F5; color: #2B2520; font-size: 0.82rem; font-weight: 600; cursor: pointer; margin-bottom: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
               <svg width="18" height="18" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.03h3.88c2.28-2.1 3.66-5.2 3.66-9.12z"/>
                 <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.03c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.13C3.26 21.36 7.33 24 12 24z"/>
@@ -1862,9 +1865,9 @@
             </button>
 
             <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-              <span style="flex: 1; height: 1px; background: rgba(233, 112, 138, 0.25);"></span>
+              <span style="flex: 1; height: 1px; background: rgba(197, 107, 130, 0.25);"></span>
               <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-stone-muted);">or with Mobile / Email</span>
-              <span style="flex: 1; height: 1px; background: rgba(233, 112, 138, 0.25);"></span>
+              <span style="flex: 1; height: 1px; background: rgba(197, 107, 130, 0.25);"></span>
             </div>
 
             <form onsubmit="window.HJ.handleLogin(event)">
@@ -1899,7 +1902,7 @@
             </div>
             <div style="display: flex; gap: 0.75rem;">
               <a href="https://wa.me/916377061020?text=${encodeURIComponent('Hello House of Jewelux Concierge, I am ' + state.customer.name)}" target="_blank" class="btn-gold" style="padding: 0.65rem 1.25rem; font-size: 0.75rem; text-decoration: none;">💬 Atelier Concierge</a>
-              <button class="btn-outline" style="color: var(--color-espresso); border-color: rgba(233, 112, 138,0.4); padding: 0.65rem 1.25rem; font-size: 0.75rem;" onclick="window.HJ.handleLogout()">Sign Out</button>
+              <button class="btn-outline" style="color: var(--color-espresso); border-color: rgba(197, 107, 130,0.4); padding: 0.65rem 1.25rem; font-size: 0.75rem;" onclick="window.HJ.handleLogout()">Sign Out</button>
             </div>
           </div>
 
@@ -1917,12 +1920,12 @@
           </div>
 
           <!-- Acquisition History -->
-          <div style="background: var(--color-warm-ivory); border: 1px solid rgba(233, 112, 138, 0.25); border-radius: 12px; padding: 2rem; margin-bottom: 2rem;">
+          <div style="background: var(--color-warm-ivory); border: 1px solid rgba(197, 107, 130, 0.25); border-radius: 12px; padding: 2rem; margin-bottom: 2rem;">
             <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 1rem;">Acquisition & Commission History</h3>
             ${orders.length > 0 ? `
               <div style="display: flex; flex-direction: column; gap: 1rem;">
                 ${orders.map(o => `
-                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #FFF; border-radius: 8px; border: 1px solid rgba(233, 112, 138,0.2);">
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #FFF; border-radius: 8px; border: 1px solid rgba(197, 107, 130,0.2);">
                     <div>
                       <strong style="font-family: var(--font-serif); color: var(--color-espresso);">${o.orderId}</strong>
                       <div style="font-size: 0.8rem; color: var(--color-stone-muted);">${new Date(o.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} • Status: <span style="color: #2e7d32; font-weight: 600;">${o.status || 'Paid & Confirmed'}</span></div>
@@ -1942,17 +1945,17 @@
 
           <!-- Account menu (GIVA-style): profile, addresses, wishlist -->
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
-            <div style="background: var(--color-warm-ivory); border: 1px solid rgba(233, 112, 138, 0.25); border-radius: 12px; padding: 2rem;">
+            <div style="background: var(--color-warm-ivory); border: 1px solid rgba(197, 107, 130, 0.25); border-radius: 12px; padding: 2rem;">
               <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 1rem;">Personal Information</h3>
               <p style="font-size: 0.88rem; margin: 0 0 0.35rem;"><strong>Name:</strong> ${esc(state.customer.name)}</p>
               <p style="font-size: 0.88rem; margin: 0 0 0.35rem;"><strong>Email:</strong> ${esc(state.customer.email || '—')}</p>
               <p style="font-size: 0.88rem; margin: 0 0 1rem;"><strong>Mobile:</strong> ${esc(state.customer.phone || '—')}</p>
-              <a href="#wishlist" class="btn-outline" style="padding: 0.6rem 1.1rem; font-size: 0.75rem; color: var(--color-espresso); border-color: rgba(233, 112, 138,0.4);">My Wishlist (${state.wishlist.length})</a>
+              <a href="#wishlist" class="btn-outline" style="padding: 0.6rem 1.1rem; font-size: 0.75rem; color: var(--color-espresso); border-color: rgba(197, 107, 130,0.4);">My Wishlist (${state.wishlist.length})</a>
             </div>
-            <div style="background: var(--color-warm-ivory); border: 1px solid rgba(233, 112, 138, 0.25); border-radius: 12px; padding: 2rem;">
+            <div style="background: var(--color-warm-ivory); border: 1px solid rgba(197, 107, 130, 0.25); border-radius: 12px; padding: 2rem;">
               <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 1rem;">My Addresses</h3>
               ${addresses.map((a, i) => `
-                <div style="padding: 0.75rem 1rem; background: #FFF; border-radius: 8px; border: 1px solid rgba(233, 112, 138,0.2); margin-bottom: 0.6rem; font-size: 0.84rem; display: flex; justify-content: space-between; gap: 0.75rem;">
+                <div style="padding: 0.75rem 1rem; background: #FFF; border-radius: 8px; border: 1px solid rgba(197, 107, 130,0.2); margin-bottom: 0.6rem; font-size: 0.84rem; display: flex; justify-content: space-between; gap: 0.75rem;">
                   <span>${esc(a.line)}, ${esc(a.city)} ${esc(a.pincode)}</span>
                   <button type="button" onclick="window.HJ.removeAddress(${i})" style="background: none; border: 0; color: var(--color-antique-gold); text-decoration: underline; cursor: pointer; font-size: 0.75rem;">Remove</button>
                 </div>`).join('') || '<p style="font-size: 0.84rem; color: var(--color-stone-muted); margin: 0 0 0.75rem;">No saved addresses yet.</p>'}
@@ -1969,11 +1972,11 @@
 
           <!-- Appointments -->
           ${appointments.length > 0 ? `
-            <div style="background: var(--color-warm-ivory); border: 1px solid rgba(233, 112, 138, 0.25); border-radius: 12px; padding: 2rem;">
+            <div style="background: var(--color-warm-ivory); border: 1px solid rgba(197, 107, 130, 0.25); border-radius: 12px; padding: 2rem;">
               <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 1rem;">Private Atelier Reservations</h3>
               <div style="display: flex; flex-direction: column; gap: 1rem;">
                 ${appointments.map(a => `
-                  <div style="padding: 1rem; background: #FFF; border-radius: 8px; border: 1px solid rgba(233, 112, 138,0.2);">
+                  <div style="padding: 1rem; background: #FFF; border-radius: 8px; border: 1px solid rgba(197, 107, 130,0.2);">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                       <strong style="color: var(--color-espresso);">${a.consultationType}</strong>
                       <span style="font-size: 0.75rem; color: var(--color-muted-gold); font-weight: 700;">${a.appointmentId}</span>
@@ -3475,7 +3478,7 @@
               atelier: 'Jaipur High Jewellery'
             },
             theme: {
-              color: '#121212'
+              color: '#1C1417'
             },
             handler: async function (response) {
               // 3. Verify Payment Signature Server-Side
@@ -3997,7 +4000,7 @@
       if (!toast) {
         toast = document.createElement('div');
         toast.id = 'hj-toast-notification';
-        toast.style.cssText = 'position: fixed; bottom: 2rem; right: 2rem; background: #121212; color: #FFFFFF; padding: 0.9rem 1.6rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.35); border: 1px solid rgba(184, 151, 88, 0.4); z-index: 9999; display: flex; align-items: center; gap: 0.6rem; transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);';
+        toast.style.cssText = 'position: fixed; bottom: 2rem; right: 2rem; background: #1C1417; color: #FFFFFF; padding: 0.9rem 1.6rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.35); border: 1px solid rgba(184, 151, 88, 0.4); z-index: 9999; display: flex; align-items: center; gap: 0.6rem; transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);';
         document.body.appendChild(toast);
       }
       toast.innerHTML = `<span style="color: var(--color-muted-gold); font-size: 1rem;">✦</span> <span>${message}</span>`;
@@ -4326,7 +4329,7 @@
         siteContent = { ...siteContent, pages: { ...(siteContent.pages || {}), ...(d.pages || {}) } };
         if (d.design) siteContent.design = d.design;
         if (d.library) siteContent.library = d.library;
-        document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#121212;color:#FAFAFA;font:600 12px/1 system-ui,sans-serif;letter-spacing:.06em;padding:8px 12px;border-radius:999px">DRAFT PREVIEW · not published</div>');
+        document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#1C1417;color:#FFF3F5;font:600 12px/1 system-ui,sans-serif;letter-spacing:.06em;padding:8px 12px;border-radius:999px">DRAFT PREVIEW · not published</div>');
       } catch (e) { /* no draft in this browser */ }
     }
     if (contentRoute().startsWith('p/')) handleRoute(); else applySiteContent();
@@ -4370,13 +4373,13 @@
   const LOOPS = { float: 'hj-l-float 4s ease-in-out infinite', pulse: 'hj-l-pulse 2.4s ease-in-out infinite', spin: 'hj-l-spin 12s linear infinite',
     sway: 'hj-l-sway 3.5s ease-in-out infinite', shimmer: 'hj-l-shimmer 3s ease-in-out infinite', glow: 'hj-l-glow 2.8s ease-in-out infinite', breathe: 'hj-l-breathe 5s ease-in-out infinite' };
   const EASES = { smooth: 'cubic-bezier(.16,1,.3,1)', ease: 'ease-out', inout: 'ease-in-out', linear: 'linear' };
-  const HOVERS = { lift: 'transform:translateY(-6px)', grow: 'transform:scale(1.05)', glow: 'box-shadow:0 0 26px rgba(233, 112, 138,.6)', dim: 'opacity:.78',
+  const HOVERS = { lift: 'transform:translateY(-6px)', grow: 'transform:scale(1.05)', glow: 'box-shadow:0 0 26px rgba(197, 107, 130,.6)', dim: 'opacity:.78',
     tilt: 'transform:rotate(-2deg) scale(1.03)', float: 'transform:translateY(-8px);box-shadow:0 18px 36px rgba(0, 0, 0,.18)', bright: 'filter:brightness(1.08) saturate(1.08)' };
-  const GRADS = { gold: '#E9708A,#FDF2F4', champagne: '#FAFAFA,#D9C3A5', wine: '#5A1A2A,#E9708A', espresso: '#121212,#212529', ivory: '#FBF7F1,#EFE3D3', rose: '#F3E1DC,#C98F86' };
+  const GRADS = { gold: '#C56B82,#FFF3F5', champagne: '#FFF3F5,#D9C3A5', wine: '#5A1A2A,#C56B82', espresso: '#1C1417,#6A1E33', ivory: '#FBF7F1,#EFE3D3', rose: '#F3E1DC,#C98F86' };
   const gradCss = (g, a) => GRADS[g] ? `background:linear-gradient(${Math.max(0, Math.min(360, Number(a) || 135))}deg,${GRADS[g]})` : '';
   const REPEAT = /^\.product-card(?![\w-])/; // product cards are drawn from data: style them all together
   const hjSel = (key) => (REPEAT.test(key) ? key : `[data-hj-key="${CSS.escape(key)}"]`);
-  const SHADOWS = { none: 'none', soft: '0 6px 18px rgba(0, 0, 0,.12)', strong: '0 14px 36px rgba(0, 0, 0,.28)', glow: '0 0 22px rgba(233, 112, 138,.55)' };
+  const SHADOWS = { none: 'none', soft: '0 6px 18px rgba(0, 0, 0,.12)', strong: '0 14px 36px rgba(0, 0, 0,.28)', glow: '0 0 22px rgba(197, 107, 130,.55)' };
   // Breakpoints for free positioning: each one is stored and applied on its own
   const BREAKPOINTS = { d: '(min-width:1025px)', t: '(min-width:768px) and (max-width:1024px)', m: '(max-width:767px)' };
   const INLINE_TAGS = /^(A|SPAN|STRONG|EM|SMALL|LABEL|BUTTON|IMG)$/;
@@ -4798,7 +4801,7 @@
         if (!document.getElementById('hj-edit-css')) {
           const st = document.createElement('style');
           st.id = 'hj-edit-css';
-          st.textContent = '.hj-editing [data-hj-edit]:hover{outline:1px dashed #E9708A;outline-offset:2px;cursor:pointer}.hj-editing [data-hj-sec]:hover{outline:1px dashed rgba(233, 112, 138,.45);outline-offset:-1px}';
+          st.textContent = '.hj-editing [data-hj-edit]:hover{outline:1px dashed #C56B82;outline-offset:2px;cursor:pointer}.hj-editing [data-hj-sec]:hover{outline:1px dashed rgba(197, 107, 130,.45);outline-offset:-1px}';
           document.head.appendChild(st);
         }
         document.documentElement.classList.add('hj-editing');
@@ -4875,7 +4878,7 @@
         if (!el) return;
         if (el.matches('[data-hj-edit]')) { const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) el.scrollIntoView({ block: 'center' }); return; }
         el.classList.add('hj-admin-hl');
-        el.style.outline = '2px solid #E9708A';
+        el.style.outline = '2px solid #C56B82';
         el.style.outlineOffset = '3px';
         el.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }
@@ -4925,23 +4928,23 @@
 
     const css = document.createElement('style');
     css.textContent = `#hj-ed{position:fixed;inset:0;pointer-events:none;z-index:2147483000;font:11px/1.4 system-ui,sans-serif}
-      #hj-ed .box{position:absolute;border:1.5px solid #E9708A;box-sizing:border-box;pointer-events:auto;cursor:move;touch-action:none}
+      #hj-ed .box{position:absolute;border:1.5px solid #C56B82;box-sizing:border-box;pointer-events:auto;cursor:move;touch-action:none}
       #hj-ed .box.multi{border-style:dashed;cursor:default}#hj-ed .box.locked{border-color:#999;cursor:not-allowed}
-      #hj-ed .h{position:absolute;width:10px;height:10px;background:#fff;border:1.5px solid #E9708A;border-radius:2px;box-sizing:border-box}
+      #hj-ed .h{position:absolute;width:10px;height:10px;background:#fff;border:1.5px solid #C56B82;border-radius:2px;box-sizing:border-box}
       #hj-ed .nw{left:-6px;top:-6px;cursor:nwse-resize}#hj-ed .n{left:50%;top:-6px;margin-left:-5px;cursor:ns-resize}#hj-ed .ne{right:-6px;top:-6px;cursor:nesw-resize}
       #hj-ed .e{right:-6px;top:50%;margin-top:-5px;cursor:ew-resize}#hj-ed .se{right:-6px;bottom:-6px;cursor:nwse-resize}#hj-ed .s{left:50%;bottom:-6px;margin-left:-5px;cursor:ns-resize}
       #hj-ed .sw{left:-6px;bottom:-6px;cursor:nesw-resize}#hj-ed .w{left:-6px;top:50%;margin-top:-5px;cursor:ew-resize}
       #hj-ed .rot{left:50%;top:-30px;margin-left:-7px;width:14px;height:14px;border-radius:50%;cursor:grab}
-      #hj-ed .rot::after{content:'';position:absolute;left:5px;top:13px;width:1px;height:14px;background:#E9708A}
+      #hj-ed .rot::after{content:'';position:absolute;left:5px;top:13px;width:1px;height:14px;background:#C56B82}
       #hj-ed .g{position:absolute;background:${ACCENT}}#hj-ed .gv{width:1px}#hj-ed .gh{height:1px}
       #hj-ed .lbl{position:absolute;background:${ACCENT};color:#fff;padding:1px 5px;border-radius:3px;white-space:nowrap;transform:translate(-50%,-50%)}
-      #hj-ed .tag{position:absolute;background:#212529;color:#fff;padding:2px 6px;border-radius:3px;white-space:nowrap}
-      #hj-ed .tb{position:absolute;display:flex;gap:2px;padding:4px;background:#121212;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:auto;transform:translateX(-50%)}
-      #hj-ed .tb button{all:unset;box-sizing:border-box;min-width:30px;height:30px;padding:0 8px;display:grid;place-items:center;border-radius:999px;color:#FAFAFA;cursor:pointer;font:600 12px/1 system-ui,sans-serif}
+      #hj-ed .tag{position:absolute;background:#6A1E33;color:#fff;padding:2px 6px;border-radius:3px;white-space:nowrap}
+      #hj-ed .tb{position:absolute;display:flex;gap:2px;padding:4px;background:#1C1417;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:auto;transform:translateX(-50%)}
+      #hj-ed .tb button{all:unset;box-sizing:border-box;min-width:30px;height:30px;padding:0 8px;display:grid;place-items:center;border-radius:999px;color:#FFF3F5;cursor:pointer;font:600 12px/1 system-ui,sans-serif}
       #hj-ed .tb button:hover{background:rgba(255,255,255,.16)}#hj-ed .tb .sep{width:1px;margin:6px 2px;background:rgba(255,255,255,.2)}
-      #hj-ed .box.crop{border:2px dashed #FDF2F4;cursor:grab;box-shadow:0 0 0 9999px rgba(0, 0, 0,.35)}
+      #hj-ed .box.crop{border:2px dashed #FFF3F5;cursor:grab;box-shadow:0 0 0 9999px rgba(0, 0, 0,.35)}
       #hj-ed .drop{position:absolute;border:2px dashed ${ACCENT};background:rgba(224,69,123,.08);box-sizing:border-box}
-      #hj-ed .rul{position:absolute;background:#FBF7F1;color:#D45B74;font:9px/1 system-ui,sans-serif;overflow:hidden;box-shadow:0 0 0 1px rgba(233, 112, 138,.4)}
+      #hj-ed .rul{position:absolute;background:#FBF7F1;color:#6A1E33;font:9px/1 system-ui,sans-serif;overflow:hidden;box-shadow:0 0 0 1px rgba(197, 107, 130,.4)}
       #hj-ed .rh{left:0;right:0;top:0;height:16px;background-image:linear-gradient(90deg,rgba(107,74,46,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(107,74,46,.3) 1px,transparent 1px);background-size:100px 16px,10px 5px;background-repeat:repeat-x}
       #hj-ed .rv{left:0;top:16px;bottom:0;width:16px;background-image:linear-gradient(rgba(107,74,46,.55) 1px,transparent 1px),linear-gradient(rgba(107,74,46,.3) 1px,transparent 1px);background-size:16px 100px,5px 10px;background-repeat:repeat-y}
       #hj-ed .rul span{position:absolute;white-space:nowrap}#hj-ed .rv span{writing-mode:vertical-rl;transform:rotate(180deg)}
@@ -4960,7 +4963,7 @@
       if (!ED.prefs.grid) return;
       const p = ED.prefs;
       const g = div('gridl', {});
-      g.style.backgroundImage = `linear-gradient(rgba(233, 112, 138,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(233, 112, 138,.16) 1px,transparent 1px)`;
+      g.style.backgroundImage = `linear-gradient(rgba(197, 107, 130,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(197, 107, 130,.16) 1px,transparent 1px)`;
       g.style.backgroundSize = `${p.size * 4}px ${p.size * 4}px`;
       const usable = window.innerWidth - p.margin * 2;
       const colW = (usable - (p.cols - 1) * p.gutter) / p.cols;

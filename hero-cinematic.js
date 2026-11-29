@@ -99,7 +99,7 @@
         pulseSpeed: Math.random() * 0.03 + 0.015,
         pulseOffset: Math.random() * Math.PI * 2,
         isDiamond: i % 4 === 0,
-        color: Math.random() > 0.4 ? 'rgba(233, 112, 138, ' : 'rgba(233, 112, 138, '
+        color: Math.random() > 0.4 ? 'rgba(197, 107, 130, ' : 'rgba(197, 107, 130, '
       });
     }
   }
@@ -113,7 +113,7 @@
 
     // Subtle Volumetric Light Beam from Top Right
     const grad = ctx.createRadialGradient(w * 0.85, 0, 10, w * 0.7, h * 0.5, w * 0.8);
-    grad.addColorStop(0, 'rgba(233, 112, 138, 0.08)');
+    grad.addColorStop(0, 'rgba(197, 107, 130, 0.08)');
     grad.addColorStop(0.5, 'rgba(107, 74, 46, 0.04)');
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = grad;
@@ -523,7 +523,7 @@
 
         card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.04, 1.04, 1.04) translateZ(12px)`;
         card.style.transition = 'transform 0.08s ease-out';
-        card.style.boxShadow = `${-rotateY * 1.5}px ${rotateX * 1.5 + 16}px 36px rgba(233, 112, 138, 0.35)`;
+        card.style.boxShadow = `${-rotateY * 1.5}px ${rotateX * 1.5 + 16}px 36px rgba(197, 107, 130, 0.35)`;
 
         if (sheen) {
           const pctX = (x / rect.width) * 100;
