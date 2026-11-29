@@ -60,6 +60,18 @@
         },
         ".product-card > div:nth-of-type(1) > button:nth-of-type(1)": {
           "hidden": true
+        },
+        ".site-header > div:nth-of-type(1) > nav:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)": {
+          "hidden": true
+        },
+        ".site-header > div:nth-of-type(1) > nav:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)": {
+          "hidden": true
+        },
+        ".site-header > div:nth-of-type(1) > nav:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(3)": {
+          "hidden": true
+        },
+        ".site-header > div:nth-of-type(1) > nav:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(4)": {
+          "hidden": true
         }
       },
       "sectionStyle": {},
@@ -74,7 +86,7 @@
       "locked": [],
       "els": [],
       "groups": [],
-      "updatedAt": "2026-11-25T20:00:14.707Z"
+      "updatedAt": "2026-11-29T20:18:14.382Z"
     },
     "home": {
       "items": {
@@ -106,6 +118,10 @@
         },
         "[data-hj-sec=\"sec-0\"] > section:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)": {
           "hidden": true
+        },
+        "[data-hj-sec=\"sec-0\"] > section:nth-of-type(1) > img:nth-of-type(1)": {
+          "loop": "sway",
+          "animDur": 0.1
         }
       },
       "sectionStyle": {},
@@ -120,7 +136,7 @@
       "locked": [],
       "els": [],
       "groups": [],
-      "updatedAt": "2026-11-29T20:00:04.244Z"
+      "updatedAt": "2026-11-29T20:18:14.382Z"
     }
   }
 }
