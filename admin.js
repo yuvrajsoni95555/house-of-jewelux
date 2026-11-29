@@ -729,7 +729,8 @@
   const GLOBAL_NAMES = { '.announcement-bar': 'Announcement bar', '.site-header': 'Header', '.site-footer': 'Footer', '.mobile-bottom-nav': 'Mobile bottom nav' };
   const POLICIES = [['shipping', 'Shipping policy'], ['returns', 'Return & refund policy'], ['exchange', 'Exchange policy'], ['cancellation', 'Cancellation policy'],
     ['privacy', 'Privacy policy'], ['terms', 'Terms & conditions'], ['cookies', 'Cookie policy'], ['care-guide', 'Jewellery care guide'], ['size-guide', 'Size guide'], ['warranty', 'Warranty']];
-  const STATIC_PAGES = [['home', 'Home page'], ['collections/all', 'Shopping page'], ['whats-new', 'New arrivals'], ['about', 'About us'], ['craftsmanship', 'Craftsmanship'],
+  // Store pages keep the trailing slash: that is the route the live /silver-jewellery/ address gives, so saved edits match
+  const STATIC_PAGES = [['home', 'Home page'], ['silver-jewellery/', 'Silver store'], ['gold-jewellery/', 'Gold store'], ['collections/all', 'All jewellery (old shop page)'], ['whats-new', 'New arrivals'], ['about', 'About us'], ['craftsmanship', 'Craftsmanship'],
     ['contact', 'Contact us'], ['faq', 'FAQ'], ...POLICIES, ['cart', 'Cart'], ['checkout', 'Checkout'], ['wishlist', 'Wishlist'], ['account', 'My account']];
   const ICON = {
     home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', bag: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
@@ -799,7 +800,7 @@
     const firstPost = await fetch('/data/blog.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => (j.posts[0] || {}).slug).catch(() => null);
     return [
       { id: 'home', icon: 'home', name: 'Home Page', desc: 'Hero, trust ribbon, three pillars, categories, reviews, consultation', pages: pages([['home', 'Home page']]) },
-      { id: 'shop', icon: 'bag', name: 'Shopping Page', desc: 'Shop banner, filters, product grid, sorting', pages: pages([['collections/all', 'Shopping page']]) },
+      { id: 'shop', icon: 'bag', name: 'Shopping Pages', desc: 'Silver and Gold stores: banner, category tiles, filters, product grid', pages: pages([['silver-jewellery/', 'Silver store'], ['gold-jewellery/', 'Gold store'], ['collections/all', 'All jewellery (old shop page)']]) },
       { id: 'category', icon: 'grid', name: 'Category Pages', desc: `One template for all ${cats.length} categories, or each category on its own`,
         pages: [{ key: 'tpl:collections', route: 'collections/' + ((cats[0] || {}).id || 'rings'), name: 'Category page template (all categories)', template: true },
           ...cats.map((c) => ({ key: 'collections/' + c.id, route: 'collections/' + c.id, name: c.name || c.id }))] },
