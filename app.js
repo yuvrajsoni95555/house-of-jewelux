@@ -388,79 +388,97 @@
       : allProd.slice(8, 12);
 
     container.innerHTML = `
-      <!-- A. PREMIUM HERO SECTION (CINEMATIC ODYSSEY) -->
-      <section class="hero-slider" id="hero-slider">
-        <div class="hero-slide active" style="background: #1A120E; min-height: 85vh; display: flex; align-items: center; justify-content: center; position: relative;">
-          <div class="scene-content-center" style="text-align: center; max-width: 800px; padding: 2rem; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 3.5rem;">
-            <div class="hero-brand-center-lockup">
-              <picture>
-                <source srcset="/brand-identity/house_of_jewelux_official_logo.webp" type="image/webp">
-                <img src="/brand-identity/house_of_jewelux_official_logo.png" alt="House of Jewelux — Where Elegance Becomes Eternal" class="hero-brand-official-logo" width="380" height="372" fetchpriority="high" decoding="sync" />
-              </picture>
-            </div>
+      <!-- A. FESTIVE SILVER HERO CAROUSEL -->
+      <section class="festive-hero-section" id="festive-hero-carousel" aria-label="Festive Silver Jewellery Collection">
+        <div class="festive-hero-carousel-wrap">
+          <button class="festive-carousel-arrow prev" onclick="window.HJ.prevFestiveSlide()" aria-label="Previous Slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"></path></svg>
+          </button>
+
+          <div class="festive-hero-banner-link" style="position: relative;">
+            <picture>
+              <source srcset="/images/festive_silver_hero_banner.jpg" type="image/jpeg">
+              <img src="/images/festive_silver_hero_banner.jpg" alt="Flat 30% OFF on All Silver Jewellery - Use Code JEWELUX30" class="festive-hero-banner-img" width="1024" height="289" fetchpriority="high" decoding="sync" />
+            </picture>
+            <!-- Hotspots for Code and Shop Button -->
+            <a href="#collections/all" class="festive-shop-hotspot" aria-label="Shop Festive Silver Collection Now"></a>
+            <button type="button" class="festive-coupon-hotspot" onclick="window.HJ.copyFestiveCode('JEWELUX30')" aria-label="Copy coupon code JEWELUX30" title="Click to copy coupon JEWELUX30"></button>
           </div>
-          <div class="hero-scene-cta">
-            <a href="#collections/all" class="btn-gold hero-cta-btn">
-              <span>Explore The Collections</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-            </a>
+
+          <button class="festive-carousel-arrow next" onclick="window.HJ.nextFestiveSlide()" aria-label="Next Slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"></path></svg>
+          </button>
+
+          <div class="festive-carousel-dots">
+            <button class="festive-carousel-dot active" onclick="window.HJ.setFestiveSlide(0)" aria-label="Slide 1"></button>
+            <button class="festive-carousel-dot" onclick="window.HJ.setFestiveSlide(1)" aria-label="Slide 2"></button>
+            <button class="festive-carousel-dot" onclick="window.HJ.setFestiveSlide(2)" aria-label="Slide 3"></button>
+            <button class="festive-carousel-dot" onclick="window.HJ.setFestiveSlide(3)" aria-label="Slide 4"></button>
           </div>
         </div>
       </section>
 
-      <!-- B. 4-PILLAR HERITAGE VALUE RIBBON -->
-      <section class="trust-ribbon">
-        <div class="container">
-          <div class="trust-ribbon-grid">
-            <div class="trust-item">
-              <div class="trust-icon" style="color: var(--color-muted-gold);">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
-                  <path d="M6 3h12l4 6-10 12L2 9l4-6z"></path>
-                  <path d="M10 3l-2 6 4 12 4-12-2-6"></path>
-                  <path d="M2 9h20"></path>
-                </svg>
-              </div>
-              <div>
-                <div class="trust-text-title">Gold & Silver Authenticity</div>
-                <div class="trust-text-sub">Quality, purity & craftsmanship you can trust</div>
-              </div>
+      <!-- B. 4-PILLAR TRUST PROPOSITION STRIP -->
+      <section class="trust-strip-maroon" aria-label="Trust Propositions">
+        <div class="trust-grid">
+          <div class="trust-cell">
+            <div class="trust-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12l4 6-10 12L2 9l4-6z"></path><path d="M10 3l-2 6 4 12 4-12-2-6"></path><path d="M2 9h20"></path></svg>
             </div>
-            <div class="trust-item">
-              <div class="trust-icon" style="color: var(--color-muted-gold);">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
-                  <path d="M12 3c0 4.5-3.5 8-8 8 4.5 0 8 3.5 8 8 0-4.5 3.5-8 8-8-4.5 0-8-3.5-8-8z"></path>
-                  <circle cx="19" cy="5" r="1.5"></circle>
-                </svg>
-              </div>
-              <div>
-                <div class="trust-text-title">Exceptional Finish & Durability</div>
-                <div class="trust-text-sub">Beautifully crafted with premium-quality finishes</div>
-              </div>
+            <div class="trust-info">
+              <span class="trust-title">Premium Silver</span>
+              <span class="trust-sub">Timeless Quality</span>
             </div>
-            <div class="trust-item">
-              <div class="trust-icon" style="color: var(--color-muted-gold);">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
-                  <path d="M12 8c-1.5 0-2.5 1-2.5 2.5 0 2 2.5 3.5 2.5 3.5s2.5-1.5 2.5-3.5C14.5 9 13.5 8 12 8z"></path>
-                </svg>
-              </div>
-              <div>
-                <div class="trust-text-title">Comfort Meets Elegance</div>
-                <div class="trust-text-sub">Thoughtfully designed for comfort and timeless beauty</div>
-              </div>
+          </div>
+
+          <div class="trust-cell">
+            <div class="trust-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
             </div>
-            <div class="trust-item">
-              <div class="trust-icon" style="color: var(--color-muted-gold);">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <polyline points="9 12 11 14 15 10"></polyline>
-                </svg>
-              </div>
-              <div>
-                <div class="trust-text-title">Secure & Insured Delivery</div>
-                <div class="trust-text-sub">Safe and secure jewellery delivery across India</div>
-              </div>
+            <div class="trust-info">
+              <span class="trust-title">Free Shipping</span>
+              <span class="trust-sub">Across India</span>
             </div>
+          </div>
+
+          <div class="trust-cell">
+            <div class="trust-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            </div>
+            <div class="trust-info">
+              <span class="trust-title">Secure Payments</span>
+              <span class="trust-sub">100% Safe</span>
+            </div>
+          </div>
+
+          <div class="trust-cell">
+            <div class="trust-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"></path></svg>
+            </div>
+            <div class="trust-info">
+              <span class="trust-title">Easy Returns</span>
+              <span class="trust-sub">Hassle Free</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. TOP 4 CATEGORY SHOWCASE CARDS -->
+      <section class="showcase-category-row" aria-label="Top Jewellery Categories">
+        <div class="showcase-container">
+          <div class="showcase-grid">
+            <a href="#collections/all" class="cat-card-anchor" aria-label="Premium Designs - Shop Now">
+              <img src="/images/cat_card_premium_designs.jpg" alt="Premium Designs" class="cat-card-img" width="240" height="116" loading="lazy" decoding="async" />
+            </a>
+            <a href="#collections/temple-jewellery" class="cat-card-anchor" aria-label="Temple Jewellery - Shop Now">
+              <img src="/images/cat_card_temple_jewellery.jpg" alt="Temple Jewellery" class="cat-card-img" width="240" height="116" loading="lazy" decoding="async" />
+            </a>
+            <a href="#collections/bracelets" class="cat-card-anchor" aria-label="Bracelets - Shop Now">
+              <img src="/images/cat_card_bracelets.jpg" alt="Bracelets" class="cat-card-img" width="240" height="116" loading="lazy" decoding="async" />
+            </a>
+            <a href="#collections/brooches" class="cat-card-anchor" aria-label="Brooches - Shop Now">
+              <img src="/images/cat_card_brooches.jpg" alt="Brooches" class="cat-card-img" width="240" height="116" loading="lazy" decoding="async" />
+            </a>
           </div>
         </div>
       </section>
@@ -2884,6 +2902,45 @@
 
   // ==================== GLOBAL PUBLIC API ====================
   window.HJ = {
+    copyFestiveCode: function (code) {
+      if (!code) code = 'JEWELUX30';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          alert('Coupon code ' + code + ' copied to clipboard! 30% OFF applied.');
+        }).catch(() => {
+          alert('Use coupon code ' + code + ' at checkout for 30% OFF!');
+        });
+      } else {
+        alert('Use coupon code ' + code + ' at checkout for 30% OFF!');
+      }
+    },
+
+    setFestiveSlide: function (index) {
+      const dots = document.querySelectorAll('.festive-carousel-dot');
+      dots.forEach((dot, idx) => {
+        if (idx === index) dot.classList.add('active');
+        else dot.classList.remove('active');
+      });
+    },
+
+    nextFestiveSlide: function () {
+      const dots = document.querySelectorAll('.festive-carousel-dot');
+      if (!dots.length) return;
+      let cur = 0;
+      dots.forEach((dot, idx) => { if (dot.classList.contains('active')) cur = idx; });
+      const next = (cur + 1) % dots.length;
+      window.HJ.setFestiveSlide(next);
+    },
+
+    prevFestiveSlide: function () {
+      const dots = document.querySelectorAll('.festive-carousel-dot');
+      if (!dots.length) return;
+      let cur = 0;
+      dots.forEach((dot, idx) => { if (dot.classList.contains('active')) cur = idx; });
+      const prev = (cur - 1 + dots.length) % dots.length;
+      window.HJ.setFestiveSlide(prev);
+    },
+
     navigate: function (route) { navigate(route); },
 
     addToCart: function (productId, qty = 1, e) {
@@ -3173,6 +3230,12 @@
         const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
         state.discountAmount = Math.round(subtotal * 0.1);
         alert('Code FIRSTLUX applied! 10% welcome privilege deducted.');
+        renderCheckoutPage(document.getElementById('app-view'));
+      } else if (clean === 'JEWELUX30') {
+        state.appliedCoupon = clean;
+        const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        state.discountAmount = Math.round(subtotal * 0.3);
+        alert('Code JEWELUX30 applied! 30% festive season discount deducted.');
         renderCheckoutPage(document.getElementById('app-view'));
       }
     },
