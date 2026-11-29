@@ -1,0 +1,15 @@
+https://www.giva.co/sitemap_agentic_discovery.xml
+https://www.giva.co/sitemap_products_1.xml?from=1813576712282&to=8215785865378
+https://www.giva.co/sitemap_products_2.xml?from=8215790780578&to=8692735836322
+https://www.giva.co/sitemap_products_3.xml?from=8692736000162&to=8871608615074
+https://www.giva.co/sitemap_products_4.xml?from=8871617986722&to=9222659801250
+https://www.giva.co/sitemap_products_5.xml?from=9222666977442&to=9297987010722
+https://www.giva.co/sitemap_products_6.xml?from=9297997103266&to=10394517995682
+https://www.giva.co/sitemap_pages_1.xml?from=24958730330&to=168619114658
+https://www.giva.co/sitemap_collections_1.xml?from=89410895962&to=328790868130
+https://www.giva.co/sitemap_collections_2.xml?from=328790900898&to=494168899746
+https://www.giva.co/sitemap_blogs_1.xml
+https://www.giva.co/sitemap_articles_1.xml
+https://www.giva.co/sitemap_articles_2.xml
+https://www.giva.co/sitemap_articles_3.xml
+https://www.giva.co/sitemap_articles_4.xml
