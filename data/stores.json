@@ -71,7 +71,31 @@
             "Made in Jaipur",
             "Designed and finished in our atelier."
           ]
-        ]
+        ],
+        "occasions": {
+          "eyebrow": "Shop by occasion",
+          "title": "Silver for every moment",
+          "tiles": [
+            [
+              "Bridal",
+              "images/authentic_rings_couple_hands.webp",
+              "A couple's hands with wedding rings",
+              "#collections/bridal-jewellery"
+            ],
+            [
+              "Festive",
+              "images/authentic_diamond_choker.webp",
+              "A statement necklace set with green stones on a display bust",
+              "#collections/statement-jewellery"
+            ],
+            [
+              "Everyday",
+              "images/authentic_necklace_chain.webp",
+              "Fine layered necklaces and rings worn with a white shirt",
+              "/silver-jewellery/everyday-essentials/"
+            ]
+          ]
+        }
       }
     },
     {

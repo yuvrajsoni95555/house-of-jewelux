@@ -1020,6 +1020,7 @@
     const head = (eyebrow, title, link) => `<div class="lx-head"><p class="lx-eyebrow">${escHtml(eyebrow)}</p><h2 class="lx-title"><span>${escHtml(title)}</span></h2>${link ? `<a class="lx-more" href="${link}">View all <span aria-hidden="true">→</span></a>` : ''}</div>`;
     const rail = (list, label) => `<div class="lx-rail" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous ${escHtml(label)}">‹</button><div class="lx-rail-track" tabindex="0" aria-label="${escHtml(label)}">${list.map(renderProductCard).join('')}</div><button type="button" class="lx-rail-btn next" aria-label="More ${escHtml(label)}">›</button></div>`;
 
+    // Owner's choice: a store with a "Shop by occasion" section shows it in place of the Bestsellers rail
     const best = all.filter((p) => p.badge === 'Bestseller').concat(all.filter((p) => p.badge && p.badge !== 'Bestseller')).slice(0, 10);
     const fresh = all.filter((p) => p.isNew).slice(0, 10);
     const bands = PRICES.map((b) => ({ b, n: all.filter((p) => p.price >= b[2] && p.price < b[3]).length })).filter((x) => x.n);
@@ -1090,7 +1091,8 @@
 
         ${(H.reviews || []).length ? `<section class="container lx-section" aria-label="Client stories">${head('Client stories', 'Moments, made in gold')}<div class="lx-tiles">${H.reviews.map(([q, name]) => `<figure class="lx-tile lx-review"><blockquote>${escHtml(q)}</blockquote><figcaption>${escHtml(name)}</figcaption></figure>`).join('')}</div></section>` : ''}
 
-        ${best.length ? `<section class="container lx-section" aria-label="Bestsellers">${head('Most loved', 'Bestsellers', base + '?sort=bestselling')}${rail(best, 'bestsellers')}</section>` : ''}
+        ${best.length && !H.occasions ? `<section class="container lx-section" aria-label="Bestsellers">${head('Most loved', 'Bestsellers', base + '?sort=bestselling')}${rail(best, 'bestsellers')}</section>` : ''}
+
 
         ${bands.length ? `<section class="container lx-section" aria-label="Shop by price">
           ${head('Gifting made easy', 'Shop by price')}
