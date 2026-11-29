@@ -907,9 +907,14 @@
     if (catId === 'gifting' && f.sort === 'featured') items = [...items].sort((a, b) => a.price - b.price); // gifts read best by budget
     // Store landing pages show the store's banners as a fading slider; category pages keep one banner
     const banners = !cat && all.length ? (store.banners || []) : [];
+    // A banner marked "full" (artwork with its own text, e.g. a sale banner) shows as one clickable image with no overlay text
+    const fullBanner = banners.length === 1 && banners[0].full ? banners[0] : null;
     const shellTop = `
       <div class="store store-${escHtml(store.finish)}">
-      <section class="collection-hero-wide store-hero ${banners.length ? 'store-slider' : ''} ${cat ? 'store-hero-slim' : ''}"${banners.length ? `aria-roledescription="carousel" aria-label="${escHtml(store.name)} highlights"` : ''}>
+      ${fullBanner ? `<section class="store-hero-full">
+        ${((img) => fullBanner.link ? `<a href="${escHtml(fullBanner.link)}">${img}</a>` : img)(`<img src="${escHtml(fullBanner.image)}" alt="${escHtml(fullBanner.alt || '')}" width="${Number(fullBanner.width) || 2000}" height="${Number(fullBanner.height) || 669}" fetchpriority="high" decoding="async" />`)}
+        <div class="sr-only"><h1>${escHtml(title)}</h1><p>${escHtml(store.tagline)}</p></div>
+      </section>` : `<section class="collection-hero-wide store-hero ${banners.length ? 'store-slider' : ''} ${cat ? 'store-hero-slim' : ''}"${banners.length ? `aria-roledescription="carousel" aria-label="${escHtml(store.name)} highlights"` : ''}>
         ${banners.length ? banners.map((b, i) => `<img class="collection-hero-bg store-slide ${i ? '' : 'is-active'}" src="${escHtml(b.image)}" alt="${escHtml(b.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />`).join('')
           : `<img class="collection-hero-bg" src="${escHtml(store.hero)}" alt="${escHtml(store.name)}" />`}
         <div class="collection-hero-overlay"></div>
@@ -923,7 +928,7 @@
         </div>
         ${banners.length > 1 ? `<button type="button" class="store-slide-arrow prev" aria-label="Previous banner">‹</button><button type="button" class="store-slide-arrow next" aria-label="Next banner">›</button>
         <div class="store-slide-dots">${banners.map((b, i) => `<button type="button" aria-label="Show banner ${i + 1}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
-      </section>
+      </section>`}
       <div class="container">
         <nav class="lx-circles store-circles" aria-label="${escHtml(store.name)} categories">${circlesHtml(all, base, catId)}</nav>
         ${intro ? `<div class="store-intro">${intro.split(/\n\n+/).map((para) => `<p>${escHtml(para)}</p>`).join('')}</div>` : ''}
@@ -3403,13 +3408,17 @@
     applyCoupon: function (code) {
       if (!code) return;
       const clean = code.trim().toUpperCase();
-      if (clean === 'FIRSTLUX') {
-        state.appliedCoupon = clean;
-        const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        state.discountAmount = Math.round(subtotal * 0.1);
-        alert('Code FIRSTLUX applied! 10% welcome privilege deducted.');
-        renderCheckoutPage(document.getElementById('app-view'));
-      }
+      // The server owns the coupon list (data/coupons.json) and prices the order, so ask it instead of a list kept here
+      fetch(API_BASE + '/api/cart/validate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: state.cart, couponCode: clean }) })
+        .then((r) => r.json())
+        .then((d) => {
+          if (!d.success || d.appliedCoupon !== clean) { alert(`Code ${clean} is not valid.`); return; }
+          state.appliedCoupon = clean;
+          state.discountAmount = d.discount;
+          alert(`Code ${clean} applied: ${formatPrice(d.discount)} off.`);
+          renderCheckoutPage(document.getElementById('app-view'));
+        })
+        .catch(() => alert('Could not check the code right now. Please try again.'));
     },
 
     processOrder: async function (e) {

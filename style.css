@@ -7471,3 +7471,7 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
 
 /* Sale marks: coral everywhere silver is sold, bronze in the gold store */
 .store-gold .card-off, .pdp-theme-gold .card-off { color: #D45B74 !important; }
+
+/* Store landing: one full-width artwork banner (its own text, so no overlay) */
+.store-hero-full { position: relative; line-height: 0; padding-top: 3.25rem; } /* clears the Silver/Gold switch that floats over the top of the hero */
+.store-hero-full img { display: block; width: 100%; height: auto; }
