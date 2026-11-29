@@ -1451,7 +1451,6 @@
         <p style="margin:1rem auto 2rem;max-width:520px">The link may be old or mistyped. Browse the collection to find it.</p><a class="btn-primary" href="#collections/all">View all jewellery</a></section>`;
       return;
     }
-    const related = state.products.filter(item => item.category === p.category && item.id !== p.id).slice(0, 4);
     const isWishlisted = state.wishlist.includes(p.id);
     const abs = (src) => /^(https?:|blob:|data:)/.test(src) ? src : SITE_URL + '/' + String(src).replace(/^\//, '');
     const AVAILABILITY = { 'Out of Stock': 'OutOfStock', 'Pre-order': 'PreOrder', 'Made to Order': 'MadeToOrder' };
@@ -1504,6 +1503,12 @@
     // Breadcrumb Home › Store › Category › Product, in the one store this metal belongs to
     const pdpStore = (state.stores.stores || []).find((st) => (st.finish === 'gold' ? isSolidGold(p) : isSilver(p)));
     const pdpCat = state.stores.categories.find((c) => !c.all && !c.maxPrice && inCategory(c, p));
+    // Rails from this store only: same type ("You may also like") and other types sharing a collection ("Complete the look")
+    const sameStore = pdpStore ? storeItems(pdpStore).filter((x) => x.id !== p.id) : [];
+    const similar = sameStore.filter((x) => x.category === p.category).slice(0, 10);
+    const tags = p.collections || [];
+    const look = sameStore.filter((x) => x.category !== p.category && (x.collections || []).some((t) => tags.includes(t)))
+      .sort((a, b) => (b.collections || []).filter((t) => tags.includes(t)).length - (a.collections || []).filter((t) => tags.includes(t)).length).slice(0, 10);
     const craft = [
       p.metal && { icon: 'metal', title: 'Material & Finish', text: short(p.metal) },
       (p.purity || p.certificate) && { icon: 'seal', title: 'Purity & Certification', text: short(p.purity || p.certificate) },
@@ -1520,7 +1525,7 @@
     const inStock = !p.stockStatus || p.stockStatus === 'In Stock';
 
     container.innerHTML = `
-      <div class="container pdp-container" data-hj-id="pdp">
+      <div class="container pdp-container pdp-theme-${pdpStore ? pdpStore.finish : 'silver'}" data-hj-id="pdp">
         <nav class="pdp-crumbs" aria-label="Breadcrumb" data-hj-id="pdp-crumbs"><a href="/">Home</a><span aria-hidden="true">/</span>${pdpStore ? `<a href="/${pdpStore.slug}/">${escHtml(pdpStore.name)}</a><span aria-hidden="true">/</span>` : ''}<a href="${pdpStore && pdpCat ? `/${pdpStore.slug}/${pdpCat.id}/` : `#collections/${escHtml(p.category)}`}">${escHtml(pdpCat ? pdpCat.name : catName)}</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(p.name)}</span></nav>
         <div class="pdp-grid">
           <div class="pdp-left" data-hj-id="pdp-left">
@@ -1589,6 +1594,12 @@
           </div>
         </section>
 
+        ${[['Complete the look', 'Pieces from the same collection', look], ['You may also like', 'More ' + (pdpCat ? pdpCat.name.toLowerCase() : 'pieces'), similar]].filter((x) => x[2].length).map(([h, sub, list]) => `
+        <section class="lx-section pdp-rail" aria-label="${escHtml(h)}">
+          <div class="lx-head"><p class="lx-eyebrow">${escHtml(sub)}</p><h2 class="lx-title"><span>${escHtml(h)}</span></h2></div>
+          <div class="lx-rail" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous">‹</button><div class="lx-rail-track" tabindex="0" aria-label="${escHtml(h)}">${list.map(renderProductCard).join('')}</div><button type="button" class="lx-rail-btn next" aria-label="More">›</button></div>
+        </section>`).join('')}
+
         <!-- Compact purchase bar: shown only once the main buttons have scrolled out of view -->
         <div class="pdp-sticky" data-hj-id="pdp-sticky" aria-hidden="true">
           <img src="${escHtml(shots[0] ? shots[0].src : '')}" alt="" class="pdp-sticky-img" ${shots[0] ? '' : 'hidden'}>
@@ -1600,6 +1611,7 @@
     `;
     initPdpGallery(container, shots);
     initPdpPurchase(container, p);
+    container.querySelectorAll('[data-rail]').forEach(initRail);
   }
 
   // ==================== VIEW 4: CHECKOUT ====================
@@ -3042,7 +3054,7 @@
       }
       saveCart();
       // The tapped "Add to Bag" button briefly turns into a tick
-      const btn = e && e.currentTarget && e.currentTarget.classList && e.currentTarget.classList.contains('card-add-btn') ? e.currentTarget : null;
+      const btn = e && e.currentTarget && e.currentTarget.classList && (e.currentTarget.classList.contains('card-add-btn') || e.currentTarget.classList.contains('pdp-add')) ? e.currentTarget : null;
       if (btn && !btn.dataset.label) {
         btn.dataset.label = btn.textContent;
         btn.textContent = 'Added ✓';

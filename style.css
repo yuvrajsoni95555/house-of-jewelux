@@ -7292,3 +7292,62 @@ body[data-store="silver"] .store-switch-thumb::after, body[data-store="gold"] .s
   .store .product-card, .lx-home .product-card, .store .product-card .main-img, .lx-home .product-card .main-img { transition: none; }
   .store .product-card:hover, .lx-home .product-card:hover { transform: none; }
 }
+
+/* ===================== Product page, part 3: store colours, GIVA-style buy box, motion ===================== */
+.pdp-theme-silver { --pdp-accent: var(--sv-wine); --pdp-accent-2: #7A1E2C; --pdp-soft: var(--sv-mist); --pdp-chip: var(--sv-rose); --pdp-text: #2E2A2C; }
+.pdp-theme-gold { --pdp-accent: #3A2418; --pdp-accent-2: #6B4A2E; --pdp-soft: #EFE6DA; --pdp-chip: #D5C4AE; --pdp-text: #1A120E; }
+.pdp-theme-silver, .pdp-theme-gold { color: var(--pdp-text); }
+.pdp-container .pdp-crumbs a { color: var(--pdp-accent); }
+.pdp-container .pdp-title-h1 { color: var(--pdp-accent); }
+.pdp-container .pdp-current-price { color: var(--pdp-text); }
+.pdp-container .pdp-discount-badge { background: var(--pdp-chip); color: var(--pdp-accent); border-radius: 999px; padding: .15rem .6rem; font-weight: 700; }
+.pdp-container .pdp-chips li { background: var(--pdp-soft); border-color: transparent; }
+.pdp-container .pdp-stage { border-radius: 20px; overflow: hidden; background: var(--pdp-soft); }
+.pdp-container .pdp-thumb { border-radius: 12px; overflow: hidden; }
+.pdp-container .pdp-thumb.is-active { outline: 2px solid var(--pdp-accent); outline-offset: 2px; }
+/* !important only where older site-wide !important button rules would win */
+.pdp-container .pdp-add, .pdp-container .pdp-sticky .pdp-add { background: var(--pdp-accent) !important; border-color: var(--pdp-accent) !important; color: #fff !important; }
+.pdp-container .pdp-add:hover { background: var(--pdp-accent-2) !important; border-color: var(--pdp-accent-2) !important; }
+.pdp-container .pdp-buynow { background: #fff !important; border: 1.5px solid var(--pdp-accent) !important; color: var(--pdp-accent) !important; }
+.pdp-container .pdp-buynow:hover { background: var(--pdp-soft) !important; }
+.pdp-theme-gold .pdp-add { color: #D5C4AE !important; }
+.pdp-container .pdp-add.is-added { animation: lxAdded .5s cubic-bezier(.22, 1, .36, 1); }
+.pdp-container .pdp-acc summary::after { color: var(--pdp-accent); }
+.pdp-container .pdp-offer { border-color: var(--pdp-chip); background: var(--pdp-soft); }
+
+/* Photo change: the new photo fades and settles in */
+.pdp-main-img.is-loading { opacity: 0; transform: scale(1.03); }
+.pdp-main-img { transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .45s ease !important; }
+
+/* Accordions open smoothly where the browser supports animating to auto height */
+:root { interpolate-size: allow-keywords; }
+.pdp-acc::details-content { height: 0; overflow: hidden; transition: height .4s cubic-bezier(.22, 1, .36, 1), content-visibility .4s allow-discrete; }
+.pdp-acc[open]::details-content { height: auto; }
+
+/* Rails under the details */
+.pdp-rail { padding-top: 2.5rem; }
+.pdp-rail .lx-title { color: var(--pdp-accent); }
+.pdp-rail .product-card { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.pdp-rail .product-card-media { border-radius: 16px; overflow: hidden; background: var(--pdp-soft) !important; }
+.pdp-rail .product-card-body { background: transparent !important; padding: .75rem .1rem 0 !important; }
+.pdp-rail .card-cat-line { display: none; }
+.pdp-rail .card-title { font-family: var(--font-sans) !important; font-size: .92rem !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.35 !important;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; margin: 0 0 .35rem !important; }
+.pdp-rail .card-title a { color: var(--pdp-text); }
+.pdp-rail .card-off { color: var(--pdp-accent); }
+.pdp-rail .card-add-btn { width: 100%; background: var(--pdp-accent) !important; border-color: var(--pdp-accent) !important; }
+.pdp-rail .product-card { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+.pdp-rail .product-card:hover { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) {
+  .pdp-acc::details-content { transition: none; }
+  .pdp-main-img { transition: none !important; }
+  .pdp-rail .product-card { transition: none; }
+}
+
+/* Page background follows the store on product and store pages only (other pages keep the site colour) */
+body:has(.pdp-theme-silver), body:has(.store-silver) { background: #FFFFFF; }
+body:has(.pdp-theme-gold), body:has(.store-gold) { background: #EFE6DA; }
+.pdp-container .pdp-delivery { background: var(--pdp-soft) !important; border-color: transparent !important; }
+.pdp-container .pdp-delivery button { background: var(--pdp-accent) !important; color: #fff !important; }
+.pdp-container .pdp-delivery input { background: #fff !important; }
+@media (max-width: 991px) { .pdp-container { padding-top: 3.25rem; } } /* room for the Silver | Gold switch above the breadcrumb */

@@ -215,6 +215,11 @@
      */
     animateStorefront: function () {
       const once = (el) => ({ trigger: el, start: 'top 92%', toggleActions: 'play none none none', once: true });
+      // Product page: photo settles in, then the details rise one after another
+      const pdpStage = document.querySelector('.pdp-container .pdp-stage');
+      if (pdpStage) gsap.fromTo(pdpStage, { opacity: 0, scale: 0.98 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' });
+      const pdpInfo = document.querySelectorAll('.pdp-container .pdp-info > *');
+      if (pdpInfo.length) gsap.fromTo(pdpInfo, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.06, ease: 'power3.out', delay: 0.1 });
       const heroLines = document.querySelectorAll('.lx-hero .collection-hero-text > *');
       // fromTo with explicit end values: if this runs twice (a later refresh), it still ends fully visible
       if (heroLines.length) gsap.fromTo(heroLines, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: 'power3.out', delay: 0.15 });
