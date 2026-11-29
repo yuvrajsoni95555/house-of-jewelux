@@ -7483,3 +7483,7 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
 .lx-cat-rail .lx-rail-btn.prev { left: 4px; }
 .lx-cat-rail .lx-rail-btn.next { right: 4px; }
 @media (max-width: 640px) { .lx-cat-rail .lx-rail-btn { top: 37px; } }
+
+/* "coming soon" menu entry: looks like a link, is not one (no empty page) */
+.mega-col .mega-link-soon { padding: .35rem 0; font-size: .88rem; color: var(--color-taupe, #8a7f76); white-space: nowrap; }
+.mob-links .mega-link-soon { min-height: 40px; display: flex; align-items: center; font-size: .92rem; color: var(--color-taupe, #8a7f76); }
