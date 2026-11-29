@@ -14,11 +14,6 @@
     "discountPercent": 20,
     "description": "20% Exclusive VIP Client & Birthday Privilege"
   },
-  "JEWELUX30": {
-    "code": "JEWELUX30",
-    "discountPercent": 30,
-    "description": "30% Festive Season Special on All Silver Jewellery"
-  },
   "SILVER500": {
     "code": "SILVER500",
     "flatDiscountINR": 500,
