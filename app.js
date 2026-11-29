@@ -345,7 +345,7 @@
     if (!hoverImg.startsWith('http') && !hoverImg.startsWith('/')) {
       hoverImg = '/' + hoverImg;
     }
-    const badgeText = p.badge || (p.isNew ? 'New Arrival' : 'BIS 925 Hallmark');
+    const badgeText = p.badge || (p.isNew ? 'New Arrival' : isSolidGold(p) ? 'Solid gold' : 'BIS 925 Hallmark');
 
     return `
       <div class="product-card" data-product-id="${p.id}">
@@ -1042,6 +1042,12 @@
           <div class="lx-creations">${H.creations.tiles.map(([t, src, alt, link]) => `<a class="lx-feature lx-wipe" href="${escHtml(link)}">${img(src, alt)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(t)}</span></span></a>`).join('')}</div>
         </section>` : ''}
 
+        ${H.assure ? `<section class="container lx-section lx-assure" aria-label="${escHtml(H.assure.title)}">
+          ${head(H.assure.eyebrow, H.assure.title)}
+          <ul class="lx-pills">${(H.promise || []).map(([t, d]) => `<li><span class="lx-pill-icon" aria-hidden="true">✦</span><span><strong>${escHtml(t)}</strong><br>${escHtml(d)}</span></li>`).join('')}</ul>
+          ${H.strip ? `<p class="lx-strip">${H.strip.map(([t, d]) => `<span><strong>${escHtml(t)}</strong>${escHtml(d)}</span>`).join('')}</p>` : ''}
+        </section>` : ''}
+
         ${all.length ? `<section class="container lx-section" aria-label="Shop by category">
           ${head('Shop by category', 'Find your piece')}
           <div class="lx-circles">${circlesHtml(all, base, null)}</div>
@@ -1059,6 +1065,18 @@
             <a class="lx-btn lx-btn-gold" href="${escHtml(H.customise.link)}">${escHtml(H.customise.cta)}</a>
           </div>
         </section>` : ''}
+
+        ${H.occasions ? `<section class="container lx-section" aria-label="${escHtml(H.occasions.title)}">
+          ${head(H.occasions.eyebrow, H.occasions.title)}
+          <div class="lx-occasions">${H.occasions.tiles.map(([t, src, alt, link]) => `<a class="lx-feature lx-wipe" href="${escHtml(link)}">${img(src, alt)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(t)}</span></span></a>`).join('')}</div>
+        </section>` : ''}
+
+        ${H.bonds ? `<section class="lx-bonds" aria-label="${escHtml(H.bonds.title)}"><div class="container lx-section">
+          ${head(H.bonds.eyebrow, H.bonds.title)}
+          <div class="lx-tiles">${H.bonds.tiles.map(([t, d]) => `<a class="lx-tile" href="${escHtml(H.bonds.link)}"><span class="lx-tile-label">${escHtml(t)}</span><span class="lx-tile-count">${escHtml(d)}</span></a>`).join('')}</div>
+        </div></section>` : ''}
+
+        ${(H.reviews || []).length ? `<section class="container lx-section" aria-label="Client stories">${head('Client stories', 'Moments, made in gold')}<div class="lx-tiles">${H.reviews.map(([q, name]) => `<figure class="lx-tile lx-review"><blockquote>${escHtml(q)}</blockquote><figcaption>${escHtml(name)}</figcaption></figure>`).join('')}</div></section>` : ''}
 
         ${best.length ? `<section class="container lx-section" aria-label="Bestsellers">${head('Most loved', 'Bestsellers', base + '?sort=bestselling')}${rail(best, 'bestsellers')}</section>` : ''}
 
@@ -1091,10 +1109,10 @@
           </div>
         </section>` : ''}
 
-        <section class="container lx-section lx-trust" aria-label="Our promise">
+        ${H.assure ? '' : `<section class="container lx-section lx-trust" aria-label="Our promise">
           ${(H.promise || [])
             .map(([t, d]) => `<div class="lx-trust-item trust-item"><span class="lx-trust-title">${t}</span><span>${d}</span></div>`).join('')}
-        </section>
+        </section>`}
 
         <section class="container lx-section" aria-label="From the journal" id="lx-journal"></section>
       </div>`;

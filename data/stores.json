@@ -143,21 +143,21 @@
               "#custom-order"
             ],
             [
-              "Bridal sets",
-              "images/pillar_heritage_craft_temple.webp",
-              "Bride in a gold silk saree wearing a long temple necklace",
+              "Chains & pendants",
+              "images/authentic_hero_editorial.webp",
+              "Layered gold chains with a blue stone pendant and a crescent charm",
               "#custom-order"
             ],
             [
-              "Festive gold",
-              "images/pillar_contemporary_luxury.webp",
-              "Woman in a red saree wearing a gold choker and bangles",
+              "Temple jewellery",
+              "images/pillar_heritage_craft_clean.webp",
+              "Temple-style gold necklace worn with an ivory silk saree",
               "#custom-order"
             ],
             [
-              "Everyday gold",
-              "images/user_flagship_hero_model.webp",
-              "Fine gold chains and rings worn with a white shirt",
+              "Statement pieces",
+              "images/craftsmanship_panther_bench_banner.webp",
+              "Gold panther jewel resting on dark wood and satin",
               "#custom-order"
             ]
           ]
@@ -196,6 +196,10 @@
             [
               "White gold",
               "#E4E4E2"
+            ],
+            [
+              "Dual tone",
+              "linear-gradient(135deg, #D4AF37 50%, #E4E4E2 50%)"
             ]
           ],
           "cta": "Customise now",
@@ -233,7 +237,69 @@
             "Free insured shipping",
             "On orders from ₹2,500 across India."
           ]
-        ]
+        ],
+        "assure": {
+          "eyebrow": "Our assurance",
+          "title": "Gold you can trust"
+        },
+        "strip": [
+          [
+            "Free insured shipping",
+            "On orders from ₹2,500 across India"
+          ],
+          [
+            "Private consultation",
+            "At our Jaipur atelier or on a video call"
+          ]
+        ],
+        "occasions": {
+          "eyebrow": "Shop by occasion",
+          "title": "Gold for every moment",
+          "tiles": [
+            [
+              "Bridal",
+              "images/pillar_heritage_craft_temple.webp",
+              "Bride in a gold silk saree wearing a long temple necklace",
+              "#custom-order"
+            ],
+            [
+              "Festive",
+              "images/pillar_contemporary_luxury.webp",
+              "Woman in a red saree wearing a gold choker and bangles",
+              "#custom-order"
+            ],
+            [
+              "Everyday",
+              "images/user_flagship_hero_model.webp",
+              "Fine gold chains and rings worn with a white shirt",
+              "#custom-order"
+            ]
+          ]
+        },
+        "bonds": {
+          "eyebrow": "Curated for every bond",
+          "title": "Gifts in gold",
+          "link": "#custom-order",
+          "tiles": [
+            [
+              "Mother",
+              "A piece to say thank you."
+            ],
+            [
+              "Wife",
+              "For anniversaries and new beginnings."
+            ],
+            [
+              "Sister",
+              "For rakhi, weddings and milestones."
+            ],
+            [
+              "Daughter",
+              "An heirloom to grow with her."
+            ]
+          ]
+        },
+        "reviews": []
       }
     }
   ],
