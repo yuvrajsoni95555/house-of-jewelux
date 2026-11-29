@@ -42,6 +42,50 @@
         "brooches": "Our silver brooches are handcrafted in BIS hallmarked 925 sterling silver, many in a gold-plated finish, and set with moissanite, lab-grown diamonds, pearls, enamel or coloured stones. Designs draw on birds, flowers, animals and temple motifs, and work as well on a sherwani or bandhgala as on a saree, blazer or coat.\n\nEach product page lists the size, weight and stones, and the pin fitting is designed to hold securely on heavier fabrics. Pin brooches through a double layer of cloth where you can, close the clasp fully, and store each piece in its own pouch so the pin and stones stay protected. A brooch also makes a lasting gift for weddings and festive occasions.",
         "everyday-essentials": "Everyday Essentials brings together our silver pieces under ₹15,000: easy rings, earrings and necklaces that suit daily wear, the office and small celebrations. Every piece is BIS hallmarked 925 sterling silver, finished in rhodium or gold plating, and set with the same moissanite, lab-grown diamonds and stones as our wider range.\n\nThis edit updates on its own as prices change, so it always shows what is available below ₹15,000 today. Wear these pieces often; silver looks its best when it is worn. Keep them away from perfume, chlorine and harsh soaps, store them separately, and wipe them with a soft cloth to keep their shine. Each product page lists the metal, stones, size and weight.",
         "gifting": "Gifting shows every piece in our silver store, sorted from the lowest price up, so you can start with your budget and choose from there. Every gift is BIS hallmarked 925 sterling silver, in a rhodium or gold-plated finish, and made in our Jaipur atelier.\n\nOrders from ₹2,500 ship free and insured across India. Use the price filter to stay within a budget, or the collection filter for themes such as bridal, nature-inspired or everyday luxury. Each product page lists the metal, stones, size and weight, so you can be sure of what you are giving. For birthdays, anniversaries and weddings, rings, earrings and pendants are the gifts our clients choose most."
+      },
+      "home": {
+        "heroTitle": [
+          "925 Sterling Silver",
+          "Jewellery"
+        ],
+        "cta": {
+          "label": "Shop all silver",
+          "link": "/silver-jewellery/"
+        },
+        "collectionsTitle": "Stories in silver",
+        "band": {
+          "eyebrow": "The gold store",
+          "title": "Solid gold, made in our atelier",
+          "text": "Our solid gold collection is being crafted in the atelier. Until it arrives, explore our gold-plated 925 silver, or book a consultation for a gold piece made for you.",
+          "ctas": [
+            [
+              "Visit the gold store",
+              "/gold-jewellery/"
+            ],
+            [
+              "Book a consultation",
+              "#appointment"
+            ]
+          ]
+        },
+        "promise": [
+          [
+            "BIS hallmarked 925 silver",
+            "Every piece is stamped and certified."
+          ],
+          [
+            "Free insured shipping",
+            "On orders from ₹2,500 across India."
+          ],
+          [
+            "14-day returns",
+            "Return or exchange within 14 days."
+          ],
+          [
+            "Made in Jaipur",
+            "Designed and finished in our atelier."
+          ]
+        ]
       }
     },
     {
@@ -55,8 +99,91 @@
       "seoDesc": "Solid gold jewellery from the House of Jewelux atelier in Jaipur. Book a private consultation for a gold piece made for you.",
       "hero": "images/user_floral_diamond_earrings.webp",
       "promo": "images/user_falcon_brooch_royal_gold.webp",
-      "banners": [],
-      "intro": "Our gold store is for solid gold jewellery only, kept separate from our silver so that every piece is described exactly as it is. The first solid gold pieces are being made in our Jaipur atelier and will appear here, with their purity, weight and price, as soon as they are ready.\n\nUntil then, you can book a private consultation to discuss a gold piece made for you, or explore our gold-plated 925 silver, which has the warmth of gold on a hallmarked silver core. Gold-plated pieces always live in the silver store and are clearly labelled, so you will never mistake plating for solid gold."
+      "banners": [
+        {
+          "image": "images/pillar_heritage_craft_clean.webp",
+          "alt": "Temple-style gold necklace worn with an ivory silk saree",
+          "caption": "Heirloom gold, made to order",
+          "cta": "Commission a piece",
+          "link": "#custom-order"
+        },
+        {
+          "image": "images/authentic_hero_editorial.webp",
+          "alt": "Layered gold chains with a blue stone pendant and a crescent charm",
+          "caption": "Everyday gold, made for you",
+          "cta": "Book a consultation",
+          "link": "#appointment"
+        },
+        {
+          "image": "images/craftsmanship_panther_bench_banner.webp",
+          "alt": "Gold panther jewel resting on dark wood and satin",
+          "caption": "Crafted at our Jaipur atelier",
+          "cta": "Our craftsmanship",
+          "link": "#craftsmanship"
+        }
+      ],
+      "intro": "Our gold store is for solid gold jewellery only, kept separate from our silver so that every piece is described exactly as it is. The first solid gold pieces are being made in our Jaipur atelier and will appear here, with their purity, weight and price, as soon as they are ready.\n\nUntil then, you can book a private consultation to discuss a gold piece made for you, or explore our gold-plated 925 silver, which has the warmth of gold on a hallmarked silver core. Gold-plated pieces always live in the silver store and are clearly labelled, so you will never mistake plating for solid gold.",
+      "home": {
+        "heroTitle": [
+          "Solid Gold",
+          "Jewellery"
+        ],
+        "cta": {
+          "label": "Book a gold consultation",
+          "link": "#appointment"
+        },
+        "collectionsTitle": "Stories in gold",
+        "madeForYou": [
+          [
+            "Custom gold jewellery",
+            "Design a piece with our atelier, from sketch to finish.",
+            "#custom-order"
+          ],
+          [
+            "Book a consultation",
+            "Visit the Jaipur atelier or talk to us on a video call.",
+            "#appointment"
+          ],
+          [
+            "Talk to our concierge",
+            "Ask about purity, weight, sizes and timelines.",
+            "#contact"
+          ]
+        ],
+        "band": {
+          "eyebrow": "Available now",
+          "title": "Gold-plated 925 silver",
+          "text": "The warmth of gold on a hallmarked silver core. Gold-plated pieces live in our silver store and are always labelled as plated.",
+          "ctas": [
+            [
+              "Shop gold-plated silver",
+              "/silver-jewellery/?finish=gold-plated"
+            ],
+            [
+              "Visit the silver store",
+              "/silver-jewellery/"
+            ]
+          ]
+        },
+        "promise": [
+          [
+            "Solid gold only",
+            "Never plated, never mixed with silver."
+          ],
+          [
+            "Purity on every piece",
+            "Each piece lists its purity and weight."
+          ],
+          [
+            "Made to order",
+            "Commission a piece in our Jaipur atelier."
+          ],
+          [
+            "Free insured shipping",
+            "On orders from ₹2,500 across India."
+          ]
+        ]
+      }
     }
   ],
   "categories": [

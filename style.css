@@ -7427,3 +7427,15 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
 .store-silver .card-off, .lx-home .card-off, .pdp-theme-silver .card-off, .pdp-rail .card-off { color: var(--sv-coral) !important; }
 .pdp-theme-silver .pdp-discount-badge { background: var(--sv-coral) !important; color: #fff !important; }
 .pdp-theme-silver { --pdp-text: var(--sv-ink); }
+
+/* Gold store landing uses the same storefront as the homepage: the silver variables are re-pointed to the Gold palette here */
+.lx-home.store-gold { --sv-white: #FBF7EF; --sv-mist: #EFE6DA; --sv-grey: #A88462; --sv-wine: #3A2418; --sv-rose: #EFE6DA; --sv-coral: #6B4A2E; --sv-ink: #1A120E; background: #FBF7EF; }
+.lx-home.store-gold .lx-eyebrow { color: #A88462; }
+.lx-home.store-gold .lx-hero .lx-eyebrow { color: #D5C4AE; }
+.lx-home.store-gold .lx-btn { background: #A88462; color: #1A120E; }
+.lx-home.store-gold .lx-trust-item { border-top-color: #A88462; }
+.lx-made .lx-tile { min-height: 160px; }
+.lx-made .lx-tile-count { font-size: .85rem; line-height: 1.5; }
+.lx-made { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 991px) { .lx-made { grid-template-columns: 1fr; } }
+.lx-home.store-gold .lx-btn-ghost { background: transparent; border: 1px solid #D5C4AE; color: #D5C4AE; }

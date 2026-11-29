@@ -872,6 +872,7 @@
   const PRICES = [['under-15000', 'Under ₹15,000', 0, 15000], ['15000-25000', '₹15,000 – ₹25,000', 15000, 25000], ['25000-50000', '₹25,000 – ₹50,000', 25000, 50000], ['over-50000', '₹50,000+', 50000, Infinity]];
 
   function renderStorePage(container, store, catId) {
+    if (store.finish === 'gold' && !catId) { renderStoreHome(container, store); return; }
     const f = state.storeFilters;
     const cats = state.stores.categories;
     const all = storeItems(store);
@@ -995,10 +996,11 @@
 
   // ==================== HOMEPAGE = SILVER STOREFRONT (like giva.co, our own design) ====================
   // Every section is built from real products and data; nothing is a sample number.
-  function renderStoreHome(container) {
-    const store = (state.stores.stores || []).find((s) => s.finish === 'silver');
+  // The homepage (Silver) and the Gold store landing share this storefront; each store's text lives in data/stores.json (home)
+  function renderStoreHome(container, storeArg) {
+    const store = storeArg || (state.stores.stores || []).find((s) => s.finish === 'silver');
     if (!store) { renderHomePage(container); return; }
-    const gold = state.stores.stores.find((s) => s.finish === 'gold');
+    const H = store.home || {};
     const all = storeItems(store);
     const base = `/${store.slug}/`;
     const firstImg = (list) => (list.find((p) => p.image) || {}).image;
@@ -1016,63 +1018,68 @@
     const banners = store.banners || [];
     const pieces = (n) => n + (n === 1 ? ' piece' : ' pieces');
 
-    setPageSeo(); // the homepage keeps the site's own title, description and organisation data
+    if (storeArg) setPageSeo(store.seoTitle, store.seoDesc); else setPageSeo(); // the homepage keeps the site's own title, description and organisation data
     container.innerHTML = `
-      <div class="store store-silver lx-home">
+      <div class="store store-${escHtml(store.finish)} lx-home">
         <section class="collection-hero-wide store-hero store-slider lx-hero" aria-roledescription="carousel" aria-label="Highlights">
           ${banners.map((b, i) => `<img class="collection-hero-bg store-slide ${i ? '' : 'is-active'}" src="${escHtml(b.image)}" alt="${escHtml(b.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />`).join('')}
           <div class="collection-hero-overlay"></div>
           <div class="container" style="position: relative; z-index: 3;">
             <div class="collection-hero-text">
               <p class="lx-eyebrow">House of Jewelux · Jaipur</p>
-              <h1 class="collection-hero-title lx-hero-title"><span>925 Sterling Silver</span><span>Jewellery</span></h1>
+              <h1 class="collection-hero-title lx-hero-title">${(H.heroTitle || [store.name]).map((t) => `<span>${escHtml(t)}</span>`).join('')}</h1>
               <p class="collection-hero-sub">${escHtml(store.tagline)}</p>
               ${banners.map((b, i) => `<p class="store-slide-cap" ${i ? 'hidden' : ''}>${escHtml(b.caption || '')} <a href="${escHtml(b.link || base)}">${escHtml(b.cta || 'Shop now')} →</a></p>`).join('')}
-              <p class="lx-hero-cta"><a class="lx-btn" href="${base}">Shop all silver</a></p>
+              <p class="lx-hero-cta"><a class="lx-btn" href="${escHtml((H.cta || {}).link || base)}">${escHtml((H.cta || {}).label || 'Shop now')}</a></p>
             </div>
           </div>
           ${banners.length > 1 ? `<button type="button" class="store-slide-arrow prev" aria-label="Previous banner">‹</button><button type="button" class="store-slide-arrow next" aria-label="Next banner">›</button>
           <div class="store-slide-dots">${banners.map((b, i) => `<button type="button" aria-label="Show banner ${i + 1}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
         </section>
 
-        <section class="container lx-section" aria-label="Shop by category">
+        ${all.length ? `<section class="container lx-section" aria-label="Shop by category">
           ${head('Shop by category', 'Find your piece')}
           <div class="lx-circles">${circlesHtml(all, base, null)}</div>
-        </section>
+        </section>` : ''}
+
+        ${H.madeForYou ? `<section class="container lx-section" aria-label="Made for you">
+          ${head('Made for you', 'Gold, crafted to your wish')}
+          <div class="lx-tiles lx-made">${H.madeForYou.map(([t, d, link]) => `<a class="lx-tile" href="${escHtml(link)}"><span class="lx-tile-label">${escHtml(t)}</span><span class="lx-tile-count">${escHtml(d)}</span></a>`).join('')}</div>
+        </section>` : ''}
 
         ${best.length ? `<section class="container lx-section" aria-label="Bestsellers">${head('Most loved', 'Bestsellers', base + '?sort=bestselling')}${rail(best, 'bestsellers')}</section>` : ''}
 
-        <section class="container lx-section" aria-label="Shop by price">
+        ${bands.length ? `<section class="container lx-section" aria-label="Shop by price">
           ${head('Gifting made easy', 'Shop by price')}
           <div class="lx-tiles">${bands.map(({ b, n }) => `<a class="lx-tile lx-price" href="${base}?price=${b[0]}"><span class="lx-tile-label">${escHtml(b[1])}</span><span class="lx-tile-count">${pieces(n)}</span></a>`).join('')}</div>
-        </section>
+        </section>` : ''}
 
         ${fresh.length ? `<section class="container lx-section" aria-label="New arrivals">${head('Just in', 'New arrivals', base + '?sort=new')}${rail(fresh, 'new arrivals')}</section>` : ''}
 
-        <section class="container lx-section" aria-label="Shop by finish">
+        ${rhodium.length || plated.length ? `<section class="container lx-section" aria-label="Shop by finish">
           ${head('Shop by finish', 'Two finishes, one silver')}
           <div class="lx-split">
             ${[['rhodium', 'Silver (rhodium)', 'A bright white finish that helps slow tarnish.', rhodium], ['gold-plated', 'Gold-plated silver', 'The warmth of gold on a hallmarked silver core.', plated]].filter((x) => x[3].length).map(([id, name, text, list]) => `
               <a class="lx-feature lx-wipe" href="${base}?finish=${id}">${img(firstImg(list), name)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(name)}</span><span>${escHtml(text)}</span><span class="lx-feature-cta">Shop ${pieces(list.length)} →</span></span></a>`).join('')}
           </div>
-        </section>
+        </section>` : ''}
 
         ${cols.length ? `<section class="container lx-section" aria-label="Collections">
-          ${head('Collections', 'Stories in silver')}
+          ${head('Collections', H.collectionsTitle || 'Collections')}
           <div class="lx-collections">${cols.map(({ id, name, list }) => `<a class="lx-feature lx-wipe" href="#collections/${id}">${img(firstImg(list), name)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(name)}</span><span class="lx-feature-cta">Explore ${pieces(list.length)} →</span></span></a>`).join('')}</div>
         </section>` : ''}
 
-        ${gold ? `<section class="lx-gold-band" aria-label="Gold jewellery">
+        ${H.band ? `<section class="lx-gold-band" aria-label="${escHtml(H.band.title)}">
           <div class="container lx-gold-inner">
-            <p class="lx-eyebrow">The gold store</p>
-            <h2 class="lx-title"><span>Solid gold, made in our atelier</span></h2>
-            <p>${escHtml(gold.comingSoon || '')}</p>
-            <p class="lx-gold-ctas"><a class="lx-btn lx-btn-gold" href="/${gold.slug}/">Visit the gold store</a> <a class="lx-btn lx-btn-ghost" href="#appointment">Book a consultation</a></p>
+            <p class="lx-eyebrow">${escHtml(H.band.eyebrow)}</p>
+            <h2 class="lx-title"><span>${escHtml(H.band.title)}</span></h2>
+            <p>${escHtml(H.band.text || '')}</p>
+            <p class="lx-gold-ctas">${(H.band.ctas || []).map(([l, link], i) => `<a class="lx-btn ${i ? 'lx-btn-ghost' : 'lx-btn-gold'}" href="${escHtml(link)}">${escHtml(l)}</a>`).join(' ')}</p>
           </div>
         </section>` : ''}
 
         <section class="container lx-section lx-trust" aria-label="Our promise">
-          ${[['BIS hallmarked 925 silver', 'Every piece is stamped and certified.'], ['Free insured shipping', 'On orders from ₹2,500 across India.'], ['14-day returns', 'Return or exchange within 14 days.'], ['Made in Jaipur', 'Designed and finished in our atelier.']]
+          ${(H.promise || [])
             .map(([t, d]) => `<div class="lx-trust-item trust-item"><span class="lx-trust-title">${t}</span><span>${d}</span></div>`).join('')}
         </section>
 
