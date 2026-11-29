@@ -198,6 +198,7 @@
           this.animateTrustRibbon();
           this.animateCraftsmanshipTimeline();
           this.animateFooter();
+          this.animateStorefront();
           ScrollTrigger.refresh();
           ScrollTrigger.update();
         });
@@ -207,6 +208,33 @@
     /**
      * Genomines-style Masked Title & Subtitle Reveals
      */
+    /**
+     * Storefront (homepage) motion: hero lines rise in, section titles slide up from behind a mask,
+     * eyebrows settle from wide letter-spacing, circles and tiles stagger in, feature images wipe open.
+     * Transform/opacity/clip-path only; skipped entirely with prefers-reduced-motion (see refreshTriggers).
+     */
+    animateStorefront: function () {
+      const once = (el) => ({ trigger: el, start: 'top 92%', toggleActions: 'play none none none', once: true });
+      const heroLines = document.querySelectorAll('.lx-hero .collection-hero-text > *');
+      // fromTo with explicit end values: if this runs twice (a later refresh), it still ends fully visible
+      if (heroLines.length) gsap.fromTo(heroLines, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: 'power3.out', delay: 0.15 });
+      document.querySelectorAll('.lx-section .lx-title > span, .lx-gold-band .lx-title > span').forEach((el) => {
+        gsap.fromTo(el, { yPercent: 110 }, { yPercent: 0, duration: 0.95, ease: 'power3.out', scrollTrigger: once(el) });
+      });
+      document.querySelectorAll('.lx-section .lx-eyebrow, .lx-gold-band .lx-eyebrow').forEach((el) => {
+        gsap.fromTo(el, { opacity: 0, letterSpacing: '0.5em' }, { opacity: 1, letterSpacing: '0.2em', duration: 1.1, ease: 'power2.out', scrollTrigger: once(el) });
+      });
+      [['.lx-circles', '.lx-circle'], ['.lx-tiles', '.lx-tile'], ['.lx-trust', '.lx-trust-item'], ['.lx-journal', '.lx-post']].forEach(([wrap, item]) => {
+        document.querySelectorAll(wrap).forEach((w) => {
+          const items = w.querySelectorAll(item);
+          if (items.length) gsap.fromTo(items, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: once(w) });
+        });
+      });
+      document.querySelectorAll('.lx-wipe').forEach((el, i) => {
+        gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.2, delay: (i % 3) * 0.08, ease: 'power3.inOut', scrollTrigger: once(el) });
+      });
+    },
+
     animateHeadlines: function () {
       const titles = document.querySelectorAll('.section-title, .section-pretitle, .about-story-reveal');
       titles.forEach(el => {

@@ -81,7 +81,7 @@
   <link rel="icon" type="image/svg+xml" href="/brand-identity/svg/jewelux-logo-monogram-emblem.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/brand-identity/apple-touch-icon.png">
   <base href="/">
-  <link rel="stylesheet" href="/style.css?v=20261129_nav1">
+  <link rel="stylesheet" href="/style.css?v=20261129_home6">
   <style id="bulletproof-luxury-footer-styles">
     /* High-Priority Ultra-Luxurious Footer Styles - Mapped to Brand Swatches */
     #app-view {
@@ -585,23 +585,12 @@
 
   <!-- ==================== 3. MAIN DYNAMIC APP CONTAINER ==================== -->
   <main id="app-view">
-    <!-- Initial Front Hero Section (Instant First Paint - Eliminates Footer Flash) -->
-    <section class="hero-slider" id="hero-slider">
-      <div class="hero-slide active" style="background: #1A120E; min-height: 85vh; display: flex; align-items: center; justify-content: center; position: relative;">
-        <div class="scene-content-center" style="text-align: center; max-width: 800px; padding: 2rem; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 3.5rem;">
-          <div class="hero-brand-center-lockup">
-            <picture>
-              <source srcset="/brand-identity/house_of_jewelux_official_logo.webp" type="image/webp">
-              <img src="/brand-identity/house_of_jewelux_official_logo.png" alt="House of Jewelux — Where Elegance Becomes Eternal" class="hero-brand-official-logo" width="380" height="372" fetchpriority="high" decoding="sync" />
-            </picture>
-          </div>
-        </div>
-        <div class="hero-scene-cta">
-          <a href="#collections/all" class="btn-gold hero-cta-btn">
-            <span>Explore The Collections</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-          </a>
-        </div>
+    <!-- First paint before app.js renders the Silver storefront (same height and colours, so nothing jumps) -->
+    <section class="lx-prerender" style="min-height: 70vh; display: flex; align-items: center; background: linear-gradient(90deg, #FFFFFF 0%, #E8E6EB 100%);">
+      <div class="container">
+        <p style="margin: 0 0 .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8C8890;">House of Jewelux · Jaipur</p>
+        <h1 style="margin: 0; font-family: var(--font-serif); font-weight: 500; color: #570B19; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1;">925 Sterling Silver<br>Jewellery</h1>
+        <p style="margin: 1.25rem 0 0;"><a href="/silver-jewellery/" style="color: #570B19; font-weight: 700;">Shop all silver →</a></p>
       </div>
     </section>
   </main>
@@ -850,9 +839,8 @@
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
-  <script src="/motion-engine.js?v=20261123_hero_mobile_v34" defer></script>
-  <script src="/hero-cinematic.js?v=20261128_hero_precision_v1" defer></script>
-  <script src="/app.js?v=20261129_nav1" defer></script>
+  <script src="/motion-engine.js?v=20261129_store2" defer></script>
+  <script src="/app.js?v=20261129_home6" defer></script>
   <script src="/visual-editor.js?v=20261123_hero_mobile_v34" defer></script>
 
   <!-- ==================== APPOINTMENT BOOKING MODAL (JAIPUR JEWELS) ==================== -->

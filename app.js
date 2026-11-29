@@ -178,14 +178,15 @@
 
     const storeRoute = storeFromRoute(route);
     if (route === 'home' || route === '') {
-      renderHomePage(appView);
+      renderStoreHome(appView);
     } else if (storeRoute) {
       // ?finish= and ?price= (menu links) pre-select a filter; the old /gold-plated-jewellery/ address opens Silver with Gold-plated selected
       const q = new URLSearchParams(location.search);
       const qFinish = q.get('finish') || (/^\/?gold-plated-jewellery/.test(route) ? 'gold-plated' : null);
       if (qFinish !== null && storeRoute.store.finish === 'silver') state.storeFilters.finish = qFinish;
       if (q.get('price') !== null) state.storeFilters.price = q.get('price');
-      if (qFinish !== null || q.get('price') !== null) history.replaceState(null, '', '/' + storeRoute.store.slug + '/' + (storeRoute.cat ? storeRoute.cat + '/' : '') + location.hash);
+      if (q.get('sort') !== null) state.storeFilters.sort = q.get('sort');
+      if (qFinish !== null || q.get('price') !== null || q.get('sort') !== null) history.replaceState(null, '', '/' + storeRoute.store.slug + '/' + (storeRoute.cat ? storeRoute.cat + '/' : '') + location.hash);
       renderStorePage(appView, storeRoute.store, storeRoute.cat);
     } else if (route === 'collections' || route === 'shop' || route === 'all' || route.startsWith('collections/') || ['gold', 'silver', 'diamond', 'gemstone', 'gold-category', 'silver-category', 'diamond-category', 'gemstone-category'].includes(route)) {
       let colId = 'all';
@@ -207,10 +208,10 @@
       const prodId = route.split('/')[1];
       renderPDP(appView, prodId);
     } else if (route === 'appointment') {
-      renderHomePage(appView);
+      renderStoreHome(appView);
       setTimeout(() => window.HJ.openAppointmentModal(), 150);
     } else if (route === 'track-order') {
-      renderHomePage(appView);
+      renderStoreHome(appView);
       setTimeout(() => window.HJ.openTrackOrderModal(), 150);
     } else if (route === 'whats-new') {
       renderCollectionPage(appView, 'new-arrivals');
@@ -225,7 +226,7 @@
     } else if (route === 'admin') {
       location.href = '/admin.html';
     } else if (route === 'edit' || route === 'editor') {
-      renderHomePage(appView);
+      renderStoreHome(appView);
       setTimeout(() => window.HJ.toggleEditorMode(true), 120);
     } else if (/^blog(\/|$)/.test(route)) {
       renderBlog(appView, route.replace(/\/(index\.html)?$/, ''));
@@ -248,7 +249,7 @@
       if (matchedCat) {
         renderCollectionPage(appView, matchedCat.id);
       } else {
-        renderHomePage(appView);
+        renderStoreHome(appView);
       }
     }
 
@@ -268,7 +269,7 @@
     // Store switch: the store you are in (store page, or the metal of the product you are viewing) is highlighted and remembered
     const prodRoute = route.match(/^\/?products\/([^/]+)/);
     const prodHere = prodRoute && state.products.find((p) => p.handle === prodRoute[1] || p.id === prodRoute[1]);
-    const storeHere = storeRoute ? storeRoute.store.finish : prodHere ? (isSolidGold(prodHere) ? 'gold' : isSilver(prodHere) ? 'silver' : '') : '';
+    const storeHere = storeRoute ? storeRoute.store.finish : prodHere ? (isSolidGold(prodHere) ? 'gold' : isSilver(prodHere) ? 'silver' : '') : (route === '' || route === 'home') ? 'silver' : ''; // the homepage is the Silver storefront
     if (storeHere) sessionStorage.setItem('hj_store', storeHere);
     const activeStore = storeHere || sessionStorage.getItem('hj_store') || '';
     document.body.dataset.store = activeStore;
@@ -962,6 +963,128 @@
       </div>
       </div>`;
     initStoreSlider(container);
+  }
+
+  // ==================== HOMEPAGE = SILVER STOREFRONT (like giva.co, our own design) ====================
+  // Every section is built from real products and data; nothing is a sample number.
+  function renderStoreHome(container) {
+    const store = (state.stores.stores || []).find((s) => s.finish === 'silver');
+    if (!store) { renderHomePage(container); return; }
+    const gold = state.stores.stores.find((s) => s.finish === 'gold');
+    const all = storeItems(store);
+    const base = `/${store.slug}/`;
+    const typeCats = state.stores.categories.filter((c) => !c.all && !c.maxPrice);
+    const firstImg = (list) => (list.find((p) => p.image) || {}).image;
+    const img = (src, alt, extra = '') => `<img src="${escHtml(src || '')}" alt="${escHtml(alt)}" loading="lazy" decoding="async" ${extra}>`;
+    const head = (eyebrow, title, link) => `<div class="lx-head"><p class="lx-eyebrow">${escHtml(eyebrow)}</p><h2 class="lx-title"><span>${escHtml(title)}</span></h2>${link ? `<a class="lx-more" href="${link}">View all <span aria-hidden="true">→</span></a>` : ''}</div>`;
+    const rail = (list, label) => `<div class="lx-rail" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous ${escHtml(label)}">‹</button><div class="lx-rail-track" tabindex="0" aria-label="${escHtml(label)}">${list.map(renderProductCard).join('')}</div><button type="button" class="lx-rail-btn next" aria-label="More ${escHtml(label)}">›</button></div>`;
+
+    const circles = typeCats.map((c) => ({ c, list: all.filter((p) => inCategory(c, p)) })).filter((x) => x.list.length)
+      .concat(state.stores.categories.filter((c) => c.maxPrice || c.all).map((c) => ({ c, list: all.filter((p) => inCategory(c, p)).sort((a, b) => a.price - b.price) })).filter((x) => x.list.length));
+    // Circle photo: one whose alt text shows that kind of piece (some product photos show a different piece), never the same photo twice
+    const usedImgs = new Set();
+    circles.forEach((x) => {
+      const word = (x.c.types || [])[0] ? String(x.c.types[0]).replace(/s$/, '') : '';
+      const fits = (p) => p.image && !usedImgs.has(p.image) && (!word || new RegExp(word, 'i').test(p.imageAlt || ''));
+      const pick = x.list.find(fits) || x.list.find((p) => p.image && !usedImgs.has(p.image)) || x.list[0];
+      x.image = pick && pick.image;
+      usedImgs.add(x.image);
+    });
+    const best = all.filter((p) => p.badge === 'Bestseller').concat(all.filter((p) => p.badge && p.badge !== 'Bestseller')).slice(0, 10);
+    const fresh = all.filter((p) => p.isNew).slice(0, 10);
+    const bands = PRICES.map((b) => ({ b, n: all.filter((p) => p.price >= b[2] && p.price < b[3]).length })).filter((x) => x.n);
+    const rhodium = all.filter(FINISHES.rhodium);
+    const plated = all.filter(FINISHES['gold-plated']);
+    const COLLECTIONS = ['bridal-jewellery', 'nature-inspired', 'everyday-luxury', 'modern-art'];
+    const cols = COLLECTIONS.map((id) => ({ id, name: (state.categories.find((c) => c.id === id) || {}).name || id, list: all.filter((p) => (p.collections || []).includes(id)) })).filter((x) => x.list.length).slice(0, 3);
+    const banners = store.banners || [];
+    const pieces = (n) => n + (n === 1 ? ' piece' : ' pieces');
+
+    setPageSeo(); // the homepage keeps the site's own title, description and organisation data
+    container.innerHTML = `
+      <div class="store store-silver lx-home">
+        <section class="collection-hero-wide store-hero store-slider lx-hero" aria-roledescription="carousel" aria-label="Highlights">
+          ${banners.map((b, i) => `<img class="collection-hero-bg store-slide ${i ? '' : 'is-active'}" src="${escHtml(b.image)}" alt="${escHtml(b.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />`).join('')}
+          <div class="collection-hero-overlay"></div>
+          <div class="container" style="position: relative; z-index: 3;">
+            <div class="collection-hero-text">
+              <p class="lx-eyebrow">House of Jewelux · Jaipur</p>
+              <h1 class="collection-hero-title lx-hero-title"><span>925 Sterling Silver</span><span>Jewellery</span></h1>
+              <p class="collection-hero-sub">${escHtml(store.tagline)}</p>
+              ${banners.map((b, i) => `<p class="store-slide-cap" ${i ? 'hidden' : ''}>${escHtml(b.caption || '')} <a href="${escHtml(b.link || base)}">${escHtml(b.cta || 'Shop now')} →</a></p>`).join('')}
+              <p class="lx-hero-cta"><a class="lx-btn" href="${base}">Shop all silver</a></p>
+            </div>
+          </div>
+          ${banners.length > 1 ? `<button type="button" class="store-slide-arrow prev" aria-label="Previous banner">‹</button><button type="button" class="store-slide-arrow next" aria-label="Next banner">›</button>
+          <div class="store-slide-dots">${banners.map((b, i) => `<button type="button" aria-label="Show banner ${i + 1}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
+        </section>
+
+        <section class="container lx-section" aria-label="Shop by category">
+          ${head('Shop by category', 'Find your piece')}
+          <div class="lx-circles">${circles.map(({ c, image }) => `<a class="lx-circle" href="${base}${c.id}/"><span class="lx-circle-img">${img(image, c.name)}<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg></span><span class="lx-circle-name">${escHtml(c.name)}</span></a>`).join('')}</div>
+        </section>
+
+        ${best.length ? `<section class="container lx-section" aria-label="Bestsellers">${head('Most loved', 'Bestsellers', base + '?sort=bestselling')}${rail(best, 'bestsellers')}</section>` : ''}
+
+        <section class="container lx-section" aria-label="Shop by price">
+          ${head('Gifting made easy', 'Shop by price')}
+          <div class="lx-tiles">${bands.map(({ b, n }) => `<a class="lx-tile lx-price" href="${base}?price=${b[0]}"><span class="lx-tile-label">${escHtml(b[1])}</span><span class="lx-tile-count">${pieces(n)}</span></a>`).join('')}</div>
+        </section>
+
+        ${fresh.length ? `<section class="container lx-section" aria-label="New arrivals">${head('Just in', 'New arrivals', base + '?sort=new')}${rail(fresh, 'new arrivals')}</section>` : ''}
+
+        <section class="container lx-section" aria-label="Shop by finish">
+          ${head('Shop by finish', 'Two finishes, one silver')}
+          <div class="lx-split">
+            ${[['rhodium', 'Silver (rhodium)', 'A bright white finish that helps slow tarnish.', rhodium], ['gold-plated', 'Gold-plated silver', 'The warmth of gold on a hallmarked silver core.', plated]].filter((x) => x[3].length).map(([id, name, text, list]) => `
+              <a class="lx-feature lx-wipe" href="${base}?finish=${id}">${img(firstImg(list), name)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(name)}</span><span>${escHtml(text)}</span><span class="lx-feature-cta">Shop ${pieces(list.length)} →</span></span></a>`).join('')}
+          </div>
+        </section>
+
+        ${cols.length ? `<section class="container lx-section" aria-label="Collections">
+          ${head('Collections', 'Stories in silver')}
+          <div class="lx-collections">${cols.map(({ id, name, list }) => `<a class="lx-feature lx-wipe" href="#collections/${id}">${img(firstImg(list), name)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(name)}</span><span class="lx-feature-cta">Explore ${pieces(list.length)} →</span></span></a>`).join('')}</div>
+        </section>` : ''}
+
+        ${gold ? `<section class="lx-gold-band" aria-label="Gold jewellery">
+          <div class="container lx-gold-inner">
+            <p class="lx-eyebrow">The gold store</p>
+            <h2 class="lx-title"><span>Solid gold, made in our atelier</span></h2>
+            <p>${escHtml(gold.comingSoon || '')}</p>
+            <p class="lx-gold-ctas"><a class="lx-btn lx-btn-gold" href="/${gold.slug}/">Visit the gold store</a> <a class="lx-btn lx-btn-ghost" href="#appointment">Book a consultation</a></p>
+          </div>
+        </section>` : ''}
+
+        <section class="container lx-section lx-trust" aria-label="Our promise">
+          ${[['BIS hallmarked 925 silver', 'Every piece is stamped and certified.'], ['Free insured shipping', 'On orders from ₹2,500 across India.'], ['14-day returns', 'Return or exchange within 14 days.'], ['Made in Jaipur', 'Designed and finished in our atelier.']]
+            .map(([t, d]) => `<div class="lx-trust-item trust-item"><span class="lx-trust-title">${t}</span><span>${d}</span></div>`).join('')}
+        </section>
+
+        <section class="container lx-section" aria-label="From the journal" id="lx-journal"></section>
+      </div>`;
+
+    initStoreSlider(container);
+    container.querySelectorAll('[data-rail]').forEach(initRail);
+    // Journal: the three latest articles
+    fetch('/data/blog.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((data) => {
+      const box = document.getElementById('lx-journal');
+      const posts = data && data.posts ? data.posts.slice(0, 3) : [];
+      if (!box || !posts.length) return;
+      box.innerHTML = head('The journal', 'Care, style and craft', '/blog/') + `<div class="lx-journal">${posts.map((p) => `<a class="lx-post" href="/blog/${escHtml(p.slug)}/"><span class="lx-post-img">${img(p.coverImage, p.coverAlt || p.title)}</span><span class="lx-post-cat">${escHtml(p.category || '')}</span><span class="lx-post-title">${escHtml(p.title)}</span><span class="lx-post-meta">${escHtml(String(p.readingTime || ''))} min read</span></a>`).join('')}</div>`;
+    }).catch(() => {});
+  }
+
+  // Product rails: native swipe on phones; arrows and mouse drag on desktop
+  function initRail(rail) {
+    const track = rail.querySelector('.lx-rail-track');
+    const step = () => Math.max(240, track.clientWidth * 0.8);
+    rail.querySelector('.prev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    rail.querySelector('.next').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    let down = null; let moved = false;
+    track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = { x: e.clientX, left: track.scrollLeft }; moved = false; });
+    window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); track.scrollLeft = down.left - dx; } });
+    window.addEventListener('pointerup', () => { down = null; setTimeout(() => track.classList.remove('is-dragging'), 0); });
+    track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true); // a drag is not a click
   }
 
   // Store switch stays just under the header, and at the top of the screen when the header scrolls away or hides
