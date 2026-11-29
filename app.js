@@ -274,6 +274,8 @@
     if (storeHere) sessionStorage.setItem('hj_store', storeHere);
     const activeStore = storeHere || sessionStorage.getItem('hj_store') || '';
     document.body.dataset.store = activeStore;
+    // About, contact, FAQ, craft and policy pages take the clean white palette through CSS variables (style.css: body[data-inner])
+    document.body.dataset.inner = /^(about|craftsmanship|custom-order|contact|faq|shipping|returns|exchange|cancellation|privacy|terms|cookie|care-guide|jewellery-care|size-guide|warranty)/.test(route) ? '1' : '';
     document.querySelectorAll('.store-switch a').forEach((a) => { if (a.dataset.store === activeStore) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 
     // Update Active Navigation Pill & Account State

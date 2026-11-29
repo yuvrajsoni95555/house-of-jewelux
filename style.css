@@ -7418,3 +7418,7 @@ body:has(.checkout-container), body:has(.lx-cart-page) { background: #FFFFFF; }
 #cart-drawer .drawer-footer { background: #fff !important; border-top: 1px solid var(--sv-mist) !important; }
 #cart-drawer .drawer-body { background: #fff !important; }
 .free-shipping-progress-box { background: var(--sv-mist) !important; border: 0 !important; color: #2E2A2C !important; }
+
+/* Inner pages (about, contact, FAQ, craft, policies): white GIVA-style palette by re-pointing the colour variables they already use */
+body[data-inner="1"] { background: #FFFFFF; }
+body[data-inner="1"] #app-view { --color-warm-ivory: #FFFFFF; --color-soft-offwhite: #FFFFFF; --color-champagne-light: var(--sv-mist); --color-warm-stone-light: var(--sv-mist); --color-deep-heritage-brown: var(--sv-wine); }
