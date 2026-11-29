@@ -7225,3 +7225,70 @@ body[data-store="silver"] .store-switch-thumb::after, body[data-store="gold"] .s
 /* Hero grows with its text on smaller screens; dots are enough there, so the arrows step aside */
 .lx-hero { height: auto; min-height: clamp(460px, 70vh, 640px); padding: 1rem 0 4rem; }
 @media (max-width: 991px) { .lx-hero .store-slide-arrow { display: none; } }
+
+/* ===================== Store pages, part 2: GIVA-style listing (own palette) ===================== */
+/* Slim banner on category pages; the store landing keeps the full slider */
+.store-hero-slim { height: 240px; }
+.store-hero-slim .collection-hero-title { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+@media (max-width: 768px) { .store-hero-slim { height: 190px; } }
+
+/* Category circles on store pages: the current one keeps its ring drawn */
+.store-circles { margin: 1.5rem 0 .5rem; }
+.lx-circle.is-active circle { stroke-dashoffset: 0; }
+.lx-circle.is-active .lx-circle-name { color: var(--sv-wine); font-weight: 700; }
+.store-gold .lx-circle circle { stroke: #A88462; }
+.store-gold .lx-circle.is-active .lx-circle-name { color: #3A2418; }
+.lx-circle-count { font-weight: 500; font-size: .72rem; opacity: .6; }
+
+/* Toolbar: sticks to the top while scrolling the grid */
+.lx-toolbar { position: sticky; top: 56px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+  margin: 0 0 1.25rem; padding: .6rem .25rem; background: rgba(255, 255, 255, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--sv-mist); }
+.store-gold .lx-toolbar { background: rgba(239, 230, 218, .92); border-bottom-color: rgba(168, 132, 98, .35); }
+.lx-count { font-size: .85rem; color: #5A5458; margin-right: auto; }
+.lx-filter-btn { display: none; min-height: 40px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--sv-grey); background: #fff; color: #2E2A2C; font-weight: 700; font-size: .82rem; cursor: pointer; }
+.store-gold .lx-filter-btn { border-color: #A88462; background: #F6F0E8; color: #3A2418; }
+@media (max-width: 991px) { .lx-filter-btn { display: inline-flex; align-items: center; } .lx-count { flex-basis: 100%; order: 3; } }
+
+/* Phone filter bottom sheet */
+.lx-sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: 100%; max-height: 82vh; margin: 0; padding: 0; border: 0; border-radius: 22px 22px 0 0;
+  background: #fff; color: #2E2A2C; display: none; flex-direction: column; overflow: hidden; }
+.lx-sheet[open] { display: flex; animation: lxSheetUp .38s cubic-bezier(.22, 1, .36, 1); }
+.lx-sheet::backdrop { background: rgba(26, 18, 14, .45); backdrop-filter: blur(2px); }
+.lx-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid var(--sv-mist); font-size: 1rem; }
+.lx-sheet-close { width: 40px; height: 40px; border: 0; background: none; font-size: 1.6rem; cursor: pointer; color: inherit; }
+.lx-sheet-body { overflow-y: auto; padding: .5rem 1.25rem; }
+.lx-sheet-foot { padding: .85rem 1.25rem calc(.85rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--sv-mist); }
+.lx-sheet-foot .lx-btn { width: 100%; }
+.store-gold .lx-sheet { background: #F6F0E8; }
+.store-gold .lx-sheet-foot .lx-btn { background: #3A2418; color: #D5C4AE; }
+@keyframes lxSheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+/* the old details panel is replaced by the sheet */
+.store-mfilters { display: none !important; }
+
+/* GIVA-style product cards inside the storefront: photo first, quiet details, price with % off */
+.store .product-card, .lx-home .product-card { background: transparent !important; border: 0 !important; box-shadow: none !important; overflow: visible; }
+.store .product-card-media, .lx-home .product-card-media { border-radius: 16px; overflow: hidden; background: var(--sv-mist) !important; }
+.store-gold .product-card-media { background: #EFE6DA !important; }
+.store .product-card-body, .lx-home .product-card-body { background: transparent !important; padding: .75rem .1rem 0 !important; }
+.store .card-cat-line, .lx-home .card-cat-line { display: none; }
+.store .card-title, .lx-home .card-title { font-family: var(--font-sans) !important; font-size: .92rem !important; font-weight: 500 !important; line-height: 1.35 !important; text-transform: none !important; letter-spacing: 0 !important;
+  margin: 0 0 .35rem !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; }
+.store .card-title a, .lx-home .card-title a { color: #2E2A2C; text-decoration: none; }
+.store .card-price-row, .lx-home .card-price-row { flex-wrap: wrap; gap: .4rem !important; margin-bottom: .65rem !important; }
+.card-off { font-size: .78rem; font-weight: 700; color: #2E7D4F; }
+.store-silver .card-off, .lx-home .card-off { color: var(--sv-wine); }
+.store-gold .card-off { color: #6B4A2E; }
+.store .card-add-btn, .lx-home .card-add-btn { width: 100%; min-height: 42px; }
+.card-add-btn.is-added { animation: lxAdded .5s cubic-bezier(.22, 1, .36, 1); }
+@keyframes lxAdded { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+/* hover: lift, slow zoom, then the second photo fades in */
+.store .product-card, .lx-home .product-card { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+.store .product-card:hover, .lx-home .product-card:hover { transform: translateY(-4px); }
+.store .product-card .main-img, .lx-home .product-card .main-img { transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); }
+.store .product-card:hover .main-img, .lx-home .product-card:hover .main-img { transform: scale(1.05); }
+@media (max-width: 991px) { .store .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.25rem .9rem !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .lx-sheet[open], .card-add-btn.is-added { animation: none; }
+  .store .product-card, .lx-home .product-card, .store .product-card .main-img, .lx-home .product-card .main-img { transition: none; }
+  .store .product-card:hover, .lx-home .product-card:hover { transform: none; }
+}

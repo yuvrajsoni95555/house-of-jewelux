@@ -369,6 +369,7 @@
           <div class="card-price-row" style="display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.85rem;">
             <span class="card-price-current" style="font-size: 1.1rem; font-weight: 700; color: var(--color-espresso);">${formatPrice(p.price)}</span>
             ${(p.compareAtPrice || p.originalPrice) ? `<span class="card-price-original" style="font-size: 0.82rem; color: var(--color-stone-subtle); text-decoration: line-through;">${formatPrice(p.compareAtPrice || p.originalPrice)}</span>` : ''}
+            ${(p.compareAtPrice || p.originalPrice) > p.price ? `<span class="card-off">${Math.round((1 - p.price / (p.compareAtPrice || p.originalPrice)) * 100)}% off</span>` : ''}
           </div>
           <button class="card-add-btn" onclick="window.HJ.addToCart('${p.id}', 1, event)">
             Add To Bag
@@ -901,7 +902,7 @@
     const banners = !cat && all.length ? (store.banners || []) : [];
     const shellTop = `
       <div class="store store-${escHtml(store.finish)}">
-      <section class="collection-hero-wide store-hero ${banners.length ? 'store-slider' : ''}" ${banners.length ? `aria-roledescription="carousel" aria-label="${escHtml(store.name)} highlights"` : ''}>
+      <section class="collection-hero-wide store-hero ${banners.length ? 'store-slider' : ''} ${cat ? 'store-hero-slim' : ''}"${banners.length ? `aria-roledescription="carousel" aria-label="${escHtml(store.name)} highlights"` : ''}>
         ${banners.length ? banners.map((b, i) => `<img class="collection-hero-bg store-slide ${i ? '' : 'is-active'}" src="${escHtml(b.image)}" alt="${escHtml(b.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />`).join('')
           : `<img class="collection-hero-bg" src="${escHtml(store.hero)}" alt="${escHtml(store.name)}" />`}
         <div class="collection-hero-overlay"></div>
@@ -917,10 +918,7 @@
         <div class="store-slide-dots">${banners.map((b, i) => `<button type="button" aria-label="Show banner ${i + 1}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
       </section>
       <div class="container">
-        <nav class="store-cats" aria-label="${escHtml(store.name)} categories">
-          <a href="${base}" class="store-cat ${catId ? '' : 'active'}" ${catId ? '' : 'aria-current="page"'}>All <span>${all.length}</span></a>
-          ${cats.map((c) => { const n = all.filter((p) => inCategory(c, p)).length; return n ? `<a href="${base}${c.id}/" class="store-cat ${c.id === catId ? 'active' : ''}" ${c.id === catId ? 'aria-current="page"' : ''}>${escHtml(c.name)} <span>${n}</span></a>` : ''; }).join('')}
-        </nav>
+        <nav class="lx-circles store-circles" aria-label="${escHtml(store.name)} categories">${circlesHtml(all, base, catId)}</nav>
         ${intro ? `<div class="store-intro">${intro.split(/\n\n+/).map((para) => `<p>${escHtml(para)}</p>`).join('')}</div>` : ''}
         ${!cat ? [['Bestsellers', all.filter((p) => p.badge === 'Bestseller')], ['New arrivals', all.filter((p) => p.isNew && p.badge !== 'Bestseller')]]
           .filter(([, list]) => list.length).map(([h, list]) => `<section class="store-row" aria-label="${h}"><h2 class="store-row-title">${h}</h2><div class="products-grid">${list.slice(0, 4).map(renderProductCard).join('')}</div></section>`).join('') : ''}
@@ -938,7 +936,7 @@
             ${store.finish === 'gold' ? `<p class="store-cross">Prefer silver with a gold finish? <a href="/silver-jewellery/?finish=gold-plated">Shop gold-plated silver →</a></p>` : other ? `<p class="store-cross">Looking for solid gold? <a href="/${other.slug}/">Shop ${escHtml(other.name)} →</a></p>` : ''}`;
     const activeCount = [store.finish === 'silver' && f.finish, f.price, f.stone, f.tag].filter(Boolean).length;
     if (!all.length) {
-      container.innerHTML = `${shellTop.replace(/<nav class="store-cats"[\s\S]*?<\/nav>/, '')}</div>
+      container.innerHTML = `${shellTop.replace(/<nav class="lx-circles store-circles"[\s\S]*?<\/nav>/, '')}</div>
         <div class="store-soon"><p>${escHtml(store.comingSoon || 'New pieces are on their way.')}</p>
           <p><a class="btn-primary" href="/silver-jewellery/?finish=gold-plated">Shop gold-plated silver</a> <a class="btn-gold" href="#appointment">Book a consultation</a></p></div>
         </div></div>`;
@@ -947,9 +945,14 @@
     container.innerHTML = `${shellTop}
           <aside class="filters-sidebar" aria-label="Filters">${filtersHtml}</aside>
           <div class="products-grid-column">
-            <details class="store-mfilters" ${activeCount ? "open" : ""}><summary>Filters${activeCount ? ` (${activeCount})` : ""}</summary>${filtersHtml}</details>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
-              <span style="font-size: 0.85rem; color: var(--color-stone-muted); font-weight: 500;">Showing <strong>${items.length}</strong> of ${inCat.length} pieces</span>
+            <dialog class="lx-sheet" id="lx-filter-sheet" aria-label="Filters">
+              <div class="lx-sheet-head"><strong>Filters</strong><button type="button" class="lx-sheet-close" onclick="window.HJ.toggleFilterSheet(false)" aria-label="Close filters">×</button></div>
+              <div class="lx-sheet-body">${filtersHtml}</div>
+              <div class="lx-sheet-foot"><button type="button" class="lx-btn" onclick="window.HJ.toggleFilterSheet(false)">Show ${items.length} ${items.length === 1 ? 'piece' : 'pieces'}</button></div>
+            </dialog>
+            <div class="lx-toolbar">
+              <button type="button" class="lx-filter-btn" onclick="window.HJ.toggleFilterSheet(true)">Filters${activeCount ? ` (${activeCount})` : ''}</button>
+              <span class="lx-count">Showing <strong>${items.length}</strong> of ${inCat.length} pieces</span>
               <label class="sr-only" for="store-sort">Sort by</label>
               <select id="store-sort" class="sort-select" onchange="window.HJ.setStoreFilter('sort', this.value)">
                 ${[['featured', 'Sort by: Featured'], ['new', 'New arrivals'], ['bestselling', 'Bestselling'], ['price_asc', 'Price: Low to High'], ['price_desc', 'Price: High to Low']].map(([v, l]) => `<option value="${v}" ${f.sort === v ? 'selected' : ''}>${l}</option>`).join('')}
@@ -965,6 +968,28 @@
     initStoreSlider(container);
   }
 
+  // Category circles for a store (homepage and store pages). activeId: null = no "All" circle (homepage), '' = All is active.
+  // Each photo is one whose alt text shows that kind of piece (some product photos show a different piece), never the same photo twice.
+  function circlesHtml(all, base, activeId) {
+    const cats = state.stores.categories;
+    const circles = cats.filter((c) => !c.all && !c.maxPrice).map((c) => ({ c, list: all.filter((p) => inCategory(c, p)) }))
+      .concat(cats.filter((c) => c.maxPrice || c.all).map((c) => ({ c, list: all.filter((p) => inCategory(c, p)).sort((a, b) => a.price - b.price) })))
+      .filter((x) => x.list.length);
+    const used = new Set();
+    circles.forEach((x) => {
+      const word = (x.c.types || [])[0] ? String(x.c.types[0]).replace(/s$/, '') : '';
+      const pick = x.list.find((p) => p.image && !used.has(p.image) && (!word || new RegExp(word, 'i').test(p.imageAlt || '')))
+        || x.list.find((p) => p.image && !used.has(p.image)) || x.list[0];
+      x.image = pick && pick.image;
+      used.add(x.image);
+    });
+    if (activeId !== null) circles.unshift({ c: { id: '', name: 'All' }, list: all, image: (all.find((p) => p.image && !used.has(p.image)) || all[0] || {}).image });
+    return circles.map(({ c, list, image }) => {
+      const on = activeId !== null && c.id === activeId;
+      return `<a class="lx-circle ${on ? 'is-active' : ''}" href="${base}${c.id ? c.id + '/' : ''}" ${on ? 'aria-current="page"' : ''}><span class="lx-circle-img"><img src="${escHtml(image || '')}" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg></span><span class="lx-circle-name">${escHtml(c.name)}${activeId !== null ? ` <span class="lx-circle-count">${list.length}</span>` : ''}</span></a>`;
+    }).join('');
+  }
+
   // ==================== HOMEPAGE = SILVER STOREFRONT (like giva.co, our own design) ====================
   // Every section is built from real products and data; nothing is a sample number.
   function renderStoreHome(container) {
@@ -973,23 +998,11 @@
     const gold = state.stores.stores.find((s) => s.finish === 'gold');
     const all = storeItems(store);
     const base = `/${store.slug}/`;
-    const typeCats = state.stores.categories.filter((c) => !c.all && !c.maxPrice);
     const firstImg = (list) => (list.find((p) => p.image) || {}).image;
     const img = (src, alt, extra = '') => `<img src="${escHtml(src || '')}" alt="${escHtml(alt)}" loading="lazy" decoding="async" ${extra}>`;
     const head = (eyebrow, title, link) => `<div class="lx-head"><p class="lx-eyebrow">${escHtml(eyebrow)}</p><h2 class="lx-title"><span>${escHtml(title)}</span></h2>${link ? `<a class="lx-more" href="${link}">View all <span aria-hidden="true">→</span></a>` : ''}</div>`;
     const rail = (list, label) => `<div class="lx-rail" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous ${escHtml(label)}">‹</button><div class="lx-rail-track" tabindex="0" aria-label="${escHtml(label)}">${list.map(renderProductCard).join('')}</div><button type="button" class="lx-rail-btn next" aria-label="More ${escHtml(label)}">›</button></div>`;
 
-    const circles = typeCats.map((c) => ({ c, list: all.filter((p) => inCategory(c, p)) })).filter((x) => x.list.length)
-      .concat(state.stores.categories.filter((c) => c.maxPrice || c.all).map((c) => ({ c, list: all.filter((p) => inCategory(c, p)).sort((a, b) => a.price - b.price) })).filter((x) => x.list.length));
-    // Circle photo: one whose alt text shows that kind of piece (some product photos show a different piece), never the same photo twice
-    const usedImgs = new Set();
-    circles.forEach((x) => {
-      const word = (x.c.types || [])[0] ? String(x.c.types[0]).replace(/s$/, '') : '';
-      const fits = (p) => p.image && !usedImgs.has(p.image) && (!word || new RegExp(word, 'i').test(p.imageAlt || ''));
-      const pick = x.list.find(fits) || x.list.find((p) => p.image && !usedImgs.has(p.image)) || x.list[0];
-      x.image = pick && pick.image;
-      usedImgs.add(x.image);
-    });
     const best = all.filter((p) => p.badge === 'Bestseller').concat(all.filter((p) => p.badge && p.badge !== 'Bestseller')).slice(0, 10);
     const fresh = all.filter((p) => p.isNew).slice(0, 10);
     const bands = PRICES.map((b) => ({ b, n: all.filter((p) => p.price >= b[2] && p.price < b[3]).length })).filter((x) => x.n);
@@ -1021,7 +1034,7 @@
 
         <section class="container lx-section" aria-label="Shop by category">
           ${head('Shop by category', 'Find your piece')}
-          <div class="lx-circles">${circles.map(({ c, image }) => `<a class="lx-circle" href="${base}${c.id}/"><span class="lx-circle-img">${img(image, c.name)}<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg></span><span class="lx-circle-name">${escHtml(c.name)}</span></a>`).join('')}</div>
+          <div class="lx-circles">${circlesHtml(all, base, null)}</div>
         </section>
 
         ${best.length ? `<section class="container lx-section" aria-label="Bestsellers">${head('Most loved', 'Bestsellers', base + '?sort=bestselling')}${rail(best, 'bestsellers')}</section>` : ''}
@@ -3028,6 +3041,14 @@
         });
       }
       saveCart();
+      // The tapped "Add to Bag" button briefly turns into a tick
+      const btn = e && e.currentTarget && e.currentTarget.classList && e.currentTarget.classList.contains('card-add-btn') ? e.currentTarget : null;
+      if (btn && !btn.dataset.label) {
+        btn.dataset.label = btn.textContent;
+        btn.textContent = 'Added ✓';
+        btn.classList.add('is-added');
+        setTimeout(() => { btn.textContent = btn.dataset.label; btn.classList.remove('is-added'); delete btn.dataset.label; }, 1600);
+      }
       window.HJ.openCart();
       // Toast notification
       if (window.HJ_MOTION_DS) {
@@ -3507,7 +3528,17 @@
     setSort: function (val) { state.activeFilters.sort = val; handleRoute(); },
     setPriceRange: function (min, max) { state.activeFilters.minPrice = min; state.activeFilters.maxPrice = max; handleRoute(); },
     toggleMetalFilter: function (metal, isChecked) { state.activeFilters.metal = isChecked ? metal : ''; handleRoute(); },
-    setStoreFilter: function (key, val) { state.storeFilters[key] = val; const y = window.scrollY; handleRoute(); window.scrollTo(0, y); },
+    setStoreFilter: function (key, val) {
+      const sheetOpen = Boolean((document.getElementById('lx-filter-sheet') || {}).open); // keep the phone filter sheet open while choosing
+      state.storeFilters[key] = val; const y = window.scrollY; handleRoute(); window.scrollTo(0, y);
+      if (sheetOpen) window.HJ.toggleFilterSheet(true);
+    },
+    // Phone filter bottom sheet (a native <dialog>: focus stays inside, Esc closes it)
+    toggleFilterSheet: function (open) {
+      const d = document.getElementById('lx-filter-sheet');
+      if (!d || !d.showModal) return;
+      if (open && !d.open) d.showModal(); else if (!open && d.open) d.close();
+    },
     clearStoreFilters: function () { state.storeFilters = { finish: '', price: '', stone: '', tag: '', sort: 'featured' }; handleRoute(); },
     clearFilters: function () { state.activeFilters = { category: 'all', metal: '', minPrice: 0, maxPrice: 200000, sort: 'popular' }; handleRoute(); },
 
