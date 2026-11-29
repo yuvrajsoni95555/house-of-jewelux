@@ -996,6 +996,7 @@
 
   // ==================== HOMEPAGE = SILVER STOREFRONT (like giva.co, our own design) ====================
   // Every section is built from real products and data; nothing is a sample number.
+  const PILL_ICONS = {"gem":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12l4 6-10 12L2 9z\"/><path d=\"M2 9h20M12 21 8 9l4-6 4 6z\"/></svg>","seal":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"m9.5 9 1.8 1.8L15 7.2M8.5 14 7 21l5-2.5 5 2.5-1.5-7\"/></svg>","craft":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20l4-1 11-11-3-3L5 16z\"/><path d=\"M14 7l3 3M4 20h16\"/></svg>","truck":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 6h12v10H2zM14 10h4l4 3v3h-8\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/></svg>"};
   // The homepage (Silver) and the Gold store landing share this storefront; each store's text lives in data/stores.json (home)
   function renderStoreHome(container, storeArg) {
     const store = storeArg || (state.stores.stores || []).find((s) => s.finish === 'silver');
@@ -1044,7 +1045,7 @@
 
         ${H.assure ? `<section class="container lx-section lx-assure" aria-label="${escHtml(H.assure.title)}">
           ${head(H.assure.eyebrow, H.assure.title)}
-          <ul class="lx-pills">${(H.promise || []).map(([t, d]) => `<li><span class="lx-pill-icon" aria-hidden="true">✦</span><span><strong>${escHtml(t)}</strong><br>${escHtml(d)}</span></li>`).join('')}</ul>
+          <ul class="lx-pills">${(H.promise || []).map(([t, d], i) => `<li><span class="lx-pill-icon" aria-hidden="true">${PILL_ICONS[(H.assure.icons || [])[i]] || PILL_ICONS.gem}</span><span><strong>${escHtml(t)}</strong><br>${escHtml(d)}</span></li>`).join('')}</ul>
           ${H.strip ? `<p class="lx-strip">${H.strip.map(([t, d]) => `<span><strong>${escHtml(t)}</strong>${escHtml(d)}</span>`).join('')}</p>` : ''}
         </section>` : ''}
 

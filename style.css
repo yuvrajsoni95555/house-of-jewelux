@@ -7275,7 +7275,7 @@ body[data-store="silver"] .store-switch-thumb::after, body[data-store="gold"] .s
   margin: 0 0 .35rem !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; }
 .store .card-title a, .lx-home .card-title a { color: #111111; text-decoration: none; }
 .store .card-price-row, .lx-home .card-price-row { flex-wrap: wrap; gap: .4rem !important; margin-bottom: .65rem !important; }
-.card-off { font-size: .78rem; font-weight: 700; color: #2E7D4F; }
+.card-off { font-size: .78rem; font-weight: 700; color: var(--sv-coral, #D94A49); }
 .store-silver .card-off, .lx-home .card-off { color: var(--sv-wine); }
 .store-gold .card-off { color: #6B4A2E; }
 .store .card-add-btn, .lx-home .card-add-btn { width: 100%; min-height: 42px; }
@@ -7467,3 +7467,6 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
   .lx-strip { flex-direction: column; } .lx-strip span + span { border-left: 0; border-top: 1px solid rgba(26, 18, 14, .35); }
   .lx-occasions { gap: .6rem; }
 }
+
+/* Sale marks: coral everywhere silver is sold, bronze in the gold store */
+.store-gold .card-off, .pdp-theme-gold .card-off { color: #6B4A2E !important; }

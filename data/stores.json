@@ -97,8 +97,8 @@
       "comingSoon": "Our solid gold collection is being crafted in the atelier. Until it arrives, explore our gold-plated 925 silver, or book a consultation for a gold piece made for you.",
       "seoTitle": "Gold Jewellery | House of Jewelux",
       "seoDesc": "Solid gold jewellery from the House of Jewelux atelier in Jaipur. Book a private consultation for a gold piece made for you.",
-      "hero": "images/user_floral_diamond_earrings.webp",
-      "promo": "images/user_falcon_brooch_royal_gold.webp",
+      "hero": "images/pillar_heritage_craft_clean.webp",
+      "promo": "images/user_royal_nakshi_necklace.webp",
       "banners": [
         {
           "image": "images/pillar_heritage_craft_clean.webp",
@@ -240,12 +240,18 @@
         ],
         "assure": {
           "eyebrow": "Our assurance",
-          "title": "Gold you can trust"
+          "title": "Gold you can trust",
+          "icons": [
+            "gem",
+            "seal",
+            "craft",
+            "truck"
+          ]
         },
         "strip": [
           [
-            "Free insured shipping",
-            "On orders from ₹2,500 across India"
+            "Made in Jaipur",
+            "Designed and finished in our own atelier"
           ],
           [
             "Private consultation",
