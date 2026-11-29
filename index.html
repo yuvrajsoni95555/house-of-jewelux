@@ -499,12 +499,11 @@
         </ul>
       </nav>
 
-      <!-- Right: Search Pill, Wishlist, Account, Bag, and Action Pill -->
-      <div style="display: flex; align-items: center; gap: 0.75rem;">
-        <div class="header-search-bar" onclick="window.HJ.openSearch()" role="button" tabindex="0" aria-label="Search jewellery" style="display: flex; align-items: center; gap: 0.6rem; background: #FFF3F5; border: 1px solid #F3C3CF; border-radius: 9999px; padding: 0.45rem 1.15rem; min-width: 230px; cursor: pointer;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#C56B82" stroke-width="1.8" width="16" height="16"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
-          <span style="font-size: 0.78rem; color: #8E737C; letter-spacing: 0.02em;">Search for Silver, Rings, Earrings...</span>
-        </div>
+      <!-- Right: Search, Appointment, Wishlist, Bag, and Action Pill -->
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <button class="header-icon-action" onclick="window.HJ.openSearch()" aria-label="Search Collection" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" width="19" height="19"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        </button>
 
         <a href="#wishlist" class="header-icon-action" aria-label="Wishlist Vault" title="Wishlist">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" width="19" height="19">
@@ -568,12 +567,6 @@
               <path d="M9 11V6.5C9 4.8 10.3 3.5 12 3.5C13.7 3.5 15 4.8 15 6.5V11"></path>
             </svg>
           </button>
-        </div>
-      </div>
-      <div class="mobile-search-bar-wrap" style="padding: 0.35rem 0.85rem 0.55rem; width: 100%;">
-        <div class="mobile-search-pill" onclick="window.HJ.openSearch()" role="button" tabindex="0" aria-label="Search jewellery" style="display: flex; align-items: center; gap: 0.55rem; background: #FFF3F5; border: 1px solid #F3C3CF; border-radius: 9999px; padding: 0.45rem 0.95rem; width: 100%; cursor: pointer;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#C56B82" stroke-width="1.8" width="15" height="15"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
-          <span style="font-size: 0.76rem; color: #8E737C;">Search for Silver, Rings, Earrings, Necklaces...</span>
         </div>
       </div>
     </div>
