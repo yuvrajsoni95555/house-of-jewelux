@@ -59,6 +59,7 @@
     localStorage.setItem('hj_cart', JSON.stringify(state.cart));
     updateBadges();
     renderCartDrawer();
+    if (state.currentRoute === 'cart') renderCartPage(document.getElementById('app-view')); // the bag page follows quantity changes
   }
 
   function saveWishlist() {
@@ -1634,7 +1635,7 @@
     container.innerHTML = `
       <div class="container checkout-container">
         <h1 style="font-family: var(--font-serif); font-size: 2.2rem; text-align: center; margin-bottom: 2.5rem;">
-          Secure Atelier Acquisition Protocol
+          Checkout
         </h1>
 
         <div class="checkout-grid">
@@ -1661,7 +1662,7 @@
 
             <!-- STEP 2: SHIPPING ADDRESS -->
             <div class="checkout-form-box" style="margin-bottom: 1.5rem;">
-              <h3 class="checkout-step-title">2. Armored Delivery Address</h3>
+              <h3 class="checkout-step-title">2. Delivery address</h3>
               <div class="form-field">
                 <label class="form-label">Street Address / Suite / Apartment *</label>
                 <input type="text" name="address" class="form-input" required placeholder="House number, street, landmark" />
@@ -2357,10 +2358,11 @@
 
     if (state.cart.length === 0) {
       drawerBody.innerHTML = `
-        <div style="text-align: center; padding: 4rem 0; color: var(--color-taupe);">
-          <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--color-gold);">🛍️</div>
-          <p style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-espresso); margin-bottom: 0.5rem;">Your Shopping Bag is Empty</p>
-          <button class="btn-primary" onclick="window.HJ.closeCart(); window.HJ.navigate('collections/earrings');">Explore Earrings</button>
+        <div class="lx-cart-empty">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <p class="lx-cart-empty-title">Your bag is empty</p>
+          <p>Find a piece you love.</p>
+          <a class="lx-btn" href="/silver-jewellery/">Shop silver jewellery</a>
         </div>
       `;
       drawerFooter.innerHTML = '';
@@ -2372,24 +2374,24 @@
 
     drawerBody.innerHTML = `
       <div class="free-shipping-progress-box">
-        ${subtotal >= 2500 ? '🎉 You have unlocked <strong>Free Insured Armored Delivery</strong>!' : `Add <strong>${formatPrice(2500 - subtotal)}</strong> more for Free Delivery`}
-        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: ${progressPercent}%;"></div></div>
+        ${subtotal >= 2500 ? 'You have unlocked <strong>free insured delivery</strong>.' : `Add <strong>${formatPrice(2500 - subtotal)}</strong> more for free insured delivery`}
+        <div class="progress-bar-bg" role="progressbar" aria-label="Progress to free delivery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progressPercent}"><div class="progress-bar-fill" style="width: ${progressPercent}%;"></div></div>
       </div>
-      ${state.cart.map(item => `
-        <div class="cart-item-row">
-          <img class="cart-item-img" src="${item.image}" alt="${item.name}" />
+      ${state.cart.map((item, i) => `
+        <div class="cart-item-row" style="--i:${i}">
+          <img class="cart-item-img" src="${escHtml(item.image)}" alt="${escHtml(item.name)}" />
           <div class="cart-item-info">
-            <a href="/products/${item.handle || item.id}/" onclick="window.HJ.closeCart()" class="cart-item-name">${item.name}</a>
-            <div class="cart-item-variant">${item.metal || '925 Silver'}</div>
+            <a href="/products/${item.handle || item.id}/" onclick="window.HJ.closeCart()" class="cart-item-name">${escHtml(item.name)}</a>
+            <div class="cart-item-variant">${escHtml(item.metal || '925 Silver')}</div>
             <div class="qty-control-row">
-              <button class="qty-btn" onclick="window.HJ.updateCartQty('${item.id}', -1)">-</button>
-              <span class="qty-display">${item.quantity}</span>
-              <button class="qty-btn" onclick="window.HJ.updateCartQty('${item.id}', 1)">+</button>
+              <button type="button" class="qty-btn" onclick="window.HJ.updateCartQty('${item.id}', -1)" aria-label="One less ${escHtml(item.name)}">−</button>
+              <span class="qty-display" aria-live="polite">${item.quantity}</span>
+              <button type="button" class="qty-btn" onclick="window.HJ.updateCartQty('${item.id}', 1)" aria-label="One more ${escHtml(item.name)}">+</button>
             </div>
           </div>
           <div class="cart-item-price-col">
             <span class="cart-item-total">${formatPrice(item.price * item.quantity)}</span>
-            <span class="cart-item-remove-btn" onclick="window.HJ.removeFromCart('${item.id}')">Remove</span>
+            <button type="button" class="cart-item-remove-btn" onclick="window.HJ.removeFromCart('${item.id}')" aria-label="Remove ${escHtml(item.name)}">Remove</button>
           </div>
         </div>
       `).join('')}
@@ -2397,8 +2399,10 @@
 
     drawerFooter.innerHTML = `
       <div class="cart-summary-line"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
-      <div class="cart-summary-total"><span>Total</span><span style="color: var(--color-gold-dark);">${formatPrice(subtotal)}</span></div>
-      <button class="btn-gold" style="width: 100%; padding: 1rem;" onclick="window.HJ.closeCart(); window.HJ.navigate('checkout');">Proceed to Checkout</button>
+      <div class="cart-summary-line"><span>Delivery</span><span>${subtotal >= 2500 ? 'Free' : formatPrice(250)}</span></div>
+      <div class="cart-summary-total"><span>Total</span><span>${formatPrice(subtotal + (subtotal >= 2500 ? 0 : 250))}</span></div>
+      <button type="button" class="lx-btn lx-cart-cta" onclick="window.HJ.closeCart(); window.HJ.navigate('checkout');">Proceed to checkout</button>
+      <a class="lx-cart-view" href="#cart" onclick="window.HJ.closeCart()">View bag</a>
     `;
   }
 
@@ -2843,50 +2847,44 @@
     const shipping = subtotal >= 2500 ? 0 : 250;
     const grandTotal = subtotal + shipping;
 
+    const items = state.cart.reduce((n, i) => n + i.quantity, 0);
+    const progress = Math.min(100, Math.round((subtotal / 2500) * 100));
     container.innerHTML = `
-      <section style="padding: 3rem 0 6rem;">
+      <section class="lx-cart-page">
         <div class="container">
-          <div style="display: grid; grid-template-columns: 1fr 340px; gap: 3rem; align-items: start;">
-            
-            <!-- Cart Items -->
-            <div>
-              <h1 style="font-family: var(--font-serif); font-size: 2rem; margin-bottom: 1.5rem; color: var(--color-deep-heritage-brown);">Shopping Bag</h1>
-              ${state.cart.map(item => `
-                <div style="display: grid; grid-template-columns: 80px 1fr auto; gap: 1.5rem; align-items: center; padding: 1.25rem 0; border-bottom: 1px solid var(--color-warm-stone-light);">
-                  <img src="${item.image}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm); background: var(--color-antique-white);" />
-                  <div>
-                    <a href="/products/${item.handle || item.id}/" style="font-family: var(--font-serif); font-size: 1rem; font-weight: 600; color: var(--color-deep-heritage-brown); text-decoration: none;">${item.name}</a>
-                    <div style="font-size: 0.75rem; color: var(--color-stone-muted); margin-top: 0.25rem;">${item.metal || 'BIS 925 Silver'} • Qty: ${item.quantity}</div>
+          <h1 class="lx-cart-h1">Shopping bag <span>(${items} ${items === 1 ? 'item' : 'items'})</span></h1>
+          <div class="lx-cart-grid">
+            <div class="lx-cart-items">
+              <div class="free-shipping-progress-box">
+                ${subtotal >= 2500 ? 'You have unlocked <strong>free insured delivery</strong>.' : `Add <strong>${formatPrice(2500 - subtotal)}</strong> more for free insured delivery`}
+                <div class="progress-bar-bg" role="progressbar" aria-label="Progress to free delivery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><div class="progress-bar-fill" style="width: ${progress}%;"></div></div>
+              </div>
+              ${state.cart.map((item, i) => `
+                <div class="lx-cart-row" style="--i:${i}">
+                  <a href="/products/${item.handle || item.id}/" class="lx-cart-img"><img src="${escHtml(item.image)}" alt="${escHtml(item.name)}" loading="lazy"></a>
+                  <div class="lx-cart-info">
+                    <a href="/products/${item.handle || item.id}/" class="lx-cart-name">${escHtml(item.name)}</a>
+                    <span class="lx-cart-meta">${escHtml(item.metal || '925 Silver')}</span>
+                    <div class="qty-control-row">
+                      <button type="button" class="qty-btn" onclick="window.HJ.updateCartQty('${item.id}', -1)" aria-label="One less ${escHtml(item.name)}">−</button>
+                      <span class="qty-display" aria-live="polite">${item.quantity}</span>
+                      <button type="button" class="qty-btn" onclick="window.HJ.updateCartQty('${item.id}', 1)" aria-label="One more ${escHtml(item.name)}">+</button>
+                    </div>
                   </div>
-                  <div style="display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-serif); font-size: 1rem; font-weight: 700; color: var(--color-deep-heritage-brown);">
-                    <span>${formatPrice(item.price * item.quantity)}</span>
-                    <button onclick="window.HJ.removeFromCart('${item.id}')" style="color: var(--color-accent-crimson); font-size: 0.7rem; text-decoration: underline;">Remove</button>
+                  <div class="lx-cart-price">
+                    <strong>${formatPrice(item.price * item.quantity)}</strong>
+                    <button type="button" class="cart-item-remove-btn" onclick="window.HJ.removeFromCart('${item.id}')" aria-label="Remove ${escHtml(item.name)}">Remove</button>
                   </div>
-                </div>
-              `).join('')}
+                </div>`).join('')}
             </div>
-
-            <!-- Order Summary -->
-            <div style="background: var(--color-soft-offwhite); border: 1px solid var(--color-warm-stone); border-radius: var(--radius-sm); padding: 2rem; position: sticky; top: 120px;">
-              <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 1rem; color: var(--color-deep-heritage-brown);">Order Summary</h3>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--color-taupe);">
-                <span>Subtotal (${state.cart.reduce((s, i) => s + i.quantity, 0)} items)</span>
-                <span>${formatPrice(subtotal)}</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--color-taupe);">
-                <span>Armored Insured Courier</span>
-                <span>${shipping === 0 ? 'FREE' : formatPrice(shipping)}</span>
-              </div>
-              <div style="border-top: 1px solid var(--color-warm-stone-light); padding-top: 1rem; margin-bottom: 1.5rem;">
-                <div style="display: flex; justify-content: space-between; font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--color-deep-heritage-brown);">
-                  <span>Grand Total</span>
-                  <span>${formatPrice(grandTotal)}</span>
-                </div>
-              </div>
-              <a href="#checkout" class="btn-gold" style="width: 100%; padding: 1rem; text-align: center; display: block;">Proceed to Checkout</a>
-              <p style="font-size: 0.7rem; color: var(--color-stone-muted); margin-top: 1rem; text-align: center;">Secure payment via Razorpay UPI, Cards & Net Banking</p>
-            </div>
-
+            <aside class="lx-cart-summary" aria-label="Order summary">
+              <h2>Order summary</h2>
+              <div class="cart-summary-line"><span>Subtotal (${items} ${items === 1 ? 'item' : 'items'})</span><span>${formatPrice(subtotal)}</span></div>
+              <div class="cart-summary-line"><span>Insured delivery</span><span>${shipping === 0 ? 'Free' : formatPrice(shipping)}</span></div>
+              <div class="cart-summary-total"><span>Total</span><span>${formatPrice(grandTotal)}</span></div>
+              <a href="#checkout" class="lx-btn lx-cart-cta">Proceed to checkout</a>
+              <p class="lx-cart-note">Prices include taxes. Have a code? Add it at checkout.</p>
+            </aside>
           </div>
         </div>
       </section>
