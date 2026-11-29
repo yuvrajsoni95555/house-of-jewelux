@@ -7020,8 +7020,8 @@ img, video, canvas, svg {
 .mega-panel { max-width: calc(100vw - 2rem); }
 
 /* ===== Store switch (Silver | Gold), on every page ===== */
-/* fixed, and kept just under the header by app.js (top follows the header, and stays at the top of the screen when the header hides); z-index under the header so mega menus open over it */
-.store-switch { position: fixed; left: 50%; top: 96px; transform: translateX(-50%); z-index: 99; transition: top .25s ease; display: grid; grid-template-columns: 1fr 1fr; padding: 4px;
+/* Hidden as requested - single unified luxury jewellery catalog */
+.store-switch { display: none !important; }
   background: rgba(255, 243, 245, 0.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid #F3C3CF; border-radius: 999px; box-shadow: 0 6px 18px rgba(106, 30, 51, 0.12); }
 .store-switch a { position: relative; z-index: 1; min-width: 88px; min-height: 34px; display: flex; align-items: center; justify-content: center; padding: 0 1rem; border-radius: 999px;
   font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-espresso); text-decoration: none; transition: color .35s ease; }

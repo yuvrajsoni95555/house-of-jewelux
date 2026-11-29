@@ -315,11 +315,9 @@
       let isActive = false;
       if ((!cleanHref || cleanHref === 'home') && (route === '' || route === 'home')) {
         isActive = true;
-      } else if (cleanHref === 'collections/gold' && (route === 'collections/gold' || route === 'gold' || route === 'gold-category')) {
+      } else if (cleanHref === 'collections/all' && (route === 'collections' || route === 'collections/all' || route === 'shop' || route === 'all')) {
         isActive = true;
-      } else if (cleanHref === 'collections/silver' && (route === 'collections/silver' || route === 'silver' || route === 'silver-category')) {
-        isActive = true;
-      } else if (storeRoute && cleanHref === 'collections/' + (storeRoute.store.finish === 'gold' ? 'gold' : 'silver')) {
+      } else if (cleanHref === 'wishlist' && route === 'wishlist') {
         isActive = true;
       }
       if (isActive) {
