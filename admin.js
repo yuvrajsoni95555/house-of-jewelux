@@ -725,7 +725,7 @@
   // =====================================================================
   const DRAFT_KEY = 'hj_content_draft';
   const SAFE_HREF = /^(#|\/(?!\/)|https:\/\/|mailto:|tel:)/i;
-  const SWATCHES = ['#1A120B', '#3A2418', '#6B4A2E', '#A88462', '#D5C4AE', '#4A4A46', '#FFFFFF'];
+  const SWATCHES = ['#1A120B', '#212529', '#D45B74', '#E9708A', '#F8F9FA', '#6C757D', '#FFFFFF'];
   const GLOBAL_NAMES = { '.announcement-bar': 'Announcement bar', '.site-header': 'Header', '.site-footer': 'Footer', '.mobile-bottom-nav': 'Mobile bottom nav' };
   const POLICIES = [['shipping', 'Shipping policy'], ['returns', 'Return & refund policy'], ['exchange', 'Exchange policy'], ['cancellation', 'Cancellation policy'],
     ['privacy', 'Privacy policy'], ['terms', 'Terms & conditions'], ['cookies', 'Cookie policy'], ['care-guide', 'Jewellery care guide'], ['size-guide', 'Size guide'], ['warranty', 'Warranty']];
@@ -748,11 +748,11 @@
     ['divider', 'Divider', 'A thin gold line'], ['spacer', 'Spacer', 'Empty space']];
   // Site design tokens that Global Design Settings may change (all exist in style.css :root)
   const DESIGN = [
-    ['Brand colours', [['Darkest (text, footer)', ['--color-charcoal', '--color-subtle-charcoal', '--color-cacao-deep', '--color-text-primary'], '#1A120E'],
-      ['Deep brown', ['--color-deep-heritage-brown', '--color-espresso', '--color-bronze-mahogany', '--color-text-secondary'], '#3A2418'],
-      ['Cognac', ['--color-muted-gold-dark', '--color-cognac-amber'], '#6B4A2E'], ['Gold', ['--color-muted-gold', '--color-gold', '--color-antique-gold', '--color-text-gold'], '#A88462'],
-      ['Beige canvas', ['--color-champagne-beige', '--color-warm-stone', '--color-warm-ivory'], '#D5C4AE'], ['Stone grey', ['--color-stone-muted', '--color-taupe'], '#4A4A46']]],
-    ['Card surfaces', [['Card background', ['--color-soft-offwhite', '--color-card-canvas'], '#E4D7C5'], ['Inset / showcase', ['--color-card-inset'], '#F5EFE6']]],
+    ['Brand colours', [['Darkest (text, footer)', ['--color-charcoal', '--color-subtle-charcoal', '--color-cacao-deep', '--color-text-primary'], '#121212'],
+      ['Deep brown', ['--color-deep-heritage-brown', '--color-espresso', '--color-bronze-mahogany', '--color-text-secondary'], '#212529'],
+      ['Cognac', ['--color-muted-gold-dark', '--color-cognac-amber'], '#D45B74'], ['Gold', ['--color-muted-gold', '--color-gold', '--color-antique-gold', '--color-text-gold'], '#E9708A'],
+      ['Beige canvas', ['--color-champagne-beige', '--color-warm-stone', '--color-warm-ivory'], '#F8F9FA'], ['Stone grey', ['--color-stone-muted', '--color-taupe'], '#6C757D']]],
+    ['Card surfaces', [['Card background', ['--color-soft-offwhite', '--color-card-canvas'], '#FFFFFF'], ['Inset / showcase', ['--color-card-inset'], '#FAFAFA']]],
     ['Text sizes', [['Small text', ['--font-size-sm'], '0.875rem'], ['Body text', ['--font-size-base'], '1rem'], ['Section headers', ['--font-size-xl'], '1.5rem'],
       ['Page headers', ['--font-size-2xl'], '2rem'], ['Hero titles', ['--font-size-3xl'], '2.5rem']]],
     ['Corners', [['Cards', ['--radius-pepite-card', '--radius-pepite-card-lg', '--radius-lg'], '16px'], ['Small elements', ['--radius-md'], '8px']]]
@@ -1102,28 +1102,28 @@
   ];
   // Ready-made looks. Each is a set of the same design settings the Properties panel edits.
   const PAD = { radius: 999, padX: 28, padY: 13, case: 'uppercase', letterSpacing: 2, size: 13, weight: '600' };
-  const BTN_STYLES = [['espresso', 'Espresso solid', { ...PAD, bg: '#3A2418', color: '#F5EFE6' }], ['gold', 'Gold gradient', { ...PAD, grad: 'gold', color: '#1A120E' }],
-    ['wine', 'Burgundy wine', { ...PAD, bg: '#5A1A2A', color: '#F5EFE6' }], ['outline', 'Outline', { ...PAD, bg: 'none', color: '#3A2418', borderColor: '#3A2418', borderWidth: 1 }],
-    ['outline-gold', 'Gold outline', { ...PAD, bg: 'none', color: '#6B4A2E', borderColor: '#A88462', borderWidth: 1 }], ['ivory', 'Ivory pill', { ...PAD, bg: '#FBF7F1', color: '#3A2418', borderColor: '#D9C3A5', borderWidth: 1 }],
-    ['square', 'Square luxe', { ...PAD, radius: 0, bg: '#1A120E', color: '#E8D3B8' }], ['glow', 'Gold glow', { ...PAD, grad: 'gold', color: '#1A120E', shadow: 'glow' }],
-    ['link', 'Underline link', { bg: 'none', borderColor: 'none', color: '#3A2418', deco: 'underline', padX: 0, padY: 4, shadow: 'none', size: 15 }]];
-  const BADGE_STYLES = [['new', 'New arrival', { bg: '#5A1A2A', color: '#F5EFE6' }], ['best', 'Bestseller', { bg: '#3A2418', color: '#F5EFE6' }], ['sale', 'Sale', { grad: 'gold', color: '#1A120E' }],
+  const BTN_STYLES = [['espresso', 'Espresso solid', { ...PAD, bg: '#212529', color: '#FAFAFA' }], ['gold', 'Gold gradient', { ...PAD, grad: 'gold', color: '#121212' }],
+    ['wine', 'Burgundy wine', { ...PAD, bg: '#5A1A2A', color: '#FAFAFA' }], ['outline', 'Outline', { ...PAD, bg: 'none', color: '#212529', borderColor: '#212529', borderWidth: 1 }],
+    ['outline-gold', 'Gold outline', { ...PAD, bg: 'none', color: '#D45B74', borderColor: '#E9708A', borderWidth: 1 }], ['ivory', 'Ivory pill', { ...PAD, bg: '#FBF7F1', color: '#212529', borderColor: '#D9C3A5', borderWidth: 1 }],
+    ['square', 'Square luxe', { ...PAD, radius: 0, bg: '#121212', color: '#FDF2F4' }], ['glow', 'Gold glow', { ...PAD, grad: 'gold', color: '#121212', shadow: 'glow' }],
+    ['link', 'Underline link', { bg: 'none', borderColor: 'none', color: '#212529', deco: 'underline', padX: 0, padY: 4, shadow: 'none', size: 15 }]];
+  const BADGE_STYLES = [['new', 'New arrival', { bg: '#5A1A2A', color: '#FAFAFA' }], ['best', 'Bestseller', { bg: '#212529', color: '#FAFAFA' }], ['sale', 'Sale', { grad: 'gold', color: '#121212' }],
     ['limited', 'Limited edition', { bg: 'none', color: '#5A1A2A', borderColor: '#5A1A2A', borderWidth: 1 }], ['gift', 'Gift idea', { bg: '#F3E1DC', color: '#5A1A2A' }],
-    ['handmade', 'Handcrafted', { bg: '#FBF7F1', color: '#6B4A2E', borderColor: '#D9C3A5', borderWidth: 1 }]];
-  const TEXT_STYLES = [['lux', 'Luxury heading', 'h2', 'THE BRIDAL EDIT', { font: 'cinzel', size: 40, case: 'uppercase', letterSpacing: 4, color: '#3A2418' }],
-    ['editorial', 'Editorial serif', 'h2', 'Where elegance becomes eternal', { font: 'cormorant', size: 44, italic: true, color: '#3A2418' }],
-    ['display', 'Brand display', 'h2', 'House of Jewelux', { font: 'display', size: 48, color: '#3A2418' }],
-    ['eyebrow', 'Section eyebrow', 'p', 'NEW COLLECTION', { font: 'manrope', size: 12, case: 'uppercase', letterSpacing: 3, weight: '600', color: '#A88462' }],
-    ['sub', 'Subheading', 'h3', 'A new chapter of fine jewellery', { font: 'playfair', size: 24, color: '#3A2418' }],
-    ['body', 'Body text', 'p', 'Add a little bit of body text', { font: 'manrope', size: 16, lineHeight: 1.7, color: '#4A4A46' }],
+    ['handmade', 'Handcrafted', { bg: '#FBF7F1', color: '#D45B74', borderColor: '#D9C3A5', borderWidth: 1 }]];
+  const TEXT_STYLES = [['lux', 'Luxury heading', 'h2', 'THE BRIDAL EDIT', { font: 'cinzel', size: 40, case: 'uppercase', letterSpacing: 4, color: '#212529' }],
+    ['editorial', 'Editorial serif', 'h2', 'Where elegance becomes eternal', { font: 'cormorant', size: 44, italic: true, color: '#212529' }],
+    ['display', 'Brand display', 'h2', 'House of Jewelux', { font: 'display', size: 48, color: '#212529' }],
+    ['eyebrow', 'Section eyebrow', 'p', 'NEW COLLECTION', { font: 'manrope', size: 12, case: 'uppercase', letterSpacing: 3, weight: '600', color: '#E9708A' }],
+    ['sub', 'Subheading', 'h3', 'A new chapter of fine jewellery', { font: 'playfair', size: 24, color: '#212529' }],
+    ['body', 'Body text', 'p', 'Add a little bit of body text', { font: 'manrope', size: 16, lineHeight: 1.7, color: '#6C757D' }],
     ['quote', 'Quote', 'p', '“Indian soul, international elegance.”', { font: 'cormorant', size: 28, italic: true, color: '#5A1A2A' }],
-    ['price', 'Price', 'p', '₹14,613', { font: 'playfair', size: 28, weight: '600', color: '#1A120E' }],
+    ['price', 'Price', 'p', '₹14,613', { font: 'playfair', size: 28, weight: '600', color: '#121212' }],
     ['caption', 'Caption', 'p', 'Add a caption', { font: 'manrope', size: 12, letterSpacing: 1, color: '#6D6D69' }]];
-  const THEMES = [['ivory', 'Ivory classic', { bg: '#FBF7F1', color: '#3A2418', borderColor: '#D9C3A5' }], ['espresso', 'Espresso night', { bg: '#1A120E', color: '#F5EFE6', borderColor: '#A88462' }],
-    ['wine', 'Wine royale', { grad: 'wine', color: '#F5EFE6' }], ['gold', 'Champagne gold', { grad: 'gold', color: '#1A120E' }], ['rose', 'Rose blush', { grad: 'rose', color: '#3A2418' }],
-    ['champagne', 'Champagne silk', { grad: 'champagne', color: '#3A2418' }], ['emerald', 'Emerald velvet', { bg: '#1F4D3A', color: '#F5EFE6', borderColor: '#A88462' }],
-    ['noir', 'Noir & gold', { bg: '#0F0D0B', color: '#E8D3B8', borderColor: '#A88462' }]];
-  const THEME_BG = { gold: 'linear-gradient(135deg,#A88462,#E8D3B8)', champagne: 'linear-gradient(135deg,#F5EFE6,#D9C3A5)', wine: 'linear-gradient(135deg,#5A1A2A,#8F2A38)', espresso: 'linear-gradient(135deg,#1A120E,#3A2418)', ivory: 'linear-gradient(135deg,#FBF7F1,#EFE3D3)', rose: 'linear-gradient(135deg,#F3E1DC,#C98F86)' };
+  const THEMES = [['ivory', 'Ivory classic', { bg: '#FBF7F1', color: '#212529', borderColor: '#D9C3A5' }], ['espresso', 'Espresso night', { bg: '#121212', color: '#FAFAFA', borderColor: '#E9708A' }],
+    ['wine', 'Wine royale', { grad: 'wine', color: '#FAFAFA' }], ['gold', 'Champagne gold', { grad: 'gold', color: '#121212' }], ['rose', 'Rose blush', { grad: 'rose', color: '#212529' }],
+    ['champagne', 'Champagne silk', { grad: 'champagne', color: '#212529' }], ['emerald', 'Emerald velvet', { bg: '#1F4D3A', color: '#FAFAFA', borderColor: '#E9708A' }],
+    ['noir', 'Noir & gold', { bg: '#0F0D0B', color: '#FDF2F4', borderColor: '#E9708A' }]];
+  const THEME_BG = { gold: 'linear-gradient(135deg,#E9708A,#FDF2F4)', champagne: 'linear-gradient(135deg,#FAFAFA,#D9C3A5)', wine: 'linear-gradient(135deg,#5A1A2A,#E9708A)', espresso: 'linear-gradient(135deg,#121212,#212529)', ivory: 'linear-gradient(135deg,#FBF7F1,#EFE3D3)', rose: 'linear-gradient(135deg,#F3E1DC,#C98F86)' };
   const lookBg = (o) => (o.grad ? THEME_BG[o.grad] : o.bg && o.bg !== 'none' ? o.bg : 'transparent');
   // Search words in English and Hindi / Hinglish
   const ICON_TAGS = { ring: 'ring angoothi anguthi', necklace: 'necklace haar chain mala', earring: 'earring jhumka jhumke bali', bracelet: 'bracelet kangan kada bangle chudi', pendant: 'pendant locket',
@@ -1234,7 +1234,7 @@
     const id = Date.now().toString(36);
     const blank = ['divider', 'spacer', 'image'].includes(type);
     const c = libId ? { id, type: 'library', ref: libId } : { id, type, heading: blank ? '' : 'New section heading',
-      text: blank ? '' : 'Write your text here.', align: 'center', bg: type === 'cta' ? '#3A2418' : '', color: type === 'cta' ? '#FFFFFF' : '', buttonLabel: '', buttonHref: '' };
+      text: blank ? '' : 'Write your text here.', align: 'center', bg: type === 'cta' ? '#212529' : '', color: type === 'cta' ? '#FFFFFF' : '', buttonLabel: '', buttonHref: '' };
     cmEdit(cm.key, (p) => { p.custom = [...(p.custom || []), c]; });
     selectSection('custom:' + id);
   }
@@ -1250,7 +1250,7 @@
     const i = code.indexOf(':'); const type = code.slice(0, i); const v = code.slice(i + 1);
     if (type === 'lucide') { const ic = (state.lucide || {})[v]; if (ic) return `<svg class="el-pv-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[0]}</svg>`; }
     if (type === 'graphic') { const g = graphicSet()[v]; if (g) return `<svg class="el-pv-svg" style="width:52px" viewBox="${g[0]}" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${g[1]}</svg>`; }
-    if (['video', 'audio', 'countdown', 'anim', 'loop', 'hover'].includes(type)) return `<i class="el-pv-t" style="color:#6B4A2E">${{ video: v === 'map' ? '⌖' : '▶', audio: '♫', countdown: '⏱', anim: '✦', loop: '↻', hover: '☝' }[type]}</i>`;
+    if (['video', 'audio', 'countdown', 'anim', 'loop', 'hover'].includes(type)) return `<i class="el-pv-t" style="color:#D45B74">${{ video: v === 'map' ? '⌖' : '▶', audio: '♫', countdown: '⏱', anim: '✦', loop: '↻', hover: '☝' }[type]}</i>`;
     if (type === 'icon') { const path = iconSet()[v]; if (path) return `<svg class="el-pv-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`; }
     if (type === 'photo') return `<img class="el-pv-img" src="${esc(imgSrc(v))}" alt="" loading="lazy">`;
     if (type === 'theme') { const t = THEMES.find((x) => x[0] === v)[2]; return `<i class="el-pv" style="width:40px;height:28px;border-radius:6px;background:${lookBg(t)};outline:1px solid ${t.borderColor || '#D9C3A5'};color:${t.color};font:600 10px/28px Georgia,serif;text-align:center;font-style:normal">Aa</i>`; }
@@ -1266,12 +1266,12 @@
     const rad = { rounded: '8px', circle: '50%', oval: '50%', arch: '99px 99px 0 0' }[v] || '0';
     const wh = v === 'oval' ? 'width:40px;height:26px' : v === 'portrait' ? 'width:26px;height:32px' : v === 'landscape' ? 'width:40px;height:23px' : v === 'arch' ? 'width:26px;height:34px' : 'width:32px;height:32px';
     if (type === 'text') return `<i class="el-pv-t" style="font-size:${v === 'h2' ? 20 : v === 'h3' ? 15 : 11}px">${v === 'p' ? 'Aa body' : 'Aa'}</i>`;
-    if (type === 'button') return '<i class="el-pv" style="width:46px;height:16px;border-radius:99px;background:#3A2418"></i>';
+    if (type === 'button') return '<i class="el-pv" style="width:46px;height:16px;border-radius:99px;background:#212529"></i>';
     if (type === 'badge') return '<i class="el-pv" style="width:34px;height:12px;border-radius:99px;background:#5A1A2A"></i>';
-    if (type === 'frame') return `<i class="el-pv" style="${wh};border-radius:${rad};${clip ? 'clip-path:' + clip : ''};background:repeating-linear-gradient(45deg,#e9dccb 0 5px,#f6efe6 5px 10px);outline:1px dashed #a88462"></i>`;
-    if (type === 'shape') return `<i class="el-pv" style="${wh};border-radius:${rad};${clip ? 'clip-path:' + clip : ''};background:#A88462"></i>`;
-    if (type === 'line') return `<i class="el-pv" style="width:40px;height:0;border-top:${v === 'double' ? '4px double' : '2px ' + (['dashed', 'dotted'].includes(v) ? v : 'solid')} #A88462"></i>`;
-    return `<i class="el-pv-t" style="color:#A88462">${{ star: '★', heart: '♥', gem: '◆', ring: '◯', crown: '♛', sparkle: '✦', gift: '🎁︎', check: '✓', arrow: '→', truck: '⛟', shield: '⛨', phone: '☏', mail: '✉', pin: '⌖' }[v] || '★'}</i>`;
+    if (type === 'frame') return `<i class="el-pv" style="${wh};border-radius:${rad};${clip ? 'clip-path:' + clip : ''};background:repeating-linear-gradient(45deg,#e9dccb 0 5px,#f6efe6 5px 10px);outline:1px dashed #E9708A"></i>`;
+    if (type === 'shape') return `<i class="el-pv" style="${wh};border-radius:${rad};${clip ? 'clip-path:' + clip : ''};background:#E9708A"></i>`;
+    if (type === 'line') return `<i class="el-pv" style="width:40px;height:0;border-top:${v === 'double' ? '4px double' : '2px ' + (['dashed', 'dotted'].includes(v) ? v : 'solid')} #E9708A"></i>`;
+    return `<i class="el-pv-t" style="color:#E9708A">${{ star: '★', heart: '♥', gem: '◆', ring: '◯', crown: '♛', sparkle: '✦', gift: '🎁︎', check: '✓', arrow: '→', truck: '⛟', shield: '⛨', phone: '☏', mail: '✉', pin: '⌖' }[v] || '★'}</i>`;
   }
   function elementDef(code) {
     const [type, v] = code.split(':');
@@ -1399,7 +1399,7 @@
   const swatchRow = (attr, current) => `<div class="row-flex">${SWATCHES.map((c) => `<button type="button" class="sw ${current === c ? 'on' : ''}" style="background:${c}" ${attr}="${c}" aria-label="Colour ${c}"></button>`).join('')}
     <button type="button" class="sw ${!current ? 'on' : ''}" ${attr}="" aria-label="Default colour" title="Default">∅</button>
     ${NONE_OK[attr] ? `<button type="button" class="sw ${current === 'none' ? 'on' : ''}" ${attr}="none" aria-label="${NONE_OK[attr]}" title="${NONE_OK[attr]}">⊘</button>` : ''}
-    ${PICK_FIELD[attr] ? `<input type="color" class="sw-pick" data-cpick="${PICK_FIELD[attr]}" value="${/^#[0-9a-f]{6}$/i.test(current || '') ? current : '#a88462'}" aria-label="Any colour" title="Any colour">` : ''}</div>`;
+    ${PICK_FIELD[attr] ? `<input type="color" class="sw-pick" data-cpick="${PICK_FIELD[attr]}" value="${/^#[0-9a-f]{6}$/i.test(current || '') ? current : '#E9708A'}" aria-label="Any colour" title="Any colour">` : ''}</div>`;
   const numField = (id, label, attr, value, ph = 'Default', min = 0, max = 400, step = 1) =>
     `<div><label for="${id}">${label}</label><input id="${id}" ${attr} type="number" min="${min}" max="${max}" step="${step}" value="${value == null ? '' : esc(value)}" placeholder="${ph}"></div>`;
   const group = (title, body, open = true) => `<details class="pg" ${open ? 'open' : ''}><summary>${title}</summary><div class="grid2">${body}</div></details>`;

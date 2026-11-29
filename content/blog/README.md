@@ -8,7 +8,7 @@
 title: The title shown on the page
 slug: the-address-of-the-post        (letters, numbers and dashes; becomes /blog/the-address-of-the-post/)
 excerpt: One or two sentences for the card, Google and social previews.
-date: 2026-12-01                     (YYYY-MM-DD; newest posts come first)
+date: 2026-12-01                     (YYYY-MM-DD; newest posts come first; a future date = scheduled, published by the first build on or after that day)
 author: House of Jewelux Atelier
 authorAvatar: /images/house_of_jewelux_official_logo.png
 authorBio: One short sentence about the author.

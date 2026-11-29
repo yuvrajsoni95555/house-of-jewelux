@@ -120,6 +120,8 @@ for (const f of files) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date)) throw new Error(`${f}: date must be YYYY-MM-DD`);
   const slug = slugify(data.slug);
   if (data.draft === true) { console.log(`skip draft: ${f}`); continue; }
+  // scheduled post: a future date stays hidden until a build runs on or after that day
+  if (data.date > new Date().toISOString().slice(0, 10)) { console.log(`skip scheduled (${data.date}): ${f}`); continue; }
   if (posts.some((p) => p.slug === slug)) throw new Error(`${f}: duplicate slug ${slug}`);
   const { html, toc } = markdown(body);
   const words = body.replace(/[#>*`\-[\]()!]/g, ' ').split(/\s+/).filter(Boolean).length;
