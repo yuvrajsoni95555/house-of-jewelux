@@ -132,6 +132,36 @@
           "label": "Book a gold consultation",
           "link": "#appointment"
         },
+        "creations": {
+          "eyebrow": "Our creations",
+          "title": "Made to order in gold",
+          "tiles": [
+            [
+              "Gold necklaces",
+              "images/user_royal_nakshi_necklace.webp",
+              "Temple-style gold necklace with green beads on a stand",
+              "#custom-order"
+            ],
+            [
+              "Bridal sets",
+              "images/pillar_heritage_craft_temple.webp",
+              "Bride in a gold silk saree wearing a long temple necklace",
+              "#custom-order"
+            ],
+            [
+              "Festive gold",
+              "images/pillar_contemporary_luxury.webp",
+              "Woman in a red saree wearing a gold choker and bangles",
+              "#custom-order"
+            ],
+            [
+              "Everyday gold",
+              "images/user_flagship_hero_model.webp",
+              "Fine gold chains and rings worn with a white shirt",
+              "#custom-order"
+            ]
+          ]
+        },
         "collectionsTitle": "Stories in gold",
         "madeForYou": [
           [
@@ -150,6 +180,27 @@
             "#contact"
           ]
         ],
+        "customise": {
+          "eyebrow": "Made to order",
+          "title": "Choose your colour, size and purity",
+          "text": "Tell us the piece you have in mind. Our atelier makes it in the gold colour, size and purity you choose, and confirms the price and timeline before we begin.",
+          "colours": [
+            [
+              "Yellow gold",
+              "#D4AF37"
+            ],
+            [
+              "Rose gold",
+              "#D9A08B"
+            ],
+            [
+              "White gold",
+              "#E4E4E2"
+            ]
+          ],
+          "cta": "Customise now",
+          "link": "#custom-order"
+        },
         "band": {
           "eyebrow": "Available now",
           "title": "Gold-plated 925 silver",

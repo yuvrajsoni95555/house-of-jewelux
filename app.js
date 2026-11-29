@@ -1037,6 +1037,11 @@
           <div class="store-slide-dots">${banners.map((b, i) => `<button type="button" aria-label="Show banner ${i + 1}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
         </section>
 
+        ${H.creations ? `<section class="container lx-section" aria-label="Our creations">
+          ${head(H.creations.eyebrow, H.creations.title)}
+          <div class="lx-creations">${H.creations.tiles.map(([t, src, alt, link]) => `<a class="lx-feature lx-wipe" href="${escHtml(link)}">${img(src, alt)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(t)}</span></span></a>`).join('')}</div>
+        </section>` : ''}
+
         ${all.length ? `<section class="container lx-section" aria-label="Shop by category">
           ${head('Shop by category', 'Find your piece')}
           <div class="lx-circles">${circlesHtml(all, base, null)}</div>
@@ -1045,6 +1050,14 @@
         ${H.madeForYou ? `<section class="container lx-section" aria-label="Made for you">
           ${head('Made for you', 'Gold, crafted to your wish')}
           <div class="lx-tiles lx-made">${H.madeForYou.map(([t, d, link]) => `<a class="lx-tile" href="${escHtml(link)}"><span class="lx-tile-label">${escHtml(t)}</span><span class="lx-tile-count">${escHtml(d)}</span></a>`).join('')}</div>
+        </section>` : ''}
+
+        ${H.customise ? `<section class="container lx-section" aria-label="${escHtml(H.customise.title)}">
+          <div class="lx-custom">
+            <div><p class="lx-eyebrow">${escHtml(H.customise.eyebrow)}</p><h2 class="lx-title"><span>${escHtml(H.customise.title)}</span></h2><p>${escHtml(H.customise.text)}</p></div>
+            <ul class="lx-swatches" aria-label="Gold colours">${H.customise.colours.map(([name, hex]) => `<li><span class="lx-swatch" style="background:${escHtml(hex)}"></span>${escHtml(name)}</li>`).join('')}</ul>
+            <a class="lx-btn lx-btn-gold" href="${escHtml(H.customise.link)}">${escHtml(H.customise.cta)}</a>
+          </div>
         </section>` : ''}
 
         ${best.length ? `<section class="container lx-section" aria-label="Bestsellers">${head('Most loved', 'Bestsellers', base + '?sort=bestselling')}${rail(best, 'bestsellers')}</section>` : ''}

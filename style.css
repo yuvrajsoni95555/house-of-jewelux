@@ -7439,3 +7439,13 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
 .lx-made { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 991px) { .lx-made { grid-template-columns: 1fr; } }
 .lx-home.store-gold .lx-btn-ghost { background: transparent; border: 1px solid #D5C4AE; color: #D5C4AE; }
+
+/* Gold store: creations grid and made-to-order banner */
+.lx-creations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.lx-custom { display: grid; grid-template-columns: 1.4fr 1fr auto; align-items: center; gap: 2rem; padding: 2.5rem; border-radius: 22px; background: var(--sv-mist); border: 1px solid var(--sv-grey); }
+.lx-custom .lx-title { margin: .25rem 0 .5rem; }
+.lx-custom p { margin: 0; color: var(--sv-ink); }
+.lx-swatches { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.lx-swatches li { display: flex; flex-direction: column; align-items: center; gap: .5rem; font-size: .85rem; color: var(--sv-ink); }
+.lx-swatch { width: 52px; height: 52px; border-radius: 50%; box-shadow: inset 0 -6px 12px rgba(0,0,0,.18), 0 0 0 3px #fff, 0 0 0 4px var(--sv-grey); }
+@media (max-width: 900px) { .lx-creations { grid-template-columns: repeat(2, 1fr); } .lx-custom { grid-template-columns: 1fr; padding: 1.75rem; gap: 1.25rem; } }
