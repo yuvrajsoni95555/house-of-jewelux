@@ -165,6 +165,15 @@
     const route = getRoute();
     state.currentRoute = route;
 
+    // Google Tag Manager: push virtual pageview for dynamic SPA navigation
+    if (window.dataLayer && Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({
+        event: 'page_view',
+        page_path: window.location.pathname + (window.location.hash || ''),
+        page_title: document.title
+      });
+    }
+
     // Fast instant scroll reset on route change without fighting native gestures
     const urlParams = new URLSearchParams(window.location.search);
     const scrollTarget = parseInt(urlParams.get('scrollY') || '0', 10);
