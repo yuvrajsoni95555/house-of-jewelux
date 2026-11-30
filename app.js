@@ -139,6 +139,7 @@
 
     // Silver and Gold storefronts (names, SEO, banners, categories) from data/stores.json
     try { const r = await fetch('/data/stores.json?' + cacheBust, { cache: 'no-cache' }); if (r.ok) state.stores = await r.json(); } catch (err) { console.warn('Stores fetch failed', err); }
+    state.storesTried = true;
 
     handleRoute();
     if (IS_ADMIN_PREVIEW) window.parent.postMessage({ type: 'hj-preview-ready' }, location.origin);
@@ -1020,7 +1021,8 @@
   // The homepage (Silver) and the Gold store landing share this storefront; each store's text lives in data/stores.json (home)
   function renderStoreHome(container, storeArg) {
     const store = storeArg || (state.stores.stores || []).find((s) => s.finish === 'silver');
-    if (!store) { renderHomePage(container); return; }
+    // Until data/stores.json has loaded, keep the first-paint placeholder (no flash of the old logo homepage); the old page is only a fallback if loading failed
+    if (!store) { if (state.storesTried) renderHomePage(container); return; }
     const H = store.home || {};
     const all = storeItems(store);
     const base = `/${store.slug}/`;
