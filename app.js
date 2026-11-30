@@ -1107,7 +1107,8 @@
 
         ${bands.length ? `<section class="container lx-section" aria-label="Shop by price">
           ${head('Gifting made easy', 'Shop by price')}
-          <div class="lx-tiles">${bands.map(({ b, n }) => `<a class="lx-tile lx-price" href="${base}?price=${b[0]}"><span class="lx-tile-label">${escHtml(b[1])}</span><span class="lx-tile-count">${pieces(n)}</span></a>`).join('')}</div>
+          <div class="lx-tiles">${bands.map(({ b }) => `<a class="lx-tile lx-price" href="${base}?price=${b[0]}"><span class="lx-price-kicker">${b[2] ? (b[3] === Infinity ? 'Premium' : 'Between') : 'Under'}</span><span class="lx-tile-label">${escHtml(b[1].replace(/^Under /, ''))}</span></a>`).join('')}</div>
+          ${(H.gifts || []).length ? `<div class="lx-occasions lx-gifts">${H.gifts.map(([t, d, src, alt, link]) => `<a class="lx-feature lx-wipe" href="${escHtml(link)}">${img(src, alt)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(t)}</span><span>${escHtml(d)}</span></span></a>`).join('')}</div>` : ''}
         </section>` : ''}
 
         ${fresh.length ? `<section class="container lx-section" aria-label="New arrivals">${head('Just in', 'New arrivals', base + '?sort=new')}${rail(fresh, 'new arrivals')}</section>` : ''}

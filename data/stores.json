@@ -72,6 +72,11 @@
             "Designed and finished in our atelier."
           ]
         ],
+        "gifts": [
+          ["Personalised", "Initials and keepsake engraving, made to order.", "images/user_balaji_temple_pendant.webp", "A silver pendant on a chain", "#appointment"],
+          ["Gift Cards", "Let them choose. Ask our concierge for one.", "images/authentic_earrings_huggie.webp", "Silver huggie earrings", "#contact"],
+          ["Gift Finder", "Gifts sorted by budget.", "images/user_floral_diamond_earrings.webp", "Floral earrings set with stones", "/silver-jewellery/gifting/"]
+        ],
         "occasions": {
           "eyebrow": "Shop by occasion",
           "title": "Silver for every moment",

@@ -7462,6 +7462,13 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
 .lx-strip strong { font-size: 1rem; }
 .lx-occasions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .lx-occasions .lx-feature { aspect-ratio: 3 / 4; }
+/* Shop by price: small kicker over the amount, and the gift cards below */
+.lx-tile.lx-price { min-height: 0; padding: 1.4rem 1rem; justify-content: center; align-items: center; text-align: center; }
+.lx-price-kicker { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: #5A5458; }
+.lx-price .lx-tile-label { font-size: 1.6rem; }
+.lx-gifts { margin-top: 1.5rem; }
+.lx-gifts .lx-feature { aspect-ratio: 4 / 3; }
+@media (max-width: 640px) { .lx-gifts { grid-template-columns: 1fr; } .lx-gifts .lx-feature { aspect-ratio: 16 / 9; } .lx-price .lx-tile-label { font-size: 1.2rem; } }
 .lx-bonds { background: var(--sv-mist); margin-top: 1rem; }
 .lx-review blockquote { margin: 0; font-style: italic; }
 @media (max-width: 900px) {
