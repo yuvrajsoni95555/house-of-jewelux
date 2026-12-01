@@ -239,7 +239,7 @@ img {
    ANNOUNCEMENT BAR (HERITAGE ARISTOCRATIC TICKER)
    =================================================================== */
 .announcement-bar {
-  background: #C56B82;
+  background: linear-gradient(90deg, #6B2438 0%, #9E4A61 100%); /* owner's two-tone, a shade darker than the swatch */
   color: #FFFFFF;
   font-size: 0.8125rem;
   font-weight: 600;
