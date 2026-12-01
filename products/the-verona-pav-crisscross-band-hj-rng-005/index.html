@@ -24,6 +24,8 @@
   <link rel="alternate" type="application/rss+xml" title="House of Jewelux Blog" href="https://houseofjewelux.com/blog/rss.xml">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Product","name":"The Verona Pavé Crisscross Band","description":"Interlocking sculptural bands symbolizing intertwined journeys. Flawless micro-pavé gems reflect radiant ambient luminescence.","sku":"HJ-RNG-005","image":["https://houseofjewelux.com/images/authentic_solitaire_ring.webp","https://houseofjewelux.com/images/authentic_solitaire_ring.webp","https://houseofjewelux.com/images/authentic_diamond_ring_macro.webp","https://houseofjewelux.com/images/authentic_chelsea_ring.webp","https://houseofjewelux.com/images/authentic_rings_couple_hands.webp"],"material":"BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)","brand":{"@type":"Brand","name":"House of Jewelux"},"offers":{"@type":"Offer","url":"https://houseofjewelux.com/products/the-verona-pav-crisscross-band-hj-rng-005/","priceCurrency":"INR","price":13778,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://houseofjewelux.com/"},{"@type":"ListItem","position":2,"name":"Silver Jewellery","item":"https://houseofjewelux.com/silver-jewellery/"},{"@type":"ListItem","position":3,"name":"Rings","item":"https://houseofjewelux.com/silver-jewellery/rings/"},{"@type":"ListItem","position":4,"name":"The Verona Pavé Crisscross Band","item":"https://houseofjewelux.com/products/the-verona-pav-crisscross-band-hj-rng-005/"}]}]</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- shortcut: starts the homepage banner download before app.js runs; names the current banner, update it when the Silver banner in data/stores.json changes -->
+  <script>if (location.pathname === '/') document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="/images/black-friday-sale-banner.webp" fetchpriority="high">');</script>
   <meta name="hj-api" content="https://houseofjewelux.vercel.app">
   <title>The Verona Pavé Crisscross Band | House of Jewelux</title>
   <meta name="description" content="Interlocking sculptural bands symbolizing intertwined journeys. Flawless micro-pavé gems reflect radiant ambient luminescence.">
@@ -481,7 +483,7 @@
     <div class="header-main-desktop">
       <!-- Left: Brand Logo -->
       <a href="#home" class="brand-logo-link" aria-label="House of Jewelux Home" style="display: flex; align-items: center;">
-        <img class="brand-logo-img" src="brand-identity/jewelux-only-logo-emblem.png?v=20261121_v7" onerror="this.onerror=null; this.src='/brand-identity/jewelux-only-logo-emblem.png';" alt="House of Jewelux" style="height: 38px; width: auto;" />
+        <img class="brand-logo-img" src="brand-identity/jewelux-only-logo-emblem-120.webp" onerror="this.onerror=null; this.src='/brand-identity/jewelux-only-logo-emblem.png';" alt="House of Jewelux" style="height: 38px; width: auto;" />
       </a>
 
       <!-- Center: Clean Floating Navigation Links -->
@@ -575,7 +577,7 @@
         
         <div class="mobile-logo-wrap">
           <a href="#home" aria-label="House of Jewelux Home" style="display: flex; align-items: center; justify-content: center;">
-            <img class="mobile-logo-img" src="brand-identity/jewelux-only-logo-emblem.png?v=20261121_v7" onerror="this.onerror=null; this.src='/brand-identity/jewelux-only-logo-emblem.png';" alt="House of Jewelux" style="height: 40px; width: auto;" />
+            <img class="mobile-logo-img" src="brand-identity/jewelux-only-logo-emblem-120.webp" onerror="this.onerror=null; this.src='/brand-identity/jewelux-only-logo-emblem.png';" alt="House of Jewelux" style="height: 40px; width: auto;" />
           </a>
         </div>
 
@@ -648,7 +650,7 @@
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-menu-drawer" class="slide-drawer from-left" role="dialog" aria-modal="true" aria-label="Navigation Menu">
     <div class="drawer-header" style="display: flex; align-items: center; justify-content: space-between;">
-      <img src="/brand-identity/jewelux-only-logo-emblem.png?v=20261121_logo_v6" alt="House of Jewelux" style="height: 36px; width: auto;" />
+      <img src="/brand-identity/jewelux-only-logo-emblem-120.webp" alt="House of Jewelux" style="height: 36px; width: auto;" />
       <button class="drawer-close-btn" onclick="window.HJ.closeCart()" aria-label="Close Menu">×</button>
     </div>
     <div class="drawer-body" style="padding: 1.5rem 1rem;">
@@ -723,7 +725,7 @@
         <!-- SECTION A: BRAND IDENTITY & CONCIERGE -->
         <div class="footer-brand-col">
           <a href="#home" aria-label="House of Jewelux Home">
-            <img class="footer-logo" src="brand-identity/jewelux-only-logo-emblem.png?v=20261121_v7" onerror="this.onerror=null; this.src='brand-identity/house_of_jewelux_horizontal_logo.png';" alt="House of Jewelux" style="height: 48px; width: auto; filter: brightness(1.15);" />
+            <img class="footer-logo" src="brand-identity/jewelux-only-logo-emblem-120.webp" onerror="this.onerror=null; this.src='brand-identity/house_of_jewelux_horizontal_logo.png';" alt="House of Jewelux" style="height: 48px; width: auto; filter: brightness(1.15);" />
           </a>
           <div style="font-family: var(--font-serif); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted-gold); font-weight: 600;">Where Elegance Becomes Eternal</div>
           <p class="footer-desc" style="font-size: 0.84rem; color: rgba(250, 247, 242, 0.75); line-height: 1.8; margin-bottom: 1rem;">
@@ -862,7 +864,7 @@
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <script src="/motion-engine.js?v=20261129_pdp1" defer></script>
-  <script src="/app.js?v=20261201_gifts2" defer></script>
+  <script src="/app.js?v=20261201_speed2" defer></script>
   <script src="/visual-editor.js?v=20261123_hero_mobile_v34" defer></script>
 
   <!-- ==================== APPOINTMENT BOOKING MODAL (JAIPUR JEWELS) ==================== -->

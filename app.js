@@ -109,9 +109,13 @@
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
+    // Start all three downloads at once (one network wait, not three in a row); each is still read and checked below
+    const early = (f) => fetch(`/data/${f}.json?` + cacheBust, { cache: 'no-cache' }); // no-cache: admin saves show up without waiting out the CDN cache
+    const catReq = early('categories'), storesReq = early('stores');
+    catReq.catch(() => {}); storesReq.catch(() => {}); // both are awaited below; this only stops an "unhandled rejection" warning while products load
     if (!state.products || state.products.length === 0) {
       try {
-        let staticRes = await fetch('/data/products.json?' + cacheBust, { cache: 'no-cache' }); // no-cache: admin saves show up without waiting out the CDN cache
+        let staticRes = await early('products');
         if (!staticRes.ok) {
           staticRes = await fetch('./data/products.json?' + cacheBust);
         }
@@ -125,7 +129,7 @@
     }
 
     try {
-      let staticCat = await fetch('/data/categories.json?' + cacheBust, { cache: 'no-cache' });
+      let staticCat = await catReq;
       if (!staticCat.ok) {
         staticCat = await fetch('./data/categories.json?' + cacheBust);
       }
@@ -138,7 +142,7 @@
     }
 
     // Silver and Gold storefronts (names, SEO, banners, categories) from data/stores.json
-    try { const r = await fetch('/data/stores.json?' + cacheBust, { cache: 'no-cache' }); if (r.ok) state.stores = await r.json(); } catch (err) { console.warn('Stores fetch failed', err); }
+    try { const r = await storesReq; if (r.ok) state.stores = await r.json(); } catch (err) { console.warn('Stores fetch failed', err); }
     state.storesTried = true;
 
     handleRoute();
@@ -167,7 +171,10 @@
     state.currentRoute = route;
 
     // Google Tag Manager: push virtual pageview for dynamic SPA navigation
-    if (window.dataLayer && Array.isArray(window.dataLayer)) {
+    // Only when the address changes: filters, sorting and the first render after data loads also re-run this, and must not count as extra visits
+    const pagePath = window.location.pathname + window.location.search + (window.location.hash || '');
+    if (window.dataLayer && Array.isArray(window.dataLayer) && pagePath !== state.lastPageView) {
+      state.lastPageView = pagePath;
       window.dataLayer.push({
         event: 'page_view',
         page_path: window.location.pathname + (window.location.hash || ''),
