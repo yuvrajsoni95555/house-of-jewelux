@@ -1387,6 +1387,7 @@
     };
     $('#st-layers').innerHTML = `<div class="seg ly-tabs" role="tablist"><button type="button" data-lytab="layers" aria-pressed="true">Layers</button><button type="button" data-lytab="media" aria-pressed="false">Media</button></div>
       <button type="button" class="ly-page ${!cm.sel && !cm.secSel ? 'on' : ''}" data-cm="page-props">⚙ Page settings</button>
+      ${lockedKeys().length ? `<button type="button" class="btn btn-sm" data-cm="unlock-all" style="width:100%;margin-top:var(--s2)">🔓 Unlock all (${lockedKeys().length})</button>` : ''}
       <h4 class="ly-h">Sections</h4>
       <ol class="ly-list" id="cm-secs">${S.sections.map((s, n) => section(s.key, secLabel(s, n), 'page', n, s)).join('') || '<li class="small muted">This page has no sections yet.</li>'}</ol>
       <div class="row-flex" style="margin-top:var(--s2)"><button class="btn btn-sm" data-cm="add-section-menu" style="flex:1">+ Section</button><button class="btn btn-sm btn-primary" data-cm="add-el-menu" style="flex:1">+ Element</button></div>
@@ -2133,6 +2134,7 @@
     switch (d.cm) {
       case 'undo': undoRedo(cm.undo, cm.redo); break;
       case 'redo': undoRedo(cm.redo, cm.undo); break;
+      case 'unlock-all': cmEdit(cm.key, (p) => { p.locked = []; }); cmEdit('*', (p) => { p.locked = []; }); toast('All layers unlocked.'); break;
       case 'discard':
         if (!confirm('Discard all unpublished changes to this page (and shared header/footer edits)?')) return;
         { const dr = readDraft(); cm.undo.push(JSON.stringify(dr)); keysInPlay().forEach((k) => delete dr.pages[k]); writeDraft(dr); cm.sel = null; cmSync(); toast('Draft discarded. Undo brings it back.'); }
