@@ -597,13 +597,10 @@
 
   <!-- ==================== 3. MAIN DYNAMIC APP CONTAINER ==================== -->
   <main id="app-view">
-    <!-- First paint before app.js renders the Silver storefront (same height and colours, so nothing jumps) -->
-    <section class="lx-prerender" style="min-height: 70vh; display: flex; align-items: center; background: linear-gradient(90deg, #FFFFFF 0%, #FFF3F5 100%);">
-      <div class="container">
-        <p style="margin: 0 0 .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8C8890;">House of Jewelux · Jaipur</p>
-        <h1 style="margin: 0; font-family: var(--font-serif); font-weight: 500; color: #6A1E33; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1;">925 Sterling Silver<br>Jewellery</h1>
-        <p style="margin: 1.25rem 0 0;"><a href="/silver-jewellery/" style="color: #C56B82; font-weight: 700;">Shop all silver →</a></p>
-      </div>
+    <!-- First paint before app.js runs: the homepage banner in the same hero box the storefront uses, so reload shows the banner straight away (same file as the preload in <head>) -->
+    <section class="collection-hero-wide store-hero store-slider lx-hero">
+      <img class="collection-hero-bg store-slide is-active" src="/images/black-friday-sale-banner.webp" alt="Black Friday sale at House of Jewelux" fetchpriority="high" decoding="async">
+      <h1 class="sr-only">925 Sterling Silver Jewellery</h1>
     </section>
   </main>
 
