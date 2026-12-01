@@ -247,7 +247,7 @@ const prodRoot = path.join(ROOT, 'products');
 fs.readdirSync(prodRoot, { withFileTypes: true }).filter((d) => d.isDirectory() && !productDirs.has(d.name)).forEach((d) => fs.rmSync(path.join(prodRoot, d.name), { recursive: true, force: true }));
 
 // /gold-plated-jewellery/ (an earlier address) now opens Silver with the gold-plated finish selected
-write('gold-plated-jewellery/index.html', `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Gold-plated silver | House of Jewelux</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}/silver-jewellery/"><meta http-equiv="refresh" content="0; url=/silver-jewellery/?finish=gold-plated"></head><body><a href="/silver-jewellery/?finish=gold-plated">Gold-plated silver</a></body></html>
+write('gold-plated-jewellery/index.html', `<!DOCTYPE html><html lang="en"><head>${(shell.match(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/) || [''])[0]}<meta charset="UTF-8"><title>Gold-plated silver | House of Jewelux</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}/silver-jewellery/"><meta http-equiv="refresh" content="0; url=/silver-jewellery/?finish=gold-plated"></head><body>${(shell.match(/<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->/) || [''])[0]}<a href="/silver-jewellery/?finish=gold-plated">Gold-plated silver</a></body></html>
 `);
 
 // ---------- 404.html: GitHub Pages serves it for unknown addresses, so a mistyped /blog/<slug>/ shows "Article not found" ----------
