@@ -7064,6 +7064,12 @@ body[data-store="silver"] .store-switch-thumb::after, body[data-store="gold"] .s
 
 /* Silver store palette (owner's swatches): white, lavender mist, silver grey, wine, rose */
 :root { --sv-white: #FFFFFF; --sv-mist: #FFF3F5; --sv-grey: #F3C3CF; --sv-wine: #C56B82; --sv-rose: #FFF3F5; --sv-coral: #C56B82; --sv-ink: #111111; }
+/* Silver store theme (owner's picks): velvet crimson, deep wine headings, rose-wine accents, blush and greige */
+.store-silver, .pdp-theme-silver { --sv-white: #FFFBFA; --sv-mist: #FDF2F3; --sv-grey: #D8D4CB; --sv-wine: #7A0C18; --sv-rose: #F6E4E7; --sv-coral: #9F4B62; --sv-ink: #350408; --sv-velvet: linear-gradient(100deg, #45070C 0%, #7A0C18 45%, #620912 70%, #350408 100%); }
+body .store-silver .lx-title, body .store-silver .store-row-title, body .store-silver .lx-tile-label, body .store-silver .lx-post-title { color: #80303C; }
+body .store-silver .lx-btn, body .store-silver .card-add-btn, body .store-silver .filter-pill.active, body .store-silver .store-cat.active { background: var(--sv-velvet) !important; border-color: #620912 !important; color: #FDF2F3 !important; }
+.store-silver .lx-price-kicker, .store-silver .lx-tile-count { color: #9F4B62; }
+.store-silver .lx-tile { border-color: #D8D4CB; }
 .store-silver .collection-hero-title, .store-silver .store-row-title { color: var(--sv-wine); }
 .store-silver .store-crumbs, .store-silver .collection-hero-sub, .store-silver .store-slide-cap { color: #111111; }
 .store-silver .store-cat { background: var(--sv-white); border-color: var(--sv-grey); }
