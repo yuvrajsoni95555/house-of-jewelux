@@ -928,7 +928,7 @@
     const fullBanner = banners.length === 1 && banners[0].full ? banners[0] : null;
     const shellTop = `
       <div class="store store-${escHtml(store.finish)}">
-      ${fullBanner ? `<section class="store-hero-full">
+      ${!cat && all.length && (store.slides || []).length ? slidesHtml(store, title) : fullBanner ? `<section class="store-hero-full">
         ${((img) => fullBanner.link ? `<a href="${escHtml(fullBanner.link)}">${img}</a>` : img)(`<img src="${escHtml(fullBanner.image)}" alt="${escHtml(fullBanner.alt || '')}" width="${Number(fullBanner.width) || 2000}" height="${Number(fullBanner.height) || 669}" fetchpriority="high" decoding="async" />`)}
         <div class="sr-only"><h1>${escHtml(title)}</h1><p>${escHtml(store.tagline)}</p></div>
       </section>` : `<section class="collection-hero-wide store-hero ${banners.length ? 'store-slider' : ''} ${cat ? 'store-hero-slim' : ''}"${banners.length ? `aria-roledescription="carousel" aria-label="${escHtml(store.name)} highlights"` : ''}>
@@ -994,7 +994,7 @@
         </div>
       </div>
       </div>`;
-    initStoreSlider(container);
+    initStoreSlider(container); initSlides(container);
     container.querySelectorAll('[data-rail]').forEach(initRail);
   }
 
@@ -1018,7 +1018,7 @@
     if (activeId !== null) circles.unshift({ c: { id: '', name: 'All' }, list: all, image: (all.find((p) => p.image && !used.has(p.image)) || all[0] || {}).image });
     return circles.map(({ c, list, image }) => {
       const on = activeId !== null && c.id === activeId;
-      return `<a class="lx-circle ${on ? 'is-active' : ''}" href="${base}${c.id ? c.id + '/' : ''}" ${on ? 'aria-current="page"' : ''}><span class="lx-circle-img"><img src="${escHtml(image || '')}" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" rx="18" pathLength="100"/></svg></span><span class="lx-circle-name">${escHtml(c.name)}${activeId !== null ? ` <span class="lx-circle-count">${list.length}</span>` : ''}</span></a>`;
+      return `<a class="lx-circle ${on ? 'is-active' : ''}" href="${base}${c.id ? c.id + '/' : ''}" ${on ? 'aria-current="page"' : ''}><span class="lx-circle-img"><img src="${escHtml(image || '')}" alt="" loading="lazy" decoding="async"></span><span class="lx-circle-name">${escHtml(c.name)}${activeId !== null ? ` <span class="lx-circle-count">${list.length}</span>` : ''}</span></a>`;
     }).join('');
   }
 
@@ -1052,7 +1052,7 @@
     if (storeArg) setPageSeo(store.seoTitle, store.seoDesc); else setPageSeo(); // the homepage keeps the site's own title, description and organisation data
     container.innerHTML = `
       <div class="store store-${escHtml(store.finish)} lx-home">
-        <section class="collection-hero-wide store-hero store-slider lx-hero" aria-roledescription="carousel" aria-label="Highlights">
+        ${(store.slides || []).length ? slidesHtml(store, (H.heroTitle || [store.name]).join(' ')) : `<section class="collection-hero-wide store-hero store-slider lx-hero" aria-roledescription="carousel" aria-label="Highlights">
           ${banners.map((b, i) => `<img class="collection-hero-bg store-slide ${i ? '' : 'is-active'}" src="${escHtml(b.image)}" alt="${escHtml(b.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />`).join('')}
           <div class="collection-hero-overlay"></div>
           <div class="container" style="position: relative; z-index: 3;">
@@ -1066,7 +1066,7 @@
           </div>
           ${banners.length > 1 ? `<button type="button" class="store-slide-arrow prev" aria-label="Previous banner">‹</button><button type="button" class="store-slide-arrow next" aria-label="Next banner">›</button>
           <div class="store-slide-dots">${banners.map((b, i) => `<button type="button" aria-label="Show banner ${i + 1}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
-        </section>
+        </section>`}
 
         ${H.creations ? `<section class="container lx-section" aria-label="Our creations">
           ${head(H.creations.eyebrow, H.creations.title)}
@@ -1079,8 +1079,8 @@
           ${H.strip ? `<p class="lx-strip">${H.strip.map(([t, d]) => `<span><strong>${escHtml(t)}</strong>${escHtml(d)}</span>`).join('')}</p>` : ''}
         </section>` : ''}
 
-        ${all.length ? `<section class="container lx-section" aria-label="Shop by category">
-          ${head('Shop by category', 'Find your piece')}
+        ${all.length ? `<section class="container lx-section ${(store.slides || []).length ? 'lx-cats-under' : ''}" aria-label="Shop by category">
+          ${(store.slides || []).length ? '' : head('Shop by category', 'Find your piece')}
           ${catRail(circlesHtml(all, base, null), 'Shop by category')}
         </section>` : ''}
 
@@ -1150,7 +1150,7 @@
         <section class="container lx-section" aria-label="From the journal" id="lx-journal"></section>
       </div>`;
 
-    initStoreSlider(container);
+    initStoreSlider(container); initSlides(container);
     container.querySelectorAll('[data-rail]').forEach(initRail);
     // Journal: the three latest articles
     fetch('/data/blog.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((data) => {
@@ -1188,6 +1188,42 @@
     if (window.ResizeObserver) new ResizeObserver(queue).observe(hd);
     place();
   })();
+
+  // Wide hero slider (data/stores.json "slides"): velvet panel with a title on the left and a product photo on the right; swipes, dots, autoplay
+  function slidesHtml(store, title) {
+    return `<section class="lx-slides" aria-roledescription="carousel" aria-label="${escHtml(store.name)} highlights">
+      <h1 class="sr-only">${escHtml(title)}</h1>
+      <div class="lx-slides-track">${store.slides.map((s, i) => `<a class="lx-slide" href="${escHtml(s.link)}" aria-label="${escHtml(s.title)}: ${escHtml(s.text)}"><span class="lx-slide-text"><span class="lx-slide-title">${escHtml(s.title)}</span><span class="lx-slide-sub">${escHtml(s.text)}</span></span><img src="${escHtml(s.image)}" alt="${escHtml(s.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>`).join('')}</div>
+      ${store.slides.length > 1 ? `<div class="lx-slides-dots">${store.slides.map((s, i) => `<button type="button" aria-label="Show ${escHtml(s.title)}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
+    </section>`;
+  }
+  let slidesTimer = null;
+  function initSlides(root) {
+    clearInterval(slidesTimer);
+    const sl = root.querySelector('.lx-slides');
+    if (!sl) return;
+    const track = sl.querySelector('.lx-slides-track');
+    const dots = [...sl.querySelectorAll('.lx-slides-dots button')];
+    const at = () => Math.round(track.scrollLeft / track.clientWidth);
+    const mark = (i) => dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+    let moving = 0, settle = 0;
+    const go = (i) => {
+      const n = (i + dots.length) % dots.length, left = n * track.clientWidth;
+      mark(n);
+      track.scrollTo({ left, behavior: 'smooth' });
+      clearTimeout(moving);
+      moving = setTimeout(() => { moving = 0; if (Math.abs(track.scrollLeft - left) > 2) track.scrollLeft = left; mark(n); }, 800); // a smooth scroll can stall (background tab, snap); land on the slide anyway
+    };
+    track.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { if (!moving) mark(at()); }, 150); }, { passive: true }); // swipes update the dots once the slide settles
+    let paused = false;
+    const stop = () => { paused = true; }; const resume = () => { paused = false; };
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    ['mouseenter', 'focusin', 'touchstart'].forEach((e) => sl.addEventListener(e, stop, { passive: true }));
+    ['mouseleave', 'focusout', 'touchend'].forEach((e) => sl.addEventListener(e, resume, { passive: true }));
+    if (dots.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      slidesTimer = setInterval(() => { if (!document.body.contains(sl)) clearInterval(slidesTimer); else if (!paused && !document.hidden) go(at() + 1); }, 5000);
+    }
+  }
 
   // Banner slider: gentle fade, arrows, dots, pauses on hover/focus, no autoplay with reduced motion
   let storeSliderTimer = null;

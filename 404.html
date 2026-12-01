@@ -12,8 +12,8 @@
   <base href="/">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- shortcut: starts the homepage banner download before app.js runs; names the current banner, update it when the Silver banner in data/stores.json changes -->
-  <script>if (location.pathname === '/') document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="/images/black-friday-sale-banner.webp" fetchpriority="high">');</script>
+  <!-- shortcut: starts the first homepage slide image download before app.js runs; names the current first slide, update it when the Silver slides in data/stores.json change -->
+  <script>if (location.pathname === '/') document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="/images/authentic_chelsea_ring.webp" fetchpriority="high">');</script>
   <meta name="hj-api" content="https://houseofjewelux.vercel.app">
   <title>Page not found | House of Jewelux</title>
   <meta name="description" content="Discover generationally crafted fine Indian jewellery in solid 925 sterling silver, 18K gold and diamonds. BIS hallmarked temple nakshi, solitaires, and bespoke atelier creations. Silver, Gold &amp; Diamond jewellery from Jaipur Atelier.">
@@ -90,7 +90,7 @@
   <link rel="icon" type="image/svg+xml" href="/brand-identity/svg/jewelux-logo-monogram-emblem.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/brand-identity/apple-touch-icon.png">
   <base href="/">
-  <link rel="stylesheet" href="/style.css?v=20261201_bar1">
+  <link rel="stylesheet" href="/style.css?v=20261201_hero1">
   <style id="bulletproof-luxury-footer-styles">
     /* High-Priority Ultra-Luxurious Footer Styles - Mapped to Brand Swatches */
     #app-view {
@@ -598,10 +598,10 @@
 
   <!-- ==================== 3. MAIN DYNAMIC APP CONTAINER ==================== -->
   <main id="app-view">
-    <!-- First paint before app.js runs: the homepage banner in the same hero box the storefront uses, so reload shows the banner straight away (same file as the preload in <head>) -->
-    <section class="collection-hero-wide store-hero store-slider lx-hero">
-      <img class="collection-hero-bg store-slide is-active" src="/images/black-friday-sale-banner.webp" alt="Black Friday sale at House of Jewelux" fetchpriority="high" decoding="async">
+    <!-- First paint before app.js runs: an empty velvet slide the same size as the homepage slider, so nothing jumps and no placeholder text shows -->
+    <section class="lx-slides">
       <h1 class="sr-only">925 Sterling Silver Jewellery</h1>
+      <div class="lx-slides-track"><span class="lx-slide"></span></div>
     </section>
   </main>
 
@@ -854,9 +854,9 @@
 
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
-  <script src="/motion-engine.js?v=20261129_pdp1" defer></script>
-  <script src="/app.js?v=20261201_speed2" defer></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" async></script> <!-- async: a slow payment script must not hold up the page; it is only needed at checkout -->
+  <script src="/motion-engine.js?v=20261201_hero1" defer></script>
+  <script src="/app.js?v=20261201_hero4" defer></script>
   <script src="/visual-editor.js?v=20261123_hero_mobile_v34" defer></script>
 
   <!-- ==================== APPOINTMENT BOOKING MODAL (JAIPUR JEWELS) ==================== -->

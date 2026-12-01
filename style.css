@@ -7140,14 +7140,10 @@ body .store-silver .lx-btn, body .store-silver .card-add-btn, body .store-silver
 /* Category circles with a ring that draws on hover */
 .lx-circles { display: flex; gap: 1.5rem; overflow-x: auto; padding: .5rem .25rem 1rem; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .lx-circles::-webkit-scrollbar { display: none; }
-.lx-circle { flex: 0 0 auto; width: 136px; display: flex; flex-direction: column; align-items: center; gap: .65rem; text-decoration: none; scroll-snap-align: start; }
-.lx-circle-img { position: relative; width: 132px; height: 132px; border-radius: 22px; overflow: hidden; background: var(--sv-mist); box-shadow: 0 6px 16px rgba(0, 0, 0, .12); }
-.lx-circle-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
-.lx-circle-img svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.lx-circle-img rect { fill: none; stroke: var(--sv-wine); stroke-width: 2.5; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .8s cubic-bezier(.22, 1, .36, 1); }
-.lx-circle:hover .lx-circle-img img, .lx-circle:focus-visible .lx-circle-img img { transform: scale(1.08); }
-.lx-circle:hover rect, .lx-circle:focus-visible rect { stroke-dashoffset: 0; }
-.lx-circle-name { font-size: .85rem; font-weight: 600; color: #111111; text-align: center; }
+.lx-circle { flex: 0 0 auto; width: 156px; display: flex; flex-direction: column; align-items: center; gap: .65rem; text-decoration: none; scroll-snap-align: start; }
+.lx-circle-img { position: relative; width: 150px; height: 150px; border-radius: 28px; overflow: hidden; background: var(--sv-mist); }
+.lx-circle-img img { width: 100%; height: 100%; object-fit: cover; }
+.lx-circle-name { font-size: .95rem; font-weight: 500; color: #111111; text-align: center; }
 
 /* Product rails: swipe on phones, arrows and drag on desktop */
 .lx-rail { position: relative; }
@@ -7221,8 +7217,9 @@ body .store-silver .lx-btn, body .store-silver .card-add-btn, body .store-silver
 @media (max-width: 640px) {
   .lx-section { padding-top: 2.5rem; }
   .lx-split { grid-template-columns: 1fr; }
-  .lx-circle { width: 100px; }
-  .lx-circle-img { width: 96px; height: 96px; border-radius: 18px; }
+  .lx-circle { width: 92px; }
+  .lx-circle-img { width: 88px; height: 88px; border-radius: 18px; }
+  .lx-circle-name { font-size: .8rem; }
   .lx-hero { height: 520px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -7242,9 +7239,8 @@ body .store-silver .lx-btn, body .store-silver .card-add-btn, body .store-silver
 
 /* Category circles on store pages: the current one keeps its ring drawn */
 .store-circles { margin: 1.5rem 0 .5rem; }
-.lx-circle.is-active rect { stroke-dashoffset: 0; }
+.lx-circle.is-active .lx-circle-img { outline: 2px solid var(--sv-wine); outline-offset: 2px; }
 .lx-circle.is-active .lx-circle-name { color: var(--sv-wine); font-weight: 700; }
-.store-gold .lx-circle rect { stroke: #C56B82; }
 .store-gold .lx-circle.is-active .lx-circle-name { color: #6A1E33; }
 .lx-circle-count { font-weight: 500; font-size: .72rem; opacity: .6; }
 
@@ -7490,12 +7486,28 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
 .store-hero-full { position: relative; line-height: 0; padding-top: 3.25rem; } /* clears the Silver/Gold switch that floats over the top of the hero */
 .store-hero-full img { display: block; width: 100%; height: auto; }
 
+/* Wide hero slider (like a store banner strip): velvet panel, title left, product photo right, dots below */
+.lx-slides { position: relative; padding-top: 3.25rem; } /* clears the Silver/Gold switch that floats over the top */
+.lx-slides-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.lx-slides-track::-webkit-scrollbar { display: none; }
+.lx-slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4.2 / 1; display: flex; align-items: center; overflow: hidden; text-decoration: none; color: #FDF2F3; background: linear-gradient(100deg, #350408 0%, #620912 50%, #7A0C18 100%); }
+.lx-slide img { position: absolute; top: 0; right: 0; width: 58%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%); mask-image: linear-gradient(to right, transparent 0%, #000 35%); }
+.lx-slide-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: .6rem; max-width: 46%; padding-left: 8%; }
+.lx-slide-title { font-family: var(--font-serif); font-size: clamp(1.8rem, 4.4vw, 4.2rem); line-height: 1; }
+.lx-slide-sub { font-size: clamp(.85rem, 1.35vw, 1.3rem); opacity: .9; }
+.lx-slides-dots { display: flex; justify-content: center; gap: .25rem; padding-top: .35rem; }
+.lx-slides-dots button { height: 24px; padding: 0 3px; border: 0; background: none; cursor: pointer; }
+.lx-slides-dots button::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 99px; background: #D8D4CB; transition: width .3s ease; }
+.lx-slides-dots button[aria-current="true"]::before { width: 26px; background: #7A0C18; }
+.lx-cats-under { padding-top: 1rem; }
+@media (max-width: 640px) { .lx-slide { aspect-ratio: 2 / 1; } .lx-slide img { width: 64%; } .lx-slide-text { max-width: 56%; padding-left: 6%; } }
+
 /* Category tiles ride the product rail (arrows, drag): a flex row of rounded squares, not the 4-column product grid */
 .lx-circles.lx-rail-track { display: flex; gap: 1.25rem; padding: .5rem .25rem 1rem; }
-.lx-cat-rail .lx-rail-btn { top: 55px; width: 38px; height: 38px; font-size: 1.3rem; }
+.lx-cat-rail .lx-rail-btn { top: 63px; width: 38px; height: 38px; font-size: 1.3rem; }
 .lx-cat-rail .lx-rail-btn.prev { left: 4px; }
 .lx-cat-rail .lx-rail-btn.next { right: 4px; }
-@media (max-width: 640px) { .lx-cat-rail .lx-rail-btn { top: 37px; } }
+@media (max-width: 640px) { .lx-cat-rail .lx-rail-btn { top: 33px; } }
 
 /* "coming soon" menu entry: looks like a link, is not one (no empty page) */
 .mega-col .mega-link-soon { padding: .35rem 0; font-size: .88rem; color: var(--color-taupe, #8a7f76); white-space: nowrap; }

@@ -10,14 +10,12 @@
       "seoDesc": "Shop BIS hallmarked 925 sterling silver necklaces, earrings, rings, bracelets and brooches in a rhodium or gold-plated finish, handcrafted in Jaipur.",
       "hero": "images/authentic_solitaire_ring.webp",
       "promo": "images/authentic_diamond_choker.webp",
-      "banners": [
-        {
-          "image": "images/black-friday-sale-banner.webp",
-          "alt": "Black Friday Sale: flat 30% off sitewide with code BLACKFRIDAY",
-          "full": true,
-          "width": 2000,
-          "height": 669
-        }
+      "banners": [],
+      "slides": [
+        { "title": "Rings", "text": "Solitaires and bands in 925 silver", "image": "images/authentic_chelsea_ring.webp", "alt": "A silver solitaire ring", "link": "/silver-jewellery/rings/" },
+        { "title": "Earrings", "text": "Studs, huggies and drops", "image": "images/user_floral_diamond_earrings.webp", "alt": "Floral earrings set with stones", "link": "/silver-jewellery/earrings/" },
+        { "title": "Necklaces", "text": "Pendants and chains for every day", "image": "images/authentic_necklace_chain.webp", "alt": "A silver pendant on a fine chain", "link": "/silver-jewellery/necklaces/" },
+        { "title": "Bracelets", "text": "Tennis, cuffs and charm bracelets", "image": "images/authentic_atelier_craft.webp", "alt": "A silver tennis bracelet", "link": "/silver-jewellery/bracelets/" }
       ],
       "intro": "Our silver jewellery is made in BIS hallmarked 925 sterling silver: 92.5% pure silver, stamped and certified. Most pieces have a rhodium finish, a thin coat of a platinum-family metal that gives a bright white shine and helps slow tarnish. Others are gold-plated, for the warmth of gold on a silver core; choose Gold-plated under Finish to see only those.\n\nEvery piece is designed and finished in our Jaipur atelier and set with moissanite, lab-grown diamonds, pearls or coloured stones. Browse rings, earrings, necklaces and pendants, bracelets and brooches, or start with Everyday Essentials, our pieces under ₹15,000. Each product page lists the metal, stones, weight and size, so you know exactly what you are buying before you add it to your bag.",
       "intros": {

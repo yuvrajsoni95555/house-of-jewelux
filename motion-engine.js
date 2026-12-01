@@ -229,7 +229,7 @@
       document.querySelectorAll('.lx-section .lx-eyebrow, .lx-gold-band .lx-eyebrow').forEach((el) => {
         gsap.fromTo(el, { opacity: 0, letterSpacing: '0.5em' }, { opacity: 1, letterSpacing: '0.2em', duration: 1.1, ease: 'power2.out', scrollTrigger: once(el) });
       });
-      [['.lx-circles', '.lx-circle'], ['.lx-tiles', '.lx-tile'], ['.lx-trust', '.lx-trust-item'], ['.lx-journal', '.lx-post']].forEach(([wrap, item]) => {
+      [['.lx-tiles', '.lx-tile'], ['.lx-trust', '.lx-trust-item'], ['.lx-journal', '.lx-post']].forEach(([wrap, item]) => {
         document.querySelectorAll(wrap).forEach((w) => {
           const items = w.querySelectorAll(item);
           if (items.length) gsap.fromTo(items, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: once(w) });

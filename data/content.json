@@ -90,37 +90,11 @@
     },
     "home": {
       "items": {
-        "[data-hj-sec=\"sec-0\"] > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(4) > a:nth-of-type(1)": {
-          "pos": {
-            "d": {
-              "x": 421,
-              "y": 71
-            }
-          }
-        },
-        "[data-hj-sec=\"sec-0\"] > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1) > span:nth-of-type(1)": {
-          "hidden": true
-        },
-        "[data-hj-sec=\"sec-0\"] > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1) > span:nth-of-type(2)": {
-          "hidden": true
-        },
-        "[data-hj-sec=\"sec-0\"] > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2)": {
-          "hidden": true
-        },
-        "[data-hj-sec=\"sec-0\"] > section:nth-of-type(1) > div:nth-of-type(2)": {
-          "hidden": true
-        },
-        "[data-hj-sec=\"sec-0\"] > section:nth-of-type(1) > div:nth-of-type(1)": {
-          "hidden": true
-        },
         "[data-hj-sec=\"sec-0\"] > section:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)": {
           "hidden": true
         },
         "[data-hj-sec=\"sec-0\"] > section:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)": {
           "hidden": true
-        },
-        "[data-hj-sec=\"sec-0\"] > section:nth-of-type(1) > img:nth-of-type(1)": {
-          "animDur": 0.1
         }
       },
       "sectionStyle": {},

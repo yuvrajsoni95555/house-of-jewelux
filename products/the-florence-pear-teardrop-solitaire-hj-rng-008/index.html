@@ -24,8 +24,8 @@
   <link rel="alternate" type="application/rss+xml" title="House of Jewelux Blog" href="https://houseofjewelux.com/blog/rss.xml">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Product","name":"The Florence Pear Teardrop Solitaire","description":"Sensuous teardrop shape capturing feminine grace, set on a whispered knife-edge shank finished in romantic rose gold.","sku":"HJ-RNG-008","image":["https://houseofjewelux.com/images/authentic_rings_couple_hands.webp","https://houseofjewelux.com/images/authentic_rings_couple_hands.webp","https://houseofjewelux.com/images/authentic_solitaire_ring.webp","https://houseofjewelux.com/images/authentic_diamond_ring_macro.webp","https://houseofjewelux.com/images/authentic_chelsea_ring.webp"],"material":"BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)","brand":{"@type":"Brand","name":"House of Jewelux"},"offers":{"@type":"Offer","url":"https://houseofjewelux.com/products/the-florence-pear-teardrop-solitaire-hj-rng-008/","priceCurrency":"INR","price":17535,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://houseofjewelux.com/"},{"@type":"ListItem","position":2,"name":"Silver Jewellery","item":"https://houseofjewelux.com/silver-jewellery/"},{"@type":"ListItem","position":3,"name":"Rings","item":"https://houseofjewelux.com/silver-jewellery/rings/"},{"@type":"ListItem","position":4,"name":"The Florence Pear Teardrop Solitaire","item":"https://houseofjewelux.com/products/the-florence-pear-teardrop-solitaire-hj-rng-008/"}]}]</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- shortcut: starts the homepage banner download before app.js runs; names the current banner, update it when the Silver banner in data/stores.json changes -->
-  <script>if (location.pathname === '/') document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="/images/black-friday-sale-banner.webp" fetchpriority="high">');</script>
+  <!-- shortcut: starts the first homepage slide image download before app.js runs; names the current first slide, update it when the Silver slides in data/stores.json change -->
+  <script>if (location.pathname === '/') document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="/images/authentic_chelsea_ring.webp" fetchpriority="high">');</script>
   <meta name="hj-api" content="https://houseofjewelux.vercel.app">
   <title>The Florence Pear Teardrop Solitaire | House of Jewelux</title>
   <meta name="description" content="Sensuous teardrop shape capturing feminine grace, set on a whispered knife-edge shank finished in romantic rose gold.">
@@ -102,7 +102,7 @@
   <link rel="icon" type="image/svg+xml" href="/brand-identity/svg/jewelux-logo-monogram-emblem.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/brand-identity/apple-touch-icon.png">
   <base href="/">
-  <link rel="stylesheet" href="/style.css?v=20261201_bar1">
+  <link rel="stylesheet" href="/style.css?v=20261201_hero1">
   <style id="bulletproof-luxury-footer-styles">
     /* High-Priority Ultra-Luxurious Footer Styles - Mapped to Brand Swatches */
     #app-view {
@@ -862,9 +862,9 @@
 
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
-  <script src="/motion-engine.js?v=20261129_pdp1" defer></script>
-  <script src="/app.js?v=20261201_speed2" defer></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" async></script> <!-- async: a slow payment script must not hold up the page; it is only needed at checkout -->
+  <script src="/motion-engine.js?v=20261201_hero1" defer></script>
+  <script src="/app.js?v=20261201_hero4" defer></script>
   <script src="/visual-editor.js?v=20261123_hero_mobile_v34" defer></script>
 
   <!-- ==================== APPOINTMENT BOOKING MODAL (JAIPUR JEWELS) ==================== -->

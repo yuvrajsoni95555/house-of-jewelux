@@ -24,8 +24,8 @@
   <link rel="alternate" type="application/rss+xml" title="House of Jewelux Blog" href="https://houseofjewelux.com/blog/rss.xml">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"Silver Brooches","url":"https://houseofjewelux.com/silver-jewellery/brooches/","description":"BIS hallmarked 925 sterling silver, in a rhodium or gold-plated finish.","mainEntity":{"@type":"ItemList","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"The Sovereign Crest Royal Falcon Brooch","url":"https://houseofjewelux.com/products/the-sovereign-crest-royal-falcon-brooch-hj-bro-001/"},{"@type":"ListItem","position":2,"name":"The Royal Fleur Diamond Lapel Pin","url":"https://houseofjewelux.com/products/the-royal-fleur-diamond-lapel-pin-hj-bro-002/"},{"@type":"ListItem","position":3,"name":"The Celestial Crescent Moon & Star Brooch","url":"https://houseofjewelux.com/products/the-celestial-crescent-moon-star-brooch-hj-bro-003/"},{"@type":"ListItem","position":4,"name":"The Royal Peacock Feather Emerald Brooch","url":"https://houseofjewelux.com/products/the-royal-peacock-feather-emerald-brooch-hj-bro-004/"},{"@type":"ListItem","position":5,"name":"The Art Deco Geometric Sunburst Brooch","url":"https://houseofjewelux.com/products/the-art-deco-geometric-sunburst-brooch-hj-bro-005/"},{"@type":"ListItem","position":6,"name":"The Bridal Ribbon Corsage Brooch Pin","url":"https://houseofjewelux.com/products/the-bridal-ribbon-corsage-brooch-pin-hj-bro-006/"},{"@type":"ListItem","position":7,"name":"The Golden Palm Leaf Statement Pin","url":"https://houseofjewelux.com/products/the-golden-palm-leaf-statement-pin-hj-bro-007/"},{"@type":"ListItem","position":8,"name":"The Dragonfly Luminary Pavé Brooch","url":"https://houseofjewelux.com/products/the-dragonfly-luminary-pav-brooch-hj-bro-008/"},{"@type":"ListItem","position":9,"name":"The Monarch Butterfly Basra Pearl Brooch","url":"https://houseofjewelux.com/products/the-monarch-butterfly-basra-pearl-brooch-hj-bro-009/"},{"@type":"ListItem","position":10,"name":"The Minimalist Architectural Gold Quill Pin","url":"https://houseofjewelux.com/products/the-minimalist-architectural-gold-quill-pin-hj-bro-010/"}]}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://houseofjewelux.com/"},{"@type":"ListItem","position":2,"name":"Silver Jewellery","item":"https://houseofjewelux.com/silver-jewellery/"},{"@type":"ListItem","position":3,"name":"Brooches","item":"https://houseofjewelux.com/silver-jewellery/brooches/"}]}]</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- shortcut: starts the homepage banner download before app.js runs; names the current banner, update it when the Silver banner in data/stores.json changes -->
-  <script>if (location.pathname === '/') document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="/images/black-friday-sale-banner.webp" fetchpriority="high">');</script>
+  <!-- shortcut: starts the first homepage slide image download before app.js runs; names the current first slide, update it when the Silver slides in data/stores.json change -->
+  <script>if (location.pathname === '/') document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="/images/authentic_chelsea_ring.webp" fetchpriority="high">');</script>
   <meta name="hj-api" content="https://houseofjewelux.vercel.app">
   <title>Silver Brooches | House of Jewelux</title>
   <meta name="description" content="Silver Brooches: BIS hallmarked 925 sterling silver, in a rhodium or gold-plated finish.">
@@ -102,7 +102,7 @@
   <link rel="icon" type="image/svg+xml" href="/brand-identity/svg/jewelux-logo-monogram-emblem.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/brand-identity/apple-touch-icon.png">
   <base href="/">
-  <link rel="stylesheet" href="/style.css?v=20261201_bar1">
+  <link rel="stylesheet" href="/style.css?v=20261201_hero1">
   <style id="bulletproof-luxury-footer-styles">
     /* High-Priority Ultra-Luxurious Footer Styles - Mapped to Brand Swatches */
     #app-view {
@@ -862,9 +862,9 @@
 
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
-  <script src="/motion-engine.js?v=20261129_pdp1" defer></script>
-  <script src="/app.js?v=20261201_speed2" defer></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" async></script> <!-- async: a slow payment script must not hold up the page; it is only needed at checkout -->
+  <script src="/motion-engine.js?v=20261201_hero1" defer></script>
+  <script src="/app.js?v=20261201_hero4" defer></script>
   <script src="/visual-editor.js?v=20261123_hero_mobile_v34" defer></script>
 
   <!-- ==================== APPOINTMENT BOOKING MODAL (JAIPUR JEWELS) ==================== -->
