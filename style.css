@@ -7576,3 +7576,8 @@ body[data-store="gold"] .store-switch { box-shadow: 0 6px 18px rgba(58, 36, 24, 
 body[data-store="gold"] .store-slide { filter: brightness(.85) saturate(.72) sepia(.22) !important; }
 body[data-store="gold"] .lx-hero .collection-hero-overlay { background: linear-gradient(90deg, rgba(26, 18, 14, .92) 0%, rgba(58, 36, 24, .6) 45%, rgba(26, 18, 14, 0) 100%) !important; }
 @media (max-width: 767px) { body[data-store="gold"] .lx-hero .collection-hero-overlay { background: linear-gradient(0deg, rgba(26, 18, 14, .9) 0%, rgba(58, 36, 24, .55) 55%, rgba(26, 18, 14, .15) 100%) !important; } }
+/* Gold store: Made for you cards in the same bronze satin as the price tiles */
+body .store-gold .lx-made .lx-tile { background: linear-gradient(115deg, transparent 8%, rgba(168,132,98,.5) 22%, transparent 34%, transparent 50%, rgba(190,150,110,.42) 62%, transparent 72%, rgba(140,100,70,.38) 86%, transparent 96%), linear-gradient(90deg, #1A120E 0%, #3A2418 45%, #22160F 100%) !important; border-color: #3A2418 !important; }
+body .store-gold .lx-made .lx-tile-label { color: #F6F0E8; }
+body .store-gold .lx-made .lx-tile-count { color: #D5C4AE; }
+body .store-gold .lx-made .lx-tile:hover { box-shadow: 0 14px 30px rgba(26, 18, 14, .25); }
