@@ -110,7 +110,7 @@
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
     // Start all three downloads at once (one network wait, not three in a row); each is still read and checked below
-    const early = (f) => fetch(`/data/${f}.json?` + cacheBust, { cache: 'no-cache' }); // no-cache: admin saves show up without waiting out the CDN cache
+    const early = (f) => { const pre = window.__hjPre && window.__hjPre[f]; if (pre) { delete window.__hjPre[f]; return pre; } return fetch(`/data/${f}.json?` + cacheBust, { cache: 'no-cache' }); }; // no-cache: admin saves show up without waiting out the CDN cache
     const catReq = early('categories'), storesReq = early('stores');
     catReq.catch(() => {}); storesReq.catch(() => {}); // both are awaited below; this only stops an "unhandled rejection" warning while products load
     if (!state.products || state.products.length === 0) {
@@ -3516,6 +3516,8 @@
         const paymentData = await createRes.json();
 
         // 2. If Razorpay SDK is loaded, launch Razorpay Checkout Modal
+        // the payment script is loaded only here, so it never slows the page load
+        if (paymentMethod === 'razorpay' && !window.Razorpay) await new Promise((done) => { const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.onload = s.onerror = done; document.head.appendChild(s); });
         if (paymentMethod === 'razorpay' && window.Razorpay && paymentData.keyId) {
           const options = {
             key: paymentData.keyId,
@@ -4377,7 +4379,8 @@
 
   async function loadSiteContent() {
     try {
-      const res = await fetch('/data/content.json', { cache: 'no-cache' });
+      const pre = window.__hjPre && window.__hjPre.content; if (pre) delete window.__hjPre.content; // started early in index.html
+      const res = await (pre || fetch('/data/content.json', { cache: 'no-cache' }));
       if (res.ok && !adminDrivesContent) siteContent = await res.json();
     } catch (e) { /* nothing published yet */ }
     if (IS_DRAFT_PREVIEW && !adminDrivesContent) {
