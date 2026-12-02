@@ -7029,7 +7029,7 @@ img, video, canvas, svg {
   transition: transform .45s cubic-bezier(.22, 1, .36, 1), background .45s ease, opacity .3s ease; }
 .store-switch-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); transform: translateX(-120%); }
 body[data-store="silver"] .store-switch-thumb { opacity: 1; transform: translateX(0); background: linear-gradient(115deg, transparent 10%, rgba(165,52,74,.6) 35%, transparent 55%, rgba(150,42,64,.5) 78%, transparent 95%), linear-gradient(90deg, #1E0509 0%, #4A0F1E 50%, #2A070E 100%); }
-body[data-store="gold"] .store-switch-thumb { opacity: 1; transform: translateX(100%); background: linear-gradient(135deg, #C56B82, #6A1E33); }
+body[data-store="gold"] .store-switch-thumb { opacity: 1; transform: translateX(100%); background: linear-gradient(115deg, transparent 10%, rgba(190,150,110,.55) 35%, transparent 55%, rgba(168,132,98,.45) 78%, transparent 95%), linear-gradient(90deg, #1A120E 0%, #3A2418 50%, #22160F 100%); }
 body[data-store="silver"] .store-switch-thumb::after, body[data-store="gold"] .store-switch-thumb::after { animation: storeShimmer 1.1s ease .15s 1; }
 .store-switch a[aria-current="page"] { color: #fff; }
 .store-switch a:focus-visible { outline: 2px solid var(--color-muted-gold); outline-offset: 2px; }
@@ -7038,7 +7038,7 @@ body[data-store="silver"] .store-switch-thumb::after, body[data-store="gold"] .s
 /* Store themes: cool white and grey for Silver, warm ivory and beige for Gold, faded in on arrival */
 .store { animation: storeFade .6s ease both; }
 .store-silver { background: #FFF3F5; }
-.store-gold { background: #FFF3F5; }
+.store-gold { background: #F6F0E8; }
 @keyframes storeFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .store, .store-switch-thumb, .store-switch-thumb::after { animation: none; transition: none; } }
 
@@ -7100,19 +7100,19 @@ body .store-silver .lx-tile:has(.lx-price-kicker) .lx-price-kicker { color: #D98
 .store-gold .store-crumbs a, .store-gold .store-slide-cap, .store-gold .store-slide-cap a { color: var(--gd-gold); }
 .store-gold .store-row-title { color: var(--gd-cocoa); }
 .store-gold .store-intro { color: var(--gd-charcoal); }
-.store-gold .store-cat { background: #FFF3F5; border-color: var(--gd-gold); color: var(--gd-cocoa); }
+.store-gold .store-cat { background: #F6F0E8; border-color: var(--gd-gold); color: var(--gd-cocoa); }
 .store-gold .store-cat:hover { border-color: var(--gd-bronze); }
 .store-gold .store-cross a { color: var(--gd-gold); }
 .store-gold .store-soon { background: var(--gd-ink); color: var(--gd-ivory); border: 1px solid var(--gd-bronze); }
-.store-gold .store-slide-dots button::before { background: rgba(197, 107, 130, 0.5); }
+.store-gold .store-slide-dots button::before { background: rgba(168, 132, 98, 0.5); }
 .store-gold .store-slide-arrow { background: rgba(0, 0, 0, 0.75); color: var(--gd-ivory); }
-.store-gold .filter-group { border-bottom-color: rgba(197, 107, 130, 0.35); }
-.store-gold .sort-select, .store-gold .store-mfilters { background: #FFF3F5; border-color: var(--gd-gold); }
+.store-gold .filter-group { border-bottom-color: rgba(168, 132, 98, 0.35); }
+.store-gold .sort-select, .store-gold .store-mfilters { background: #F6F0E8; border-color: var(--gd-gold); }
 /* !important only to beat the older site-wide !important pill and button rules, and only inside the Gold store */
-.store-gold .filter-pill { background: #FFF3F5 !important; border-color: var(--gd-gold) !important; color: var(--gd-cocoa) !important; }
+.store-gold .filter-pill { background: #F6F0E8 !important; border-color: var(--gd-gold) !important; color: var(--gd-cocoa) !important; }
 .store-gold .filter-pill:hover, .store-gold .filter-pill.active { background: var(--gd-cocoa) !important; border-color: var(--gd-cocoa) !important; color: var(--gd-ivory) !important; }
-.store-gold .product-card { background: #FFF3F5 !important; border-color: rgba(197, 107, 130, 0.35) !important; }
-.store-gold .product-card-body { background: #FFF3F5 !important; }
+.store-gold .product-card { background: #F6F0E8 !important; border-color: rgba(168, 132, 98, 0.35) !important; }
+.store-gold .product-card-body { background: #F6F0E8 !important; }
 .store-gold .card-add-btn { background: var(--gd-cocoa) !important; border-color: var(--gd-cocoa) !important; color: var(--gd-ivory) !important; }
 .store-gold .card-add-btn:hover { background: var(--gd-bronze) !important; border-color: var(--gd-bronze) !important; }
 .store-gold .card-badge { background: var(--gd-ink) !important; color: var(--gd-gold) !important; }
@@ -7247,16 +7247,16 @@ body .store-silver .lx-tile:has(.lx-price-kicker) .lx-price-kicker { color: #D98
 .store-circles { margin: 1.5rem 0 .5rem; }
 .lx-circle.is-active .lx-circle-img { outline: 2px solid var(--sv-wine); outline-offset: 2px; }
 .lx-circle.is-active .lx-circle-name { color: var(--sv-wine); font-weight: 700; }
-.store-gold .lx-circle.is-active .lx-circle-name { color: #6A1E33; }
+.store-gold .lx-circle.is-active .lx-circle-name { color: #3A2418; }
 .lx-circle-count { font-weight: 500; font-size: .72rem; opacity: .6; }
 
 /* Toolbar: sticks to the top while scrolling the grid */
 .lx-toolbar { position: sticky; top: 56px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
   margin: 0 0 1.25rem; padding: .6rem .25rem; background: rgba(255, 255, 255, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--sv-mist); }
-.store-gold .lx-toolbar { background: rgba(239, 230, 218, .92); border-bottom-color: rgba(197, 107, 130, .35); }
+.store-gold .lx-toolbar { background: rgba(246, 240, 232, .92); border-bottom-color: rgba(168, 132, 98, .35); }
 .lx-count { font-size: .85rem; color: #5A5458; margin-right: auto; }
 .lx-filter-btn { display: none; min-height: 40px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--sv-grey); background: #fff; color: #111111; font-weight: 700; font-size: .82rem; cursor: pointer; }
-.store-gold .lx-filter-btn { border-color: #C56B82; background: #FFF3F5; color: #6A1E33; }
+.store-gold .lx-filter-btn { border-color: #A88462; background: #F6F0E8; color: #3A2418; }
 @media (max-width: 991px) { .lx-filter-btn { display: inline-flex; align-items: center; } .lx-count { flex-basis: 100%; order: 3; } }
 
 /* Phone filter bottom sheet */
@@ -7269,8 +7269,8 @@ body .store-silver .lx-tile:has(.lx-price-kicker) .lx-price-kicker { color: #D98
 .lx-sheet-body { overflow-y: auto; padding: .5rem 1.25rem; }
 .lx-sheet-foot { padding: .85rem 1.25rem calc(.85rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--sv-mist); }
 .lx-sheet-foot .lx-btn { width: 100%; }
-.store-gold .lx-sheet { background: #FFF3F5; }
-.store-gold .lx-sheet-foot .lx-btn { background: #6A1E33; color: #FFF3F5; }
+.store-gold .lx-sheet { background: #F6F0E8; }
+.store-gold .lx-sheet-foot .lx-btn { background: #3A2418; color: #F6F0E8; }
 @keyframes lxSheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 /* the old details panel is replaced by the sheet */
 .store-mfilters { display: none !important; }
@@ -7287,7 +7287,7 @@ body .store-silver .lx-tile:has(.lx-price-kicker) .lx-price-kicker { color: #D98
 .store .card-price-row, .lx-home .card-price-row { flex-wrap: wrap; gap: .4rem !important; margin-bottom: .65rem !important; }
 .card-off { font-size: .78rem; font-weight: 700; color: var(--sv-coral, #C56B82); }
 .store-silver .card-off, .lx-home .card-off { color: var(--sv-wine); }
-.store-gold .card-off { color: #6A1E33; }
+.store-gold .card-off { color: #3A2418; }
 .store .card-add-btn, .lx-home .card-add-btn { width: 100%; min-height: 42px; }
 .card-add-btn.is-added { animation: lxAdded .5s cubic-bezier(.22, 1, .36, 1); }
 @keyframes lxAdded { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
@@ -7305,7 +7305,7 @@ body .store-silver .lx-tile:has(.lx-price-kicker) .lx-price-kicker { color: #D98
 
 /* ===================== Product page, part 3: store colours, GIVA-style buy box, motion ===================== */
 .pdp-theme-silver { --pdp-accent: var(--sv-wine); --pdp-accent-2: #6A1E33; --pdp-soft: var(--sv-mist); --pdp-chip: var(--sv-rose); --pdp-text: #111111; }
-.pdp-theme-gold { --pdp-accent: #6A1E33; --pdp-accent-2: #6A1E33; --pdp-soft: #FFFFFF; --pdp-chip: #FFF3F5; --pdp-text: #1C1417; }
+.pdp-theme-gold { --pdp-accent: #3A2418; --pdp-accent-2: #3A2418; --pdp-soft: #FFFFFF; --pdp-chip: #F6F0E8; --pdp-text: #1A120E; }
 .pdp-theme-silver, .pdp-theme-gold { color: var(--pdp-text); }
 .pdp-container .pdp-crumbs a { color: var(--pdp-accent); }
 .pdp-container .pdp-title-h1 { color: var(--pdp-accent); }
@@ -7320,7 +7320,7 @@ body .store-silver .lx-tile:has(.lx-price-kicker) .lx-price-kicker { color: #D98
 .pdp-container .pdp-add:hover { background: var(--pdp-accent-2) !important; border-color: var(--pdp-accent-2) !important; }
 .pdp-container .pdp-buynow { background: #fff !important; border: 1.5px solid var(--pdp-accent) !important; color: var(--pdp-accent) !important; }
 .pdp-container .pdp-buynow:hover { background: var(--pdp-soft) !important; }
-.pdp-theme-gold .pdp-add { color: #FFF3F5 !important; }
+.pdp-theme-gold .pdp-add { color: #F6F0E8 !important; }
 .pdp-container .pdp-add.is-added { animation: lxAdded .5s cubic-bezier(.22, 1, .36, 1); }
 .pdp-container .pdp-acc summary::after { color: var(--pdp-accent); }
 .pdp-container .pdp-offer { border-color: var(--pdp-chip); background: var(--pdp-soft); }
@@ -7439,16 +7439,16 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
 .pdp-theme-silver { --pdp-text: var(--sv-ink); }
 
 /* Gold store landing uses the same storefront as the homepage: the silver variables are re-pointed to the Gold palette here */
-.lx-home.store-gold { --sv-white: #FBF7EF; --sv-mist: #FFFFFF; --sv-grey: #C56B82; --sv-wine: #6A1E33; --sv-rose: #FFFFFF; --sv-coral: #6A1E33; --sv-ink: #1C1417; background: #FBF7EF; }
-.lx-home.store-gold .lx-eyebrow { color: #C56B82; }
-.lx-home.store-gold .lx-hero .lx-eyebrow { color: #FFF3F5; }
-.lx-home.store-gold .lx-btn { background: #C56B82; color: #1C1417; }
-.lx-home.store-gold .lx-trust-item { border-top-color: #C56B82; }
+.lx-home.store-gold { --sv-white: #FFFFFF; --sv-mist: #FFFFFF; --sv-grey: #A88462; --sv-wine: #3A2418; --sv-rose: #FFFFFF; --sv-coral: #3A2418; --sv-ink: #1A120E; background: #FFFFFF; }
+.lx-home.store-gold .lx-eyebrow { color: #A88462; }
+.lx-home.store-gold .lx-hero .lx-eyebrow { color: #F6F0E8; }
+.lx-home.store-gold .lx-btn { background: #A88462; color: #1A120E; }
+.lx-home.store-gold .lx-trust-item { border-top-color: #A88462; }
 .lx-made .lx-tile { min-height: 160px; }
 .lx-made .lx-tile-count { font-size: .85rem; line-height: 1.5; }
 .lx-made { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 991px) { .lx-made { grid-template-columns: 1fr; } }
-.lx-home.store-gold .lx-btn-ghost { background: transparent; border: 1px solid #FFF3F5; color: #FFF3F5; }
+.lx-home.store-gold .lx-btn-ghost { background: transparent; border: 1px solid #F6F0E8; color: #F6F0E8; }
 
 /* Gold store: creations grid and made-to-order banner */
 .lx-creations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
@@ -7486,7 +7486,7 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
 }
 
 /* Sale marks: coral everywhere silver is sold, bronze in the gold store */
-.store-gold .card-off, .pdp-theme-gold .card-off { color: #6A1E33 !important; }
+.store-gold .card-off, .pdp-theme-gold .card-off { color: #3A2418 !important; }
 
 /* Store landing: one full-width artwork banner (its own text, so no overlay) */
 .store-hero-full { position: relative; line-height: 0; padding-top: 3.25rem; } /* clears the Silver/Gold switch that floats over the top of the hero */
@@ -7518,3 +7518,30 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
 /* "coming soon" menu entry: looks like a link, is not one (no empty page) */
 .mega-col .mega-link-soon { padding: .35rem 0; font-size: .88rem; color: var(--color-taupe, #8a7f76); white-space: nowrap; }
 .mob-links .mega-link-soon { min-height: 40px; display: flex; align-items: center; font-size: .92rem; color: var(--color-taupe, #8a7f76); }
+
+/* Gold store: bronze palette from owner swatch (#1A120E #3A2418 #6B4A2E #A88462 #D5C4AE #4A4A46) */
+.store-gold, .pdp-theme-gold, body[data-store="gold"] { --gd-ink: #1A120E; --gd-cocoa: #3A2418; --gd-bronze: #6B4A2E; --gd-gold: #A88462; --gd-ivory: #F6F0E8; --gd-charcoal: #4A4A46; }
+body[data-store="gold"] { background: #FFFFFF !important; }
+body[data-store="gold"] .site-header, body[data-store="gold"] .mobile-bottom-nav { background: linear-gradient(115deg, transparent 8%, rgba(168,132,98,.5) 22%, transparent 34%, transparent 50%, rgba(190,150,110,.42) 62%, transparent 72%, rgba(140,100,70,.38) 86%, transparent 96%), linear-gradient(90deg, #1A120E 0%, #3A2418 45%, #22160F 100%) !important; border-color: #3A2418 !important; }
+body[data-store="gold"] .site-header :is(a, button, span, svg), body[data-store="gold"] .mobile-bottom-nav :is(a, button, span, svg) { color: #D5C4AE !important; }
+body .store-gold .lx-title, body .store-gold .store-row-title, body .store-gold .lx-tile-label, body .store-gold .lx-post-title { color: #3A2418; }
+body .store-gold .lx-btn, body .store-gold .filter-pill.active, body .store-gold .store-cat.active { background: linear-gradient(100deg, #1A120E 0%, #3A2418 40%, #6B4A2E 100%) !important; border-color: #3A2418 !important; color: #F6F0E8 !important; }
+.store-gold .lx-price-kicker, .store-gold .lx-tile-count, .lx-home.store-gold .lx-eyebrow { color: #6B4A2E; }
+.store-gold .lx-tile { border-color: #D5C4AE; }
+body .store-gold .lx-tile:has(.lx-price-kicker) { background: linear-gradient(115deg, transparent 8%, rgba(168,132,98,.5) 22%, transparent 34%, transparent 50%, rgba(190,150,110,.42) 62%, transparent 72%, rgba(140,100,70,.38) 86%, transparent 96%), linear-gradient(90deg, #1A120E 0%, #3A2418 45%, #22160F 100%) !important; border-color: #3A2418 !important; }
+body .store-gold .lx-tile:has(.lx-price-kicker) .lx-tile-label { color: #F6F0E8; }
+body .store-gold .lx-tile:has(.lx-price-kicker) .lx-price-kicker { color: #D5C4AE; }
+.store-gold .lx-slide { background: linear-gradient(100deg, #1A120E 0%, #3A2418 50%, #6B4A2E 100%); color: #F6F0E8; }
+.store-gold .lx-slides-dots button::before { background: #D5C4AE; }
+.store-gold .lx-slides-dots button[aria-current="true"]::before { background: #6B4A2E; }
+body[data-store="gold"] .announcement-bar { background: linear-gradient(90deg, #3A2418 0%, #6B4A2E 100%) !important; }
+body[data-store="gold"] .store-switch { background: rgba(246, 240, 232, .95) !important; border-color: #D5C4AE !important; }
+body[data-store="gold"] .store-switch a:not([aria-current="page"]) { color: #3A2418 !important; }
+body[data-store="gold"] .back-to-top { background: #3A2418 !important; border-color: #3A2418 !important; color: #F6F0E8 !important; }
+.store-gold { color: #3A2418; }
+.store-gold .lx-strip { background: linear-gradient(90deg, #A88462, #D5C4AE 50%, #A88462); color: #1A120E; }
+.store-gold .lx-gold-band { background: radial-gradient(120% 140% at 80% 0%, #6B4A2E 0%, #1A120E 60%); color: #F6F0E8; }
+.store-gold .lx-gold-band .lx-eyebrow { color: #D5C4AE; }
+.store-gold .lx-gold-band .lx-title { color: #F6F0E8; }
+.store-gold .lx-hero, .store-gold .lx-tile { --gd-ivory: #F6F0E8; } .store-gold .lx-hero { color: #F6F0E8; }
+.store-gold .lx-tile:nth-child(2), .store-gold .lx-tile:nth-child(4) { background: linear-gradient(160deg, #F6F0E8, #fff); }
