@@ -7072,7 +7072,7 @@ body .store-silver .lx-btn, body .store-silver .card-add-btn, body .store-silver
 .store-silver .lx-tile { border-color: #D98A9B; }
 body[data-store="silver"] { background: #FFFFFF !important; }
 body[data-store="silver"] .site-header, body[data-store="silver"] .mobile-bottom-nav { background: linear-gradient(115deg, transparent 8%, rgba(150,42,64,.55) 22%, transparent 34%, transparent 50%, rgba(165,52,74,.5) 62%, transparent 72%, rgba(130,34,54,.4) 86%, transparent 96%), linear-gradient(90deg, #1E0509 0%, #4A0F1E 45%, #2A070E 100%) !important; border-color: #4A1020 !important; } /* owner: burgundy satin, from owner photo */
-body[data-store="silver"] .site-header :is(a, button, span, svg), body[data-store="silver"] .mobile-bottom-nav :is(a, button, span, svg) { color: #FBEEF1 !important; }
+body[data-store="silver"] .site-header :is(a, button, span, svg):not(.mega-panel *), body[data-store="silver"] .mobile-bottom-nav :is(a, button, span, svg) { color: #FBEEF1 !important; }
 body .store-silver .lx-tile:has(.lx-price-kicker) { background: linear-gradient(115deg, transparent 8%, rgba(150,42,64,.55) 22%, transparent 34%, transparent 50%, rgba(165,52,74,.5) 62%, transparent 72%, rgba(130,34,54,.4) 86%, transparent 96%), linear-gradient(90deg, #1E0509 0%, #4A0F1E 45%, #2A070E 100%) !important; border-color: #4A1020 !important; }
 body .store-silver .lx-tile:has(.lx-price-kicker) .lx-tile-label { color: #FBEEF1; }
 body .store-silver .lx-tile:has(.lx-price-kicker) .lx-price-kicker { color: #D98A9B; }
@@ -7523,7 +7523,7 @@ body[data-inner="1"] #app-view { --color-deep-heritage-brown: var(--sv-wine); }
 .store-gold, .pdp-theme-gold, body[data-store="gold"] { --gd-ink: #1A120E; --gd-cocoa: #3A2418; --gd-bronze: #6B4A2E; --gd-gold: #A88462; --gd-ivory: #F6F0E8; --gd-charcoal: #4A4A46; }
 body[data-store="gold"] { background: #FFFFFF !important; }
 body[data-store="gold"] .site-header, body[data-store="gold"] .mobile-bottom-nav { background: linear-gradient(115deg, transparent 8%, rgba(168,132,98,.5) 22%, transparent 34%, transparent 50%, rgba(190,150,110,.42) 62%, transparent 72%, rgba(140,100,70,.38) 86%, transparent 96%), linear-gradient(90deg, #1A120E 0%, #3A2418 45%, #22160F 100%) !important; border-color: #3A2418 !important; }
-body[data-store="gold"] .site-header :is(a, button, span, svg), body[data-store="gold"] .mobile-bottom-nav :is(a, button, span, svg) { color: #D5C4AE !important; }
+body[data-store="gold"] .site-header :is(a, button, span, svg):not(.mega-panel *), body[data-store="gold"] .mobile-bottom-nav :is(a, button, span, svg) { color: #D5C4AE !important; }
 body .store-gold .lx-title, body .store-gold .store-row-title, body .store-gold .lx-tile-label, body .store-gold .lx-post-title { color: #3A2418; }
 body .store-gold .lx-btn, body .store-gold .filter-pill.active, body .store-gold .store-cat.active { background: linear-gradient(100deg, #1A120E 0%, #3A2418 40%, #6B4A2E 100%) !important; border-color: #3A2418 !important; color: #F6F0E8 !important; }
 .store-gold .lx-price-kicker, .store-gold .lx-tile-count, .lx-home.store-gold .lx-eyebrow { color: #6B4A2E; }
@@ -7545,3 +7545,12 @@ body[data-store="gold"] .back-to-top { background: #3A2418 !important; border-co
 .store-gold .lx-gold-band .lx-title { color: #F6F0E8; }
 .store-gold .lx-hero, .store-gold .lx-tile { --gd-ivory: #F6F0E8; } .store-gold .lx-hero { color: #F6F0E8; }
 .store-gold .lx-tile:nth-child(2), .store-gold .lx-tile:nth-child(4) { background: linear-gradient(160deg, #F6F0E8, #fff); }
+body[data-store="gold"] .announcement-sparkle { color: #D5C4AE !important; }
+body[data-store="gold"] .site-header .floating-cta-btn { background: linear-gradient(100deg, #6B4A2E 0%, #A88462 100%) !important; color: #1A120E !important; border-color: #A88462 !important; }
+body[data-store="gold"] .site-header .floating-cta-btn * { color: #1A120E !important; }
+body[data-store="gold"] .site-header .floating-nav-link.active { background: #6B4A2E !important; }
+body[data-store="gold"] .site-header .badge-count { background: #A88462 !important; color: #1A120E !important; }
+body[data-store="gold"] .mega-panel :is(.mega-head, .mega-soon) { color: #6B4A2E !important; }
+body[data-store="gold"] .site-footer { background: #1A120E !important; }
+body[data-store="gold"] .footer-brand-col > div:nth-child(2), body[data-store="gold"] .site-footer a:is([href^="tel"], [href^="mailto"]) { color: #A88462 !important; }
+body[data-store="gold"] .site-footer a:is([href*="instagram"], [href^="mailto"], [href^="tel"]):has(svg) { color: #A88462 !important; border-color: rgba(168, 132, 98, .5) !important; }
