@@ -106,7 +106,7 @@
       "name": "Gold Jewellery",
       "menu": "Gold",
       "tagline": "Solid gold jewellery from our Jaipur atelier.",
-      "comingSoon": "Our solid gold collection is being crafted in the atelier. Until it arrives, explore our gold-plated 925 silver, or book a consultation for a gold piece made for you.",
+      "comingSoon": "Our solid gold collection is being crafted in the atelier. Until it arrives, book a consultation or order a custom gold piece made for you.",
       "seoTitle": "Gold Jewellery | House of Jewelux",
       "seoDesc": "Solid gold jewellery from the House of Jewelux atelier in Jaipur. Book a private consultation for a gold piece made for you.",
       "hero": "images/pillar_heritage_craft_clean.webp",
@@ -134,7 +134,7 @@
           "link": "#craftsmanship"
         }
       ],
-      "intro": "Our gold store is for solid gold jewellery only, kept separate from our silver so that every piece is described exactly as it is. The first solid gold pieces are being made in our Jaipur atelier and will appear here, with their purity, weight and price, as soon as they are ready.\n\nUntil then, you can book a private consultation to discuss a gold piece made for you, or explore our gold-plated 925 silver, which has the warmth of gold on a hallmarked silver core. Gold-plated pieces always live in the silver store and are clearly labelled, so you will never mistake plating for solid gold.",
+      "intro": "Our gold store is for solid gold jewellery only, kept separate from our silver so that every piece is described exactly as it is. The first solid gold pieces are being made in our Jaipur atelier and will appear here, with their purity, weight and price, as soon as they are ready.\n\nUntil then, you can book a private consultation or order a custom gold piece made for you.",
       "home": {
         "heroTitle": [
           "Solid Gold",
@@ -216,21 +216,6 @@
           ],
           "cta": "Customise now",
           "link": "#custom-order"
-        },
-        "band": {
-          "eyebrow": "Available now",
-          "title": "Gold-plated 925 silver",
-          "text": "The warmth of gold on a hallmarked silver core. Gold-plated pieces live in our silver store and are always labelled as plated.",
-          "ctas": [
-            [
-              "Shop gold-plated silver",
-              "/silver-jewellery/?finish=gold-plated"
-            ],
-            [
-              "Visit the silver store",
-              "/silver-jewellery/"
-            ]
-          ]
         },
         "promise": [
           [

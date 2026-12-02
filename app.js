@@ -290,7 +290,7 @@
     // Store switch: the store you are in (store page, or the metal of the product you are viewing) is highlighted and remembered
     const prodRoute = route.match(/^\/?products\/([^/]+)/);
     const prodHere = prodRoute && state.products.find((p) => p.handle === prodRoute[1] || p.id === prodRoute[1]);
-    const storeHere = storeRoute ? storeRoute.store.finish : prodHere ? (isSolidGold(prodHere) ? 'gold' : isSilver(prodHere) ? 'silver' : '') : (route === '' || route === 'home') ? 'silver' : ''; // the homepage is the Silver storefront
+    const storeHere = storeRoute ? storeRoute.store.finish : prodHere ? (isSolidGold(prodHere) ? 'gold' : isSilver(prodHere) ? 'silver' : '') : (route === '' || route === 'home') ? 'silver' : route === 'custom-order' ? 'gold' : ''; // custom orders are made in gold // the homepage is the Silver storefront
     if (storeHere) sessionStorage.setItem('hj_store', storeHere);
     const activeStore = storeHere || sessionStorage.getItem('hj_store') || '';
     document.body.dataset.store = activeStore;
@@ -962,12 +962,12 @@
               ${pill(!f.stone, 'All stones', set('stone', ''))}${STONES.filter((s) => inCat.some((p) => s[2].test(p.stone || ''))).map((s) => pill(f.stone === s[0], s[1], set('stone', s[0]))).join('')}</div></div>
             <div class="filter-group"><div class="filter-group-title">Collection</div><div class="filter-pills-row">
               ${pill(!f.tag, 'All collections', set('tag', ''))}${Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t]) => pill(f.tag === t, tagName(t), set('tag', t))).join('')}</div></div>
-            ${store.finish === 'gold' ? `<p class="store-cross">Prefer silver with a gold finish? <a href="/silver-jewellery/?finish=gold-plated">Shop gold-plated silver →</a></p>` : other ? `<p class="store-cross">Looking for solid gold? <a href="/${other.slug}/">Shop ${escHtml(other.name)} →</a></p>` : ''}`;
+            ${store.finish === 'gold' ? '' : other ? `<p class="store-cross">Looking for solid gold? <a href="/${other.slug}/">Shop ${escHtml(other.name)} →</a></p>` : ''}`;
     const activeCount = [store.finish === 'silver' && f.finish, f.price, f.stone, f.tag].filter(Boolean).length;
     if (!all.length) {
       container.innerHTML = `${shellTop.replace(/<div class="lx-rail lx-cat-rail"[\s\S]*?<\/nav>[\s\S]*?<\/button><\/div>/, '')}</div>
         <div class="store-soon"><p>${escHtml(store.comingSoon || 'New pieces are on their way.')}</p>
-          <p><a class="btn-primary" href="/silver-jewellery/?finish=gold-plated">Shop gold-plated silver</a> <a class="btn-gold" href="#appointment">Book a consultation</a></p></div>
+          <p><a class="btn-primary" href="#custom-order">Custom gold jewellery</a> <a class="btn-gold" href="#appointment">Book a consultation</a></p></div>
         </div></div>`;
       return;
     }
