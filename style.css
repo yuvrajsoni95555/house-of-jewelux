@@ -6829,7 +6829,7 @@ img, video, canvas, svg {
 /* ===================================================================
    BLOG (/blog and /blog/<slug>/): same palette, serif headings and spacing as the rest of the site
    =================================================================== */
-.blog-pre { padding: 3rem 1.5rem; } /* the search-engine copy, replaced by the app on load */
+.blog-pre { padding: 3rem 1.5rem; visibility: hidden; } /* the search-engine copy: kept in the HTML for crawlers, never shown, the app replaces it on load */
 .blog-loading .skel { height: 320px; margin: 3rem 0; border-radius: 16px; }
 .blog-eyebrow { display: block; margin: 0 0 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-muted-gold-dark, #6A1E33); }
 .blog-hero { padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem 1.5rem; text-align: center; }
