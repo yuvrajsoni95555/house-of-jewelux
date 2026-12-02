@@ -4757,7 +4757,7 @@ img {
   height: 64px;
   padding: 0 1.5rem;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 1rem;
 }
@@ -4775,7 +4775,7 @@ img {
 }
 
 .header-main-desktop > nav {
-  justify-self: center;
+  justify-self: end; /* owner: nav sits next to the search icon */
   display: flex;
   justify-content: center;
 }
@@ -7554,3 +7554,25 @@ body[data-store="gold"] .mega-panel :is(.mega-head, .mega-soon) { color: #6B4A2E
 body[data-store="gold"] .site-footer { background: #1A120E !important; }
 body[data-store="gold"] .footer-brand-col > div:nth-child(2), body[data-store="gold"] .site-footer a:is([href^="tel"], [href^="mailto"]) { color: #A88462 !important; }
 body[data-store="gold"] .site-footer a:is([href*="instagram"], [href^="mailto"], [href^="tel"]):has(svg) { color: #A88462 !important; border-color: rgba(168, 132, 98, .5) !important; }
+
+/* Gold store: swap the site-wide pink tokens for the bronze palette, so every page, drawer and popup opened from the Gold store matches */
+body[data-store="gold"] {
+  --color-charcoal: #1A120E; --color-subtle-charcoal: #1A120E; --color-cacao-deep: #1A120E;
+  --color-deep-heritage-brown: #3A2418; --color-espresso: #3A2418; --color-bronze-mahogany: #3A2418; --color-muted-gold-dark: #3A2418;
+  --color-cognac-amber: #A88462; --color-muted-gold: #A88462; --color-gold: #A88462; --color-antique-gold: #A88462; --color-accent-crimson: #A88462;
+  --color-muted-gold-soft: #D5C4AE; --color-champagne-gold: #D5C4AE; --color-warm-stone: #D5C4AE; --color-warm-stone-light: #E6DACB; --color-antique-white: #F6F0E8; --color-champagne-light: #D5C4AE;
+  --color-muted-gold-light: #F6F0E8; --color-champagne-beige: #F6F0E8; --color-warm-ivory: #F6F0E8; --color-soft-offwhite: #F6F0E8; --color-card-inset: #FBF8F3;
+  --color-stone-muted: #5E5048; --color-stone-subtle: #8A7B6E; --color-taupe: #4A4A46;
+  color: #3A2418;
+}
+body[data-store="gold"] .drawer-title { color: #3A2418 !important; }
+body[data-store="gold"] .site-footer a[href*="wa.me"]:has(svg) { border-color: rgba(168, 132, 98, .5) !important; }
+/* Gold store: inline pink styles written in app.js/index.html templates */
+body[data-store="gold"] [style*="background: rgba(197, 107, 130"], body[data-store="gold"] [style*="background:rgba(197,107,130"] { background: rgba(168, 132, 98, .12) !important; }
+body[data-store="gold"] [style*="border: 1px solid rgba(197, 107, 130"], body[data-store="gold"] [style*="border:1px solid rgba(197,107,130"] { border-color: rgba(168, 132, 98, .35) !important; }
+body[data-store="gold"] [style*="background: #FFF3F5"] { background: #F6F0E8 !important; }
+body[data-store="gold"] .store-switch { box-shadow: 0 6px 18px rgba(58, 36, 24, .14) !important; }
+/* Gold hero: pull the red cast of the photos toward bronze */
+body[data-store="gold"] .store-slide { filter: brightness(.85) saturate(.72) sepia(.22) !important; }
+body[data-store="gold"] .lx-hero .collection-hero-overlay { background: linear-gradient(90deg, rgba(26, 18, 14, .92) 0%, rgba(58, 36, 24, .6) 45%, rgba(26, 18, 14, 0) 100%) !important; }
+@media (max-width: 767px) { body[data-store="gold"] .lx-hero .collection-hero-overlay { background: linear-gradient(0deg, rgba(26, 18, 14, .9) 0%, rgba(58, 36, 24, .55) 55%, rgba(26, 18, 14, .15) 100%) !important; } }
