@@ -225,6 +225,8 @@
     } else if (route.startsWith('products/')) {
       const prodId = route.split('/')[1];
       renderPDP(appView, prodId);
+    } else if (route.startsWith('thank-you')) {
+      renderThankYou(appView, route.split('/')[1]);
     } else if (route === 'appointment') {
       renderStoreHome(appView);
       setTimeout(() => window.HJ.openAppointmentModal(), 150);
@@ -295,7 +297,7 @@
     const activeStore = storeHere || sessionStorage.getItem('hj_store') || '';
     document.body.dataset.store = activeStore;
     // About, contact, FAQ, craft and policy pages take the clean white palette through CSS variables (style.css: body[data-inner])
-    document.body.dataset.inner = /^(about|craftsmanship|custom-order|contact|faq|shipping|returns|exchange|cancellation|privacy|terms|cookie|care-guide|jewellery-care|size-guide|warranty)/.test(route) ? '1' : '';
+    document.body.dataset.inner = /^(about|craftsmanship|custom-order|thank-you|contact|faq|shipping|returns|exchange|cancellation|privacy|terms|cookie|care-guide|jewellery-care|size-guide|warranty)/.test(route) ? '1' : '';
     document.querySelectorAll('.store-switch a').forEach((a) => { if (a.dataset.store === activeStore) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 
     // Update Active Navigation Pill & Account State
@@ -2779,6 +2781,29 @@
   }
 
   // ==================== VIEW: CUSTOM ORDER / BESPOKE PAGE (Animated Enquiry Form) ====================
+  // Thank-you pages (#thank-you/order, #thank-you/consultation) have their own address so GTM can count them; details come from sessionStorage
+  function renderThankYou(container, kind) {
+    let t = {};
+    try { t = JSON.parse(sessionStorage.getItem('hj_thanks') || '{}'); } catch (e) { /* nothing saved: show the page without details */ }
+    const order = kind === 'order';
+    const paid = /paid/i.test(t.payment || '');
+    const text = order
+      ? (paid ? 'Your payment is confirmed and our Jaipur atelier has started preparing your piece.' : 'Your order is placed. Our team will confirm the payment and start preparing your piece.') + (t.email ? ` We will send the dispatch details to <strong>${escHtml(t.email)}</strong>.` : '')
+      : `Our team will contact you soon${t.phone ? ` on <strong>${escHtml(t.phone)}</strong>` : ''} to confirm the date and time of your consultation.`;
+    const wa = 'https://wa.me/916377061020?text=' + encodeURIComponent(`Hello House of Jewelux, ${order ? 'I just placed order' : 'I just booked a consultation'} ${t.ref || ''}`.trim());
+    container.innerHTML = `<div class="container" style="padding: 4rem 0 6rem;"><div class="order-success-card">
+      <div class="success-check-icon">✓</div>
+      <h1 style="font-family: var(--font-serif); font-size: 2.2rem; margin: 0.5rem 0 1rem;">${order ? 'Thank you for your order' : 'Thank you, your consultation is booked'}</h1>
+      ${t.name ? `<p>Dear ${escHtml(t.name)},</p>` : ''}<p>${text}</p>
+      ${t.ref ? `<p style="margin-top: 0.75rem;">Reference: <strong>${escHtml(t.ref)}</strong></p>` : ''}
+      <div style="margin: 2rem 0; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="${order ? '#track-order' : '/'}" class="btn-primary">${order ? 'Track your order' : 'Continue shopping'}</a>
+        <a href="${wa}" target="_blank" rel="noopener" class="btn-gold">WhatsApp us</a>
+      </div></div></div>`;
+    window.scrollTo(0, 0);
+  }
+  const showThanks = (kind, data) => { sessionStorage.setItem('hj_thanks', JSON.stringify(data)); location.hash = 'thank-you/' + kind; };
+
   function renderCustomOrderPage(container) {
     container.innerHTML = `
       <!-- A. EDITORIAL BESPOKE HERO -->
@@ -3640,24 +3665,8 @@
     },
 
     renderOrderSuccessScreen: function (order) {
-      const appView = document.getElementById('app-view');
-      if (!appView) return;
-      window.scrollTo(0, 0);
-      appView.innerHTML = `
-        <div class="container" style="padding: 4rem 0 6rem;">
-          <div class="order-success-card">
-            <div class="success-check-icon">✓</div>
-            <h1 style="font-family: var(--font-serif); font-size: 2.2rem; margin: 0.5rem 0 1rem;">Acquisition Confirmed & Paid</h1>
-            <p>Order ID: <strong>${order.orderId}</strong> | Payment Status: <strong style="color: #2E7D32;">Paid & Verified via Razorpay</strong></p>
-            <p style="font-size: 0.88rem; color: var(--color-stone-muted); margin-top: 0.5rem;">Tracking Consignment: <strong>${order.trackingNumber || 'Assigned to Sequel Secure Logistics'}</strong></p>
-            <p style="font-size: 0.84rem; color: var(--color-stone-muted); margin-top: 0.5rem;">A formal hallmarking certificate and dispatch telemetry notice have been sent to <strong>${order.customer?.email || 'your email'}</strong>.</p>
-            <div style="margin: 2rem 0; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-              <a href="#collections/all" class="btn-primary">Explore Further Creations</a>
-              <a href="https://wa.me/916377061020?text=${encodeURIComponent('Hello House of Jewelux Concierge, I just completed Payment for Order ' + order.orderId)}" target="_blank" class="btn-gold">WhatsApp Concierge</a>
-            </div>
-          </div>
-        </div>
-      `;
+      order = order || {};
+      showThanks('order', { ref: order.orderId, name: order.customer && (order.customer.fullName || order.customer.name), email: order.customer && order.customer.email, payment: order.paymentStatus });
     },
 
     liveSearch: function (query) {
@@ -3979,7 +3988,7 @@
       existing.unshift({ appointmentId: apptId, ...payload, createdAt: new Date().toISOString() });
       localStorage.setItem('hj_appointments', JSON.stringify(existing));
 
-      alert(`✦ PRIVATE ATELIER APPOINTMENT CONFIRMED\n\nReference: ${apptId}\nClient: ${payload.fullName}\nExperience: ${payload.consultationType}\n\nOur Atelier Concierge has received your consultation reservation and will connect directly on WhatsApp at ${payload.phone} to coordinate your exclusive date and time slot.`);
+      showThanks('consultation', { ref: apptId, name: payload.fullName, phone: payload.phone });
       window.HJ.closeAppointmentModal();
       if (form) form.reset();
     },

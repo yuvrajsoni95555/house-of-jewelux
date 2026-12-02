@@ -211,11 +211,15 @@
     const altCount = {};
     issues.forEach((i) => { if (/ALT/.test(i.message)) altCount[i.productId] = (altCount[i.productId] || 0) + 1; });
     const cats = [...new Set(state.products.map((p) => p.category).filter(Boolean))].sort();
+    // Same rules as the website (app.js isSilver / isSolidGold): which store a product shows in
+    const storeOf = (p) => { const m = p.metal || ''; return /silver|925/i.test(m) ? 'silver' : /gold/i.test(m) && !/plated|vermeil/i.test(m) ? 'gold' : ''; };
+    const storeLabel = (p) => { const st = storeOf(p); return st === 'silver' ? 'Silver' + (p.isGold || /gold/i.test(p.metal || '') ? ' · Gold-plated' : '') : st === 'gold' ? 'Gold' : 'No store'; };
     view.innerHTML = `
       <div class="page-head"><div><h1>Products</h1><p>${state.products.length} products · click one to edit it with a live preview.</p></div>
         <button class="btn btn-primary" data-action="new-product">+ Add product</button></div>
       <div class="toolbar">
         <input id="q" type="search" placeholder="Search name, SKU or ID" aria-label="Search products">
+        <select id="f-store" aria-label="Store"><option value="">All stores</option><option value="silver">Silver store</option><option value="gold">Gold store</option><option value="none">Not in a store</option></select>
         <select id="f-cat" aria-label="Category"><option value="">All categories</option>${cats.map((c) => `<option>${esc(c)}</option>`).join('')}</select>
         <select id="f-state" aria-label="Filter">
           <option value="">All products</option><option value="published">Published</option><option value="draft">Drafts</option>
@@ -223,14 +227,16 @@
         </select>
       </div>
       <div class="table-wrap"><table>
-        <thead><tr><th style="width:72px"></th><th>Name</th><th class="hide-sm">SKU</th><th class="hide-sm">Category</th><th>Price</th><th>Status</th><th class="hide-sm">ALT</th></tr></thead>
+        <thead><tr><th style="width:72px"></th><th>Name</th><th class="hide-sm">SKU</th><th>Store</th><th class="hide-sm">Category</th><th>Price</th><th>Status</th><th>Quick change</th><th class="hide-sm">ALT</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>`;
     const render = () => {
       const q = $('#q').value.trim().toLowerCase();
       const cat = $('#f-cat').value;
       const f = $('#f-state').value;
+      const stF = $('#f-store').value;
       const rows = state.products.filter((p) =>
+        (!stF || (stF === 'none' ? !storeOf(p) : storeOf(p) === stF)) &&
         (!q || [p.name, p.sku, p.id].some((v) => String(v || '').toLowerCase().includes(q))) &&
         (!cat || p.category === cat) &&
         (!f || (f === 'published' && p.status !== 'draft') || (f === 'draft' && p.status === 'draft') ||
@@ -240,13 +246,32 @@
           <td><img class="thumb" src="${esc(imgSrc(p.image))}" alt="" loading="lazy"></td>
           <td><b>${esc(p.name)}</b></td>
           <td class="hide-sm">${esc(p.sku || p.id)}</td>
+          <td>${esc(storeLabel(p))}</td>
           <td class="hide-sm" style="text-transform:capitalize">${esc(p.category)}</td>
           <td>${money(p.price)}</td>
           <td><span class="pill ${p.status === 'draft' ? 'draft' : 'published'}">${p.status === 'draft' ? 'Draft' : 'Published'}</span>${p.stockStatus === 'Out of Stock' ? '<span class="pill out">Out of stock</span>' : ''}</td>
+          <td style="white-space:nowrap"><button class="btn btn-sm" data-quick="vis" data-id="${esc(p.id)}">${p.status === 'draft' ? 'Show on site' : 'Hide from site'}</button>
+            <button class="btn btn-sm" data-quick="stock" data-id="${esc(p.id)}">${p.stockStatus === 'Out of Stock' ? 'Mark available' : 'Mark not available'}</button></td>
           <td class="hide-sm">${altCount[p.id] ? `<span class="pill high">${altCount[p.id]} missing</span>` : '<span class="pill low">OK</span>'}</td>
-        </tr>`).join('') || '<tr><td colspan="7" class="muted">No products match.</td></tr>';
+        </tr>`).join('') || '<tr><td colspan="9" class="muted">No products match.</td></tr>';
     };
-    ['#q', '#f-cat', '#f-state'].forEach((s) => $(s).addEventListener('input', render));
+    // Quick hide/show and available/not available, saved straight to the website (the row click still opens the editor)
+    $('#rows').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-quick]');
+      if (!b) return;
+      e.stopPropagation();
+      busy(b, async () => {
+        const old = state.products.find((x) => x.id === b.dataset.id);
+        if (!old) throw new Error('Product not found. Reload the page.');
+        const vis = b.dataset.quick === 'vis';
+        const next = vis ? { status: old.status === 'draft' ? 'published' : 'draft' } : { stockStatus: old.stockStatus === 'Out of Stock' ? 'In Stock' : 'Out of Stock' };
+        const list = state.products.map((x) => (x === old ? Object.assign({}, x, next) : x));
+        await saveProducts(list, `admin: ${vis ? (next.status === 'draft' ? 'hide' : 'show') : (next.stockStatus === 'In Stock' ? 'mark available' : 'mark not available')} product ${old.id}`);
+        toast((vis ? (next.status === 'draft' ? 'Hidden from the website.' : 'Shown on the website.') : (next.stockStatus === 'In Stock' ? 'Marked available.' : 'Marked not available.')) + ' Live in about a minute.');
+        render();
+      });
+    });
+    ['#q', '#f-store', '#f-cat', '#f-state'].forEach((s) => $(s).addEventListener('input', render));
     render();
   };
 
@@ -636,6 +661,56 @@
     ['ogTitle', 'Open Graph title', 60], ['ogDescription', 'Open Graph description', 200, true], ['ogImage', 'Open Graph image URL'], ['ogUrl', 'Open Graph URL'],
     ['twitterCard', 'Twitter/X card type (summary_large_image)'], ['twitterTitle', 'Twitter/X title', 70], ['twitterDescription', 'Twitter/X description', 200, true], ['twitterImage', 'Twitter/X image URL']
   ];
+  // ----- Offers: discount codes in data/coupons.json (the order server reads this file to price the cart) -----
+  const checkCoupons = (rows) => {
+    const seen = new Set();
+    rows.forEach((r, i) => {
+      const at = `Row ${i + 1}: `;
+      if (!/^[A-Z0-9]{3,20}$/.test(r.code)) throw new Error(at + 'the code must be 3 to 20 capital letters or numbers, with no spaces.');
+      if (seen.has(r.code)) throw new Error(at + `the code ${r.code} is used twice.`);
+      seen.add(r.code);
+      if (!(r.value > 0)) throw new Error(at + 'the discount must be more than 0.');
+      if (r.type === 'percent' && r.value > 90) throw new Error(at + 'a percentage discount can be at most 90%.');
+    });
+  };
+  VIEWS.offers = async () => {
+    const f = await getFile('data/coupons.json');
+    let sha = f.sha;
+    const rows = Object.values(JSON.parse(f.text || '{}')).map((c) => ({ code: c.code, type: c.discountPercent ? 'percent' : 'flat', value: c.discountPercent || c.flatDiscountINR || 0, description: c.description || '' }));
+    const draw = () => {
+      $('#cp-rows').innerHTML = rows.map((r, i) => `<tr>
+        <td><input data-cp="${i}:code" value="${esc(r.code)}" aria-label="Code" style="text-transform:uppercase;max-width:150px"></td>
+        <td><select data-cp="${i}:type" aria-label="Discount type"><option value="percent" ${r.type === 'percent' ? 'selected' : ''}>% off</option><option value="flat" ${r.type === 'flat' ? 'selected' : ''}>₹ off</option></select></td>
+        <td><input data-cp="${i}:value" type="number" min="1" value="${esc(r.value)}" aria-label="Discount" style="max-width:100px"></td>
+        <td><input data-cp="${i}:description" value="${esc(r.description)}" aria-label="Description"></td>
+        <td><button class="btn btn-sm btn-danger" data-cp-del="${i}">Delete</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No discount codes. Add one below.</td></tr>';
+    };
+    view.innerHTML = `
+      <div class="page-head"><div><h1>Offers</h1><p>Discount codes customers type at checkout. Saving updates the website; the checkout uses the new codes in a few minutes.</p></div>
+        <button class="btn btn-primary" id="cp-save">Save offers</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Code</th><th>Type</th><th>Discount</th><th>Description</th><th></th></tr></thead><tbody id="cp-rows"></tbody></table></div>
+      <p style="margin-top:12px"><button class="btn" id="cp-add">+ Add discount code</button></p>
+      <p class="help">To show an offer on the website, edit the announcement bar or add a banner in Design Studio.</p>`;
+    draw();
+    $('#cp-rows').addEventListener('input', (e) => {
+      const k = e.target.dataset.cp; if (!k) return;
+      const [i, field] = k.split(':');
+      rows[i][field] = field === 'value' ? Number(e.target.value) : field === 'code' ? e.target.value.trim().toUpperCase() : e.target.value;
+    });
+    $('#cp-rows').addEventListener('click', (e) => {
+      const d = e.target.closest('[data-cp-del]'); if (!d) return;
+      if (confirm(`Delete the code ${rows[d.dataset.cpDel].code || ''}?`)) { rows.splice(Number(d.dataset.cpDel), 1); draw(); }
+    });
+    $('#cp-add').addEventListener('click', () => { rows.push({ code: '', type: 'percent', value: 10, description: '' }); draw(); });
+    $('#cp-save').addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      checkCoupons(rows);
+      const out = {};
+      rows.forEach((r) => { out[r.code] = Object.assign({ code: r.code }, r.type === 'percent' ? { discountPercent: r.value } : { flatDiscountINR: r.value }, { description: r.description }); });
+      sha = await putFile('data/coupons.json', L.toB64(JSON.stringify(out, null, 2) + '\n'), sha, `admin: update offers (${rows.length} codes)`);
+      toast('Offers saved.');
+    }));
+  };
+
   VIEWS.seo = async () => {
     await loadHtml();
     const m = L.readHeadMeta(state.html);
