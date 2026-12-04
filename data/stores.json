@@ -145,32 +145,38 @@
           "link": "#appointment"
         },
         "creations": {
-          "eyebrow": "Our creations",
-          "title": "Our gold creations",
+          "eyebrow": "Shop by collection",
+          "title": "Our gold collections",
           "tiles": [
             [
-              "Gold necklaces",
+              "Rings",
+              "images/authentic_rings_couple_hands.webp",
+              "A pair of wedding rings worn on joined hands",
+              "/gold-jewellery/rings/"
+            ],
+            [
+              "Necklaces & Pendants",
               "images/user_royal_nakshi_necklace.webp",
-              "Temple-style gold necklace with green beads on a stand",
-              "#appointment"
+              "Gold necklace with green beads on a stand",
+              "/gold-jewellery/necklaces/"
             ],
             [
-              "Chains & pendants",
-              "images/authentic_hero_editorial.webp",
-              "Layered gold chains with a blue stone pendant and a crescent charm",
-              "#appointment"
+              "Earrings",
+              "images/authentic_earrings_hoop.webp",
+              "A pair of hoop earrings",
+              "/gold-jewellery/earrings/"
             ],
             [
-              "Temple jewellery",
-              "images/pillar_heritage_craft_clean.webp",
-              "Temple-style gold necklace worn with an ivory silk saree",
-              "#appointment"
+              "Bracelets",
+              "images/authentic_bracelet_bangles.webp",
+              "Bangles stacked on a wrist",
+              "/gold-jewellery/bracelets/"
             ],
             [
-              "Statement pieces",
-              "images/craftsmanship_panther_bench_banner.webp",
-              "Gold panther jewel resting on dark wood and satin",
-              "#appointment"
+              "Men's Jewellery",
+              "images/user_falcon_brooch_royal_gold.webp",
+              "A gold falcon brooch",
+              "/gold-jewellery/brooches/"
             ]
           ]
         },

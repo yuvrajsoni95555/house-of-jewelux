@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261204_nocustom';
+    const cacheBust = 'v=20261204_goldcol';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -204,7 +204,8 @@
       if (qFinish !== null && storeRoute.store.finish === 'silver') state.storeFilters.finish = qFinish;
       if (q.get('price') !== null) state.storeFilters.price = q.get('price');
       if (q.get('sort') !== null) state.storeFilters.sort = q.get('sort');
-      if (qFinish !== null || q.get('price') !== null || q.get('sort') !== null) history.replaceState(null, '', '/' + storeRoute.store.slug + '/' + (storeRoute.cat ? storeRoute.cat + '/' : '') + location.hash);
+      if (q.get('tag') !== null) state.storeFilters.tag = q.get('tag');
+      if (qFinish !== null || q.get('price') !== null || q.get('sort') !== null || q.get('tag') !== null) history.replaceState(null, '', '/' + storeRoute.store.slug + '/' + (storeRoute.cat ? storeRoute.cat + '/' : '') + location.hash);
       renderStorePage(appView, storeRoute.store, storeRoute.cat);
     } else if (route === 'collections' || route === 'shop' || route === 'all' || route.startsWith('collections/') || ['gold', 'silver', 'diamond', 'gemstone', 'gold-category', 'silver-category', 'diamond-category', 'gemstone-category'].includes(route)) {
       let colId = 'all';
@@ -296,6 +297,8 @@
     if (storeHere) sessionStorage.setItem('hj_store', storeHere);
     const activeStore = storeHere || sessionStorage.getItem('hj_store') || '';
     document.body.dataset.store = activeStore;
+    // Collections menus point at the store you are in, so each store lists only its own pieces
+    document.querySelectorAll('[data-store-nav] a[href^="/silver-jewellery/"], [data-store-nav] a[href^="/gold-jewellery/"]').forEach((a) => a.setAttribute('href', a.getAttribute('href').replace(/^\/(silver|gold)-jewellery\//, activeStore === 'gold' ? '/gold-jewellery/' : '/silver-jewellery/')));
     // About, contact, FAQ, craft and policy pages take the clean white palette through CSS variables (style.css: body[data-inner])
     document.body.dataset.inner = /^(about|craftsmanship|thank-you|contact|faq|shipping|returns|exchange|cancellation|privacy|terms|cookie|care-guide|jewellery-care|size-guide|warranty)/.test(route) ? '1' : '';
     document.querySelectorAll('.store-switch a').forEach((a) => { if (a.dataset.store === activeStore) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -2898,7 +2901,60 @@
   }
 
   // ==================== VIEW: CRAFTSMANSHIP PAGE ====================
+  // Gold store version: the same ten steps, told for gold, laid out as a numbered timeline instead of cards
+  const GOLD_CRAFT = [
+    ['The Spark', 'Every gold piece begins with a feeling: a leaf, an arch, a story from Indian mythology, or simply the way light falls on metal.'],
+    ['The Sketch', 'We draw by hand until the lines feel effortless, balancing weight, proportion and detail for a modern silhouette.'],
+    ['The Digital Model', 'The sketch becomes a precise 3D model and wax print, so the finished piece sits comfortably and wears beautifully.'],
+    ['Choosing the Gold', 'We choose the gold purity and colour for each design, along with stones selected for clarity and lasting brilliance.'],
+    ['Preparing the Metal', 'Gold is alloyed to its exact purity, melted and readied for casting and shaping.'],
+    ['Giving It Form', 'Casting, hammering and hand fabrication bring out the final form, with clean, confident lines.'],
+    ['Setting the Stones', 'Each stone is graded and set by hand under magnification, held securely in bezel, prong or pavé.'],
+    ['The Finish', 'Patient hand polishing brings up the warm, deep glow that only solid gold has.'],
+    ['The Final Check', 'Purity, weight and size are checked against a detailed quality list before hallmarking.'],
+    ['Ready for You', 'A final clean, premium gift-ready packaging and insured delivery across India.']
+  ];
+  function renderGoldCraftsmanshipPage(container) {
+    container.innerHTML = `
+      <section style="padding: 5rem 0 2.5rem; text-align: center;">
+        <div class="container" style="max-width: 820px;">
+          <span class="hero-badge-pill about-story-reveal" style="display: inline-block; margin-bottom: 0.85rem;">✦ The Gold Studio • Jaipur</span>
+          <h1 class="section-title about-story-reveal" style="font-family: var(--font-serif); font-size: 3.2rem; line-height: 1.15; margin: 0.5rem 0 1.25rem;">The Making of Gold</h1>
+          <div class="section-divider about-story-reveal" style="margin-bottom: 1.5rem;"><span class="section-divider-gem"></span></div>
+          <p class="about-story-reveal" style="font-size: 1.1rem; line-height: 1.85; margin: 0 auto;">Solid gold deserves time. Each House of Jewelux gold piece moves through ten unhurried steps in our Jaipur studio, where careful hands and modern tools work together to create jewellery that feels light, looks refined and is made to be worn for years.</p>
+        </div>
+      </section>
+      <section style="padding: 0 0 4rem;">
+        <div class="container">
+          <div class="about-image-reveal" style="position: relative; height: 340px; border-radius: var(--radius-pepite-card-lg); overflow: hidden;">
+            <img src="images/craftsmanship_panther_bench_banner.jpg" alt="Gold jewel at the bench in the House of Jewelux Jaipur studio" style="width: 100%; height: 100%; object-fit: cover;" />
+            <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(58,36,24,0.9) 0%, rgba(58,36,24,0.2) 70%);"></div>
+            <div style="position: absolute; top: 50%; left: 2.5rem; transform: translateY(-50%); max-width: 440px; color: #FFF;">
+              <h2 style="font-family: var(--font-serif); font-size: 2rem; margin: 0 0 0.6rem; color: #FFF;">Shaped by Hand, Finished in Gold</h2>
+              <p style="font-size: 0.92rem; color: #EFE4D6; margin-bottom: 1.25rem;">From the first sketch to the last polish, every step happens under one roof.</p>
+              <a href="javascript:void(0)" onclick="window.HJ.openAppointmentModal()" class="btn-gold" style="padding: 0.75rem 1.75rem; font-size: 0.78rem;">Book a Gold Consultation ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="craftsmanship-section" style="padding: 1rem 0 6rem;">
+        <div class="container" style="max-width: 860px;">
+          <ol style="list-style: none; margin: 0; padding: 0;">
+            ${GOLD_CRAFT.map(([t, d], i) => `<li class="about-story-reveal" style="display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem; padding: 1.6rem 0; border-top: 1px solid rgba(107,74,46,0.18);">
+              <span style="font-family: var(--font-serif); font-size: 2.4rem; line-height: 1; color: #6B4A2E;">${String(i + 1).padStart(2, '0')}</span>
+              <div><h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0 0 0.4rem;">${t}</h3><p style="font-size: 0.92rem; line-height: 1.75; margin: 0;">${d}</p></div>
+            </li>`).join('')}
+          </ol>
+          <div style="text-align: center; margin-top: 3rem;">
+            <a href="/gold-jewellery/" class="btn-primary" style="margin-right: 1rem;">Explore Gold Jewellery ↗</a>
+            <a href="javascript:void(0)" onclick="window.HJ.openAppointmentModal()" class="btn-outline">Book a Consultation</a>
+          </div>
+        </div>
+      </section>`;
+  }
+
   function renderCraftsmanshipPage(container) {
+    if (sessionStorage.getItem('hj_store') === 'gold') { renderGoldCraftsmanshipPage(container); return; }
     container.innerHTML = `
       <!-- A. EDITORIAL CRAFTSMANSHIP HERO -->
       <section style="background: var(--color-warm-ivory); padding: 5rem 0 2rem; text-align: center;">

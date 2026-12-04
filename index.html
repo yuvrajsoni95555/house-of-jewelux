@@ -89,7 +89,7 @@
   <link rel="icon" type="image/svg+xml" href="/brand-identity/svg/jewelux-logo-monogram-emblem.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/brand-identity/apple-touch-icon.png">
   <base href="/">
-  <script>/* start the store data downloads now, not after app.js arrives; app.js picks these up */window.__hjPre={};["products","categories","stores"].forEach(function(f){var p=window.__hjPre[f]=fetch("/data/"+f+".json?v=20261204_nocustom",{cache:"no-cache"});p.catch(function(){})});(window.__hjPre.content=fetch("/data/content.json",{cache:"no-cache"})).catch(function(){});</script>
+  <script>/* start the store data downloads now, not after app.js arrives; app.js picks these up */window.__hjPre={};["products","categories","stores"].forEach(function(f){var p=window.__hjPre[f]=fetch("/data/"+f+".json?v=20261204_goldcol",{cache:"no-cache"});p.catch(function(){})});(window.__hjPre.content=fetch("/data/content.json",{cache:"no-cache"})).catch(function(){});</script>
   <link rel="stylesheet" href="/style.css?v=20261203_thanks1">
   <style id="bulletproof-luxury-footer-styles">
     /* High-Priority Ultra-Luxurious Footer Styles - Mapped to Brand Swatches */
@@ -498,14 +498,14 @@
               <a class="mega-promo" href="/silver-jewellery/"><img src="images/authentic_diamond_choker.jpg" alt="Silver necklace with sparkling stones" loading="lazy" decoding="async"><span>925 sterling silver, rhodium finish</span></a>
             </div></li>
           <li class="has-mega"><a href="#collections/all" class="floating-nav-link" aria-haspopup="true">Collections</a>
-            <div class="mega-panel" aria-label="Collections menu">
+            <div class="mega-panel" aria-label="Collections menu" data-store-nav>
               <!-- Same links as the mobile menu. Men's links go to brooches until a men's category exists. -->
               <div class="mega-col"><p class="mega-head">Collections</p>
                 <a href="/silver-jewellery/rings/">Rings</a><a href="/silver-jewellery/necklaces/">Necklaces &amp; Pendants</a><a href="/silver-jewellery/earrings/">Earrings</a><a href="/silver-jewellery/bracelets/">Bracelets</a><a href="/silver-jewellery/brooches/">Men's Jewellery</a></div>
               <div class="mega-col"><p class="mega-head">Shop For</p>
                 <a href="/silver-jewellery/">Shop for Women</a><a href="/silver-jewellery/brooches/">Shop for Men</a><span class="mega-link-soon">Shop for Kids <em class="mega-soon">coming soon</em></span><a href="/silver-jewellery/gifting/">Gift Store</a></div>
               <div class="mega-col"><p class="mega-head">Shop By Occasion</p>
-                <a href="#collections/bridal-jewellery">Wedding</a><a href="/silver-jewellery/gifting/">Birthday</a><a href="#collections/statement-jewellery">Party</a><a href="/silver-jewellery/everyday-essentials/">Say Thanks</a></div>
+                <a href="/silver-jewellery/?tag=bridal-jewellery">Wedding</a><a href="/silver-jewellery/gifting/">Birthday</a><a href="/silver-jewellery/?tag=statement-jewellery">Party</a><a href="/silver-jewellery/everyday-essentials/">Say Thanks</a></div>
             </div></li>
           <li class="has-mega mega-small"><a href="#about" class="floating-nav-link" aria-haspopup="true">Our Story</a>
             <div class="mega-panel" aria-label="Our story menu">
@@ -657,18 +657,18 @@
             <summary>Silver Jewellery</summary>
             <div class="mob-links"><a href="/silver-jewellery/">All silver</a><a href="/silver-jewellery/rings/">Rings</a><a href="/silver-jewellery/earrings/">Earrings</a><a href="/silver-jewellery/necklaces/">Necklaces &amp; pendants</a><a href="/silver-jewellery/bracelets/">Bracelets</a><a href="/silver-jewellery/brooches/">Brooches</a><a href="/silver-jewellery/everyday-essentials/">Everyday essentials</a><a href="/silver-jewellery/gifting/">Gifting</a><a href="/silver-jewellery/?price=under-15000">Under ₹15,000</a><a href="/silver-jewellery/?finish=gold-plated">Gold-plated silver</a></div>
           </details>
-          <details class="mob-group">
+          <details class="mob-group" data-store-nav>
             <summary>Collections</summary>
             <div class="mob-links"><a href="/silver-jewellery/rings/">Rings</a><a href="/silver-jewellery/necklaces/">Necklaces &amp; Pendants</a><a href="/silver-jewellery/earrings/">Earrings</a><a href="/silver-jewellery/bracelets/">Bracelets</a><a href="/silver-jewellery/brooches/">Men's Jewellery</a></div>
           </details>
           <!-- Each link opens a page that has pieces (no Men or Kids stock yet) -->
-          <details class="mob-group">
+          <details class="mob-group" data-store-nav>
             <summary>Shop For</summary>
             <div class="mob-links"><a href="/silver-jewellery/">Shop for Women</a><a href="/silver-jewellery/brooches/">Shop for Men</a><span class="mega-link-soon">Shop for Kids <em class="mega-soon">coming soon</em></span><a href="/silver-jewellery/gifting/">Gift Store</a></div>
           </details>
-          <details class="mob-group">
+          <details class="mob-group" data-store-nav>
             <summary>Shop By Occasion</summary>
-            <div class="mob-links"><a href="#collections/bridal-jewellery" onclick="window.HJ.closeCart()">Wedding</a><a href="/silver-jewellery/gifting/">Birthday</a><a href="#collections/statement-jewellery" onclick="window.HJ.closeCart()">Party</a><a href="/silver-jewellery/everyday-essentials/">Say Thanks</a></div>
+            <div class="mob-links"><a href="/silver-jewellery/?tag=bridal-jewellery">Wedding</a><a href="/silver-jewellery/gifting/">Birthday</a><a href="/silver-jewellery/?tag=statement-jewellery">Party</a><a href="/silver-jewellery/everyday-essentials/">Say Thanks</a></div>
           </details>
         </li>
         <li><a href="/blog/">Journal</a></li>
@@ -853,7 +853,7 @@
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/motion-engine.js?v=20261201_hero1" defer></script>
-  <script src="/app.js?v=20261204_nocustom" defer></script>
+  <script src="/app.js?v=20261204_goldcol" defer></script>
   <script src="/visual-editor.js?v=20261123_hero_mobile_v34" defer></script>
 
   <!-- ==================== APPOINTMENT BOOKING MODAL (JAIPUR JEWELS) ==================== -->
