@@ -7037,8 +7037,8 @@ body[data-store="silver"] .store-switch-thumb::after, body[data-store="gold"] .s
 
 /* Store themes: cool white and grey for Silver, warm ivory and beige for Gold, faded in on arrival */
 .store { animation: storeFade .6s ease both; }
-.store-silver { background: #FFF3F5; }
-.store-gold { background: #F6F0E8; }
+.store-silver { background: #FFFFFF; }
+.store-gold { background: #FFFFFF; }
 @keyframes storeFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .store, .store-switch-thumb, .store-switch-thumb::after { animation: none; transition: none; } }
 
@@ -7253,7 +7253,7 @@ body .store-silver .lx-tile:has(.lx-price-kicker) .lx-price-kicker { color: #D98
 /* Toolbar: sticks to the top while scrolling the grid */
 .lx-toolbar { position: sticky; top: 56px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
   margin: 0 0 1.25rem; padding: .6rem .25rem; background: rgba(255, 255, 255, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--sv-mist); }
-.store-gold .lx-toolbar { background: rgba(246, 240, 232, .92); border-bottom-color: rgba(168, 132, 98, .35); }
+.store-gold .lx-toolbar { background: rgba(255, 255, 255, .94); border-bottom-color: rgba(168, 132, 98, .35); }
 .lx-count { font-size: .85rem; color: #5A5458; margin-right: auto; }
 .lx-filter-btn { display: none; min-height: 40px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--sv-grey); background: #fff; color: #111111; font-weight: 700; font-size: .82rem; cursor: pointer; }
 .store-gold .lx-filter-btn { border-color: #A88462; background: #F6F0E8; color: #3A2418; }
@@ -7677,3 +7677,7 @@ body[data-store="gold"] .store-silver-only { display: none !important; }
 @media (min-width: 769px) and (max-width: 991px) { .store .products-grid > .product-card { translate: none !important; } .store .products-grid > .product-card:nth-child(even) { translate: 0 2.5rem !important; } }
 @media (max-width: 768px) { .products-grid > .product-card:nth-child(even) { translate: 0 1.75rem !important; } }
 .products-grid:has(> .product-card:nth-child(2)) { padding-bottom: 2.75rem; }
+/* White page background in both stores; the store theme stays on cards, pills, intro boxes and buttons */
+.route-transition-curtain { background: #FFFFFF !important; }
+main section:is([style*="--color-warm-ivory"], [style*="--color-soft-offwhite"], [style*="--color-ivory"], [style*="--color-antique-white"], [style*="--color-champagne-beige"]) { background: #FFFFFF !important; }
+.store .collection-hero-wide.store-hero { background: #FFFFFF; }
