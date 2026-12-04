@@ -102,8 +102,8 @@
   <link rel="icon" type="image/svg+xml" href="/brand-identity/svg/jewelux-logo-monogram-emblem.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/brand-identity/apple-touch-icon.png">
   <base href="/">
-  <script>/* start the store data downloads now, not after app.js arrives; app.js picks these up */window.__hjPre={};["products","categories","stores"].forEach(function(f){var p=window.__hjPre[f]=fetch("/data/"+f+".json?v=20261204_mandala",{cache:"no-cache"});p.catch(function(){})});(window.__hjPre.content=fetch("/data/content.json",{cache:"no-cache"})).catch(function(){});</script>
-  <link rel="stylesheet" href="/style.css?v=20261204_mandala">
+  <script>/* start the store data downloads now, not after app.js arrives; app.js picks these up */window.__hjPre={};["products","categories","stores"].forEach(function(f){var p=window.__hjPre[f]=fetch("/data/"+f+".json?v=20261204_noplated",{cache:"no-cache"});p.catch(function(){})});(window.__hjPre.content=fetch("/data/content.json",{cache:"no-cache"})).catch(function(){});</script>
+  <link rel="stylesheet" href="/style.css?v=20261204_btns2">
   <style id="bulletproof-luxury-footer-styles">
     /* High-Priority Ultra-Luxurious Footer Styles - Mapped to Brand Swatches */
     #app-view {
@@ -474,7 +474,7 @@
       </div>
       <div class="announcement-item">
         <span class="announcement-sparkle">✦</span>
-        <span>Handcrafted In Jaipur • Armored Express Delivery With Real-Time Tracking</span>
+        <span>Armored Express Delivery With Real-Time Tracking</span>
       </div>
     </div>
   </aside>
@@ -493,17 +493,14 @@
           <li class="has-mega"><a href="/gold-jewellery/" class="floating-nav-link" style="color: var(--color-antique-gold); font-weight: 700;" aria-haspopup="true">Gold</a>
             <div class="mega-panel" aria-label="Gold jewellery menu">
               <div class="mega-col"><p class="mega-head">Gold jewellery</p>
-                <a href="/gold-jewellery/">Solid gold collection <em class="mega-soon">coming soon</em></a><a href="#appointment">Book a gold consultation</a></div>
-              <div class="mega-col"><p class="mega-head">Available now</p>
-                <a href="/silver-jewellery/?finish=gold-plated">Gold-plated silver</a><a href="#collections/temple-jewellery">Temple jewellery</a><a href="#collections/bridal-jewellery">Bridal</a><a href="/blog/temple-jewellery-story/">The story of temple jewellery</a></div>
-              <a class="mega-promo" href="/silver-jewellery/?finish=gold-plated"><img src="images/user_falcon_brooch_royal_gold.jpg" alt="Gold-plated silver falcon brooch" loading="lazy" decoding="async"><span>Gold-plated 925 silver, available now</span></a>
+                <a href="/gold-jewellery/">Solid gold collection</a><a href="#appointment">Book a gold consultation</a></div>
             </div></li>
           <li class="has-mega"><a href="/" class="floating-nav-link" style="color: var(--color-espresso); font-weight: 700;" aria-haspopup="true">Silver</a>
             <div class="mega-panel" aria-label="Silver jewellery menu">
               <div class="mega-col"><p class="mega-head">Shop silver</p>
                 <a href="/silver-jewellery/">All silver jewellery</a><a href="/silver-jewellery/rings/">Rings</a><a href="/silver-jewellery/earrings/">Earrings</a><a href="/silver-jewellery/necklaces/">Necklaces &amp; pendants</a><a href="/silver-jewellery/bracelets/">Bracelets</a><a href="/silver-jewellery/brooches/">Brooches</a><a href="/silver-jewellery/everyday-essentials/">Everyday essentials</a><a href="/silver-jewellery/gifting/">Gifting</a></div>
               <div class="mega-col"><p class="mega-head">Shop by finish</p>
-                <a href="/silver-jewellery/?finish=rhodium">Silver (rhodium)</a><a href="/silver-jewellery/?finish=gold-plated">Gold-plated silver</a>
+                <a href="/silver-jewellery/?finish=rhodium">Silver (rhodium)</a>
                 <p class="mega-head" style="margin-top:1rem">Shop by price</p>
                 <a href="/silver-jewellery/?price=under-15000">Under ₹15,000</a><a href="/silver-jewellery/?price=15000-25000">₹15,000 – ₹25,000</a><a href="/silver-jewellery/?price=25000-50000">₹25,000 – ₹50,000</a><a href="/silver-jewellery/?price=over-50000">₹50,000+</a></div>
               <div class="mega-col"><p class="mega-head">Discover</p>
@@ -514,7 +511,7 @@
             <div class="mega-panel" aria-label="Collections menu" data-store-nav>
               <!-- Same links as the mobile menu. Men's links go to brooches until a men's category exists. -->
               <div class="mega-col"><p class="mega-head">Collections</p>
-                <a href="/silver-jewellery/rings/">Rings</a><a href="/silver-jewellery/necklaces/">Necklaces &amp; Pendants</a><a href="/silver-jewellery/earrings/">Earrings</a><a href="/silver-jewellery/bracelets/">Bracelets</a><a href="/silver-jewellery/brooches/">Men's Jewellery</a></div>
+                <a href="/silver-jewellery/rings/">Rings</a><a href="/silver-jewellery/necklaces/">Necklaces &amp; Pendants</a><a href="/silver-jewellery/earrings/">Earrings</a><a href="/silver-jewellery/bracelets/">Bracelets</a><a href="/silver-jewellery/brooches/">Men's Jewellery</a><a class="store-silver-only" href="/silver-jewellery/?finish=gold-plated">Gold Plated <em class="mega-soon">coming soon</em></a></div>
               <div class="mega-col"><p class="mega-head">Shop For</p>
                 <a href="/silver-jewellery/">Shop for Women</a><a href="/silver-jewellery/brooches/">Shop for Men</a><span class="mega-link-soon">Shop for Kids <em class="mega-soon">coming soon</em></span><a href="/silver-jewellery/gifting/">Gift Store</a></div>
               <div class="mega-col"><p class="mega-head">Shop By Occasion</p>
@@ -686,15 +683,15 @@
         <li style="border-top: 1px solid var(--color-border-light); padding-top: 0.5rem;">
           <details class="mob-group">
             <summary>Gold Jewellery</summary>
-            <div class="mob-links"><a href="/gold-jewellery/">Solid gold (coming soon)</a><a href="#appointment" onclick="window.HJ.closeCart()">Book a gold consultation</a><a href="/silver-jewellery/?finish=gold-plated">Gold-plated silver</a></div>
+            <div class="mob-links"><a href="/gold-jewellery/">Solid gold collection</a><a href="#appointment" onclick="window.HJ.closeCart()">Book a gold consultation</a></div>
           </details>
           <details class="mob-group">
             <summary>Silver Jewellery</summary>
-            <div class="mob-links"><a href="/silver-jewellery/">All silver</a><a href="/silver-jewellery/rings/">Rings</a><a href="/silver-jewellery/earrings/">Earrings</a><a href="/silver-jewellery/necklaces/">Necklaces &amp; pendants</a><a href="/silver-jewellery/bracelets/">Bracelets</a><a href="/silver-jewellery/brooches/">Brooches</a><a href="/silver-jewellery/everyday-essentials/">Everyday essentials</a><a href="/silver-jewellery/gifting/">Gifting</a><a href="/silver-jewellery/?price=under-15000">Under ₹15,000</a><a href="/silver-jewellery/?finish=gold-plated">Gold-plated silver</a></div>
+            <div class="mob-links"><a href="/silver-jewellery/">All silver</a><a href="/silver-jewellery/rings/">Rings</a><a href="/silver-jewellery/earrings/">Earrings</a><a href="/silver-jewellery/necklaces/">Necklaces &amp; pendants</a><a href="/silver-jewellery/bracelets/">Bracelets</a><a href="/silver-jewellery/brooches/">Brooches</a><a href="/silver-jewellery/everyday-essentials/">Everyday essentials</a><a href="/silver-jewellery/gifting/">Gifting</a><a href="/silver-jewellery/?price=under-15000">Under ₹15,000</a></div>
           </details>
           <details class="mob-group" data-store-nav>
             <summary>Collections</summary>
-            <div class="mob-links"><a href="/silver-jewellery/rings/">Rings</a><a href="/silver-jewellery/necklaces/">Necklaces &amp; Pendants</a><a href="/silver-jewellery/earrings/">Earrings</a><a href="/silver-jewellery/bracelets/">Bracelets</a><a href="/silver-jewellery/brooches/">Men's Jewellery</a></div>
+            <div class="mob-links"><a href="/silver-jewellery/rings/">Rings</a><a href="/silver-jewellery/necklaces/">Necklaces &amp; Pendants</a><a href="/silver-jewellery/earrings/">Earrings</a><a href="/silver-jewellery/bracelets/">Bracelets</a><a href="/silver-jewellery/brooches/">Men's Jewellery</a><a class="store-silver-only" href="/silver-jewellery/?finish=gold-plated">Gold Plated <em class="mega-soon">coming soon</em></a></div>
           </details>
           <!-- Each link opens a page that has pieces (no Men or Kids stock yet) -->
           <details class="mob-group" data-store-nav>
@@ -784,13 +781,14 @@
         <!-- SECTION B: COLLECTIONS -->
         <div>
           <h4 class="footer-col-title" style="color: #FFF; border-bottom: 1px solid rgba(197, 107, 130, 0.3); padding-bottom: 0.5rem; margin-bottom: 1rem;">Collections</h4>
-          <ul class="footer-links-list" style="display: flex; flex-direction: column; gap: 0.65rem;">
-            <li><a href="#collections/rings" style="color: rgba(250, 247, 242, 0.75);">Rings</a></li>
-            <li><a href="#collections/earrings" style="color: rgba(250, 247, 242, 0.75);">Earrings</a></li>
-            <li><a href="#collections/necklaces" style="color: rgba(250, 247, 242, 0.75);">Necklaces</a></li>
-            <li><a href="#collections/bracelets" style="color: rgba(250, 247, 242, 0.75);">Bracelets</a></li>
-            <li><a href="#collections/brooches" style="color: rgba(250, 247, 242, 0.75);">Brooches</a></li>
-            <li><a href="#collections/all" style="color: var(--color-muted-gold); font-weight: 600;">View All Jewellery (50)</a></li>
+          <ul class="footer-links-list" data-store-nav style="display: flex; flex-direction: column; gap: 0.65rem;">
+            <li><a href="/silver-jewellery/rings/" style="color: rgba(250, 247, 242, 0.75);">Rings</a></li>
+            <li><a href="/silver-jewellery/necklaces/" style="color: rgba(250, 247, 242, 0.75);">Necklaces &amp; Pendants</a></li>
+            <li><a href="/silver-jewellery/earrings/" style="color: rgba(250, 247, 242, 0.75);">Earrings</a></li>
+            <li><a href="/silver-jewellery/bracelets/" style="color: rgba(250, 247, 242, 0.75);">Bracelets</a></li>
+            <li><a href="/silver-jewellery/brooches/" style="color: rgba(250, 247, 242, 0.75);">Men's Jewellery</a></li>
+            <li class="store-silver-only"><a href="/silver-jewellery/?finish=gold-plated" style="color: rgba(250, 247, 242, 0.75);">Gold Plated</a></li>
+            <li><a href="/silver-jewellery/" style="color: var(--color-muted-gold); font-weight: 600;">View All Jewellery</a></li>
           </ul>
         </div>
 
@@ -888,7 +886,7 @@
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/motion-engine.js?v=20261201_hero1" defer></script>
-  <script src="/app.js?v=20261204_mandala" defer></script>
+  <script src="/app.js?v=20261204_noplated" defer></script>
   <script src="/visual-editor.js?v=20261123_hero_mobile_v34" defer></script>
 
   <!-- ==================== APPOINTMENT BOOKING MODAL (JAIPUR JEWELS) ==================== -->

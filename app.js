@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261204_mandala';
+    const cacheBust = 'v=20261204_noplated';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -195,11 +195,14 @@
     if (!appView) return;
 
     const storeRoute = storeFromRoute(route);
+    const prevRoute = state.prevRoute; state.prevRoute = route;
     if (route === 'home' || route === '') {
       renderStoreHome(appView);
     } else if (storeRoute) {
       // ?finish= and ?price= (menu links) pre-select a filter; the old /gold-plated-jewellery/ address opens Silver with Gold-plated selected
       const q = new URLSearchParams(location.search);
+      // Arriving at the Gold landing page from elsewhere without a filter link shows the Gold home, not an old filtered list
+      if (storeRoute.store.finish === 'gold' && !storeRoute.cat && !q.toString() && prevRoute !== route) state.storeFilters = { finish: '', price: '', stone: '', tag: '', sort: 'featured' };
       const qFinish = q.get('finish') || (/^\/?gold-plated-jewellery/.test(route) ? 'gold-plated' : null);
       if (qFinish !== null && storeRoute.store.finish === 'silver') state.storeFilters.finish = qFinish;
       if (q.get('price') !== null) state.storeFilters.price = q.get('price');
@@ -897,7 +900,7 @@
   const PRICES = [['under-15000', 'Under ₹15,000', 0, 15000], ['15000-25000', '₹15,000 – ₹25,000', 15000, 25000], ['25000-50000', '₹25,000 – ₹50,000', 25000, 50000], ['over-50000', '₹50,000+', 50000, Infinity]];
 
   function renderStorePage(container, store, catId) {
-    if (store.finish === 'gold' && !catId) { renderStoreHome(container, store); return; }
+    if (store.finish === 'gold' && !catId && !['price', 'stone', 'tag'].some((k) => state.storeFilters[k])) { renderStoreHome(container, store); return; } // a filter link (Shop by Colour) lists the pieces instead
     const f = state.storeFilters;
     const cats = state.stores.categories;
     const all = storeItems(store);
@@ -953,12 +956,20 @@
       </section>`}
       <div class="container">
         ${catRail(circlesHtml(all, base, catId), store.name + ' categories', 'store-circles')}
-        ${intro ? `<div class="store-intro">${intro.split(/\n\n+/).map((para) => `<p>${escHtml(para)}</p>`).join('')}</div>` : ''}
+        ${intro ? (() => {
+          // A short lead, three quick facts and the rest folded under "Read more": shoppers scan, they do not read long paragraphs
+          const [lead, ...more] = intro.split(/\n\n+/);
+          const facts = store.finish === 'gold' ? ['BIS hallmarked gold', '9K, 14K, 18K and 22K'] : ['BIS 925 hallmarked', 'Anti-tarnish rhodium'];
+          const about = escHtml(cat ? cat.name : store.name);
+          return `<section class="store-intro" aria-label="About ${about}"><p class="store-intro-eyebrow">About ${about}</p><p class="store-intro-lead">${escHtml(lead)}</p>
+            <ul class="store-intro-facts">${facts.map((f) => `<li>${f}</li>`).join('')}</ul>
+            ${more.length ? `<details class="store-intro-more"><summary>Read more</summary>${more.map((para) => `<p>${escHtml(para)}</p>`).join('')}</details>` : ''}</section>`;
+        })() : ''}
         ${!cat ? [['Bestsellers', all.filter((p) => p.badge === 'Bestseller')], ['New arrivals', all.filter((p) => p.isNew && p.badge !== 'Bestseller')]]
           .filter(([, list]) => list.length).map(([h, list]) => `<section class="store-row" aria-label="${h}"><h2 class="store-row-title">${h}</h2><div class="products-grid">${list.slice(0, 4).map(renderProductCard).join('')}</div></section>`).join('') : ''}
         <div class="collection-main-layout">`;
     // The same filters render in the desktop sidebar and the mobile "Filters" panel
-    const filtersHtml = `${store.finish === 'silver' ? `
+    const filtersHtml = `${store.finish === 'silver' && inCat.some(isGoldPlated) ? `
             <div class="filter-group"><div class="filter-group-title">Finish</div><div class="filter-pills-row">
               ${pill(!f.finish, 'All finishes', set('finish', ''))}${(state.stores.finishes || []).map((x) => pill(f.finish === x.id, `${x.name} (${inCat.filter(FINISHES[x.id] || (() => false)).length})`, set('finish', x.id))).join('')}</div></div>` : ''}
             <div class="filter-group"><div class="filter-group-title">Price</div><div class="filter-pills-row">
@@ -1136,7 +1147,7 @@
 
         ${fresh.length ? `<section class="container lx-section" aria-label="New arrivals">${head('Just in', 'New arrivals', base + '?sort=new')}${rail(fresh, 'new arrivals')}</section>` : ''}
 
-        ${rhodium.length || plated.length ? `<section class="container lx-section" aria-label="Shop by finish">
+        ${store.finish === 'silver' && plated.length ? `<section class="container lx-section" aria-label="Shop by finish">
           ${head('Shop by finish', 'Two finishes, one silver')}
           <div class="lx-split">
             ${[['rhodium', 'Silver (rhodium)', 'A bright white finish that helps slow tarnish.', rhodium], ['gold-plated', 'Gold-plated silver', 'The warmth of gold on a hallmarked silver core.', plated]].filter((x) => x[3].length).map(([id, name, text, list]) => `
@@ -1280,7 +1291,7 @@
       if (['gold', 'gold-category'].includes(collectionId)) {
         filtered = filtered.filter(p => (p.materials && p.materials.includes('gold')) || p.primaryMaterial === 'gold' || p.isGold || (p.metal && p.metal.toLowerCase().includes('gold')));
         title = "Gold Jewellery Collection";
-        subtitle = "18K Champagne Gold & Royal Vermeil Finishes • Ancestral Grandeur (17 Pieces)";
+        subtitle = "Solid gold jewellery in 9K, 14K, 18K and 22K";
         heroImg = "images/user_floral_diamond_earrings.jpg";
       } else if (['silver', 'silver-category'].includes(collectionId)) {
         filtered = filtered.filter(p => (p.materials && p.materials.includes('silver')) || p.primaryMaterial === 'silver' || (p.metal && p.metal.toLowerCase().includes('silver')));
@@ -1387,7 +1398,6 @@
               <div class="filter-pills-row">
                 <button class="filter-pill ${collectionId === 'silver-category' || collectionId === 'gold-category' || collectionId === 'diamond-category' ? '' : (collectionId === 'all' || !collectionId) ? 'active' : ''}" onclick="window.HJ.navigate('collections/all')">All Materials</button>
                 <button class="filter-pill ${collectionId === 'silver-category' ? 'active' : ''}" onclick="window.HJ.navigate('collections/silver-category')">Silver Jewellery</button>
-                <button class="filter-pill ${collectionId === 'gold-category' ? 'active' : ''}" onclick="window.HJ.navigate('collections/gold-category')">Gold-Plated Silver</button>
                 <button class="filter-pill ${collectionId === 'diamond-category' ? 'active' : ''}" onclick="window.HJ.navigate('collections/diamond-category')">Diamond Jewellery</button>
               </div>
             </div>
@@ -1412,7 +1422,6 @@
               <div class="filter-pills-row">
                 <button class="filter-pill ${state.activeFilters.metal === '' ? 'active' : ''}" onclick="window.HJ.toggleMetalFilter('', false)">All</button>
                 <button class="filter-pill ${state.activeFilters.metal === 'Rhodium' ? 'active' : ''}" onclick="window.HJ.toggleMetalFilter('Rhodium', true)">Pure Silver</button>
-                <button class="filter-pill ${state.activeFilters.metal === 'Gold' ? 'active' : ''}" onclick="window.HJ.toggleMetalFilter('Gold', true)">18K Gold Finish</button>
                 <button class="filter-pill ${state.activeFilters.metal === 'Rose' ? 'active' : ''}" onclick="window.HJ.toggleMetalFilter('Rose', true)">Rose Gold</button>
               </div>
             </div>
@@ -2134,9 +2143,9 @@
             <!-- Gold -->
             <div class="pepite-story-card about-story-reveal" style="border: 1px solid rgba(184,151,88,0.15);">
               <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(184,151,88,0.12); border: 1px solid var(--color-muted-gold-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--color-muted-gold); font-size: 1.5rem;">Au</div>
-              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Gold-Plated Silver</h3>
-              <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">18K gold finish over BIS 925 sterling silver. Warm, polished and easy to layer, made to be worn every day.</p>
-              <a href="/silver-jewellery/?finish=gold-plated" class="btn-gold" style="padding: 0.65rem 1.4rem; font-size: 0.75rem;">Explore Gold-Plated Silver ↗</a>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Solid Gold</h3>
+<p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">Solid gold jewellery in 9K, 14K, 18K and 22K, BIS hallmarked, in yellow, rose, white and dual-tone gold.</p>
+              <a href="/gold-jewellery/" class="btn-gold" style="padding: 0.65rem 1.4rem; font-size: 0.75rem;">Explore Gold Jewellery ↗</a>
             </div>
 
             <!-- Diamond -->
@@ -2180,7 +2189,7 @@
               <div class="pepite-number-badge">03</div>
               <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Care That Lasts</h3>
               <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75;">
-                Rhodium and 18K gold finishes protect the shine, and we help with cleaning and refinishing so your jewellery stays beautiful for longer.
+                Anti-tarnish rhodium protects the shine, and we help with cleaning and refinishing so your jewellery stays beautiful for longer.
               </p>
             </div>
           </div>
@@ -2348,7 +2357,7 @@
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
             <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">1. Hallmarking & Material Authenticity</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              Every creation sold under the House of Jewelux mark is manufactured in verified solid 925 sterling silver or 18K solid vermeil, stamped with the Bureau of Indian Standards (BIS) hallmark. Diamond jewelry features certified lab-grown moissanites or certified diamonds with disclosed origins.
+              Every creation sold under the House of Jewelux mark is manufactured in verified solid 925 sterling silver or solid gold, stamped with the Bureau of Indian Standards (BIS) hallmark. Diamond jewelry features certified lab-grown moissanites or certified diamonds with disclosed origins.
             </p>
           </div>
           <div class="pepite-story-card">
@@ -2390,9 +2399,9 @@
           </div>
 
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">2. 18K Micron Gold Vermeil Preservation</h3>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">2. Everyday Care</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">
-              Our micron gold vermeil utilizes a thick 2.5-micron layer of real 18K gold over solid sterling silver.
+              A few simple habits keep silver and gold looking their best for years.
             </p>
             <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8;">
               <li>Apply perfumes, body lotions, hairsprays, and cosmetics <em>before</em> putting on your jewellery.</li>
@@ -2917,7 +2926,7 @@
     ['The Spark', 'Every gold piece begins with a feeling: a leaf, an arch, a story from Indian mythology, or simply the way light falls on metal.'],
     ['The Sketch', 'We draw by hand until the lines feel effortless, balancing weight, proportion and detail for a modern silhouette.'],
     ['The Digital Model', 'The sketch becomes a precise 3D model and wax print, so the finished piece sits comfortably and wears beautifully.'],
-    ['Choosing the Gold', 'We choose the gold purity and colour for each design, along with stones selected for clarity and lasting brilliance.'],
+    ['Choosing the Gold', 'We choose the gold purity, 9K, 14K, 18K or 22K, and the colour for each design, along with stones selected for clarity and lasting brilliance.'],
     ['Preparing the Metal', 'Gold is alloyed to its exact purity, melted and readied for casting and shaping.'],
     ['Giving It Form', 'Casting, hammering and hand fabrication bring out the final form, with clean, confident lines.'],
     ['Setting the Stones', 'Each stone is graded and set by hand under magnification, held securely in bezel, prong or pavé.'],
@@ -2988,7 +2997,7 @@
             <div style="position: absolute; bottom: 2.5rem; left: 2.5rem; right: 2.5rem; color: #FFFFFF; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
               <div>
                 <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-gold); font-weight: 700;">Inside Our Studio</span>
-                <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin: 0.35rem 0;">Handcrafted in Jaipur</h3>
+                <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin: 0.35rem 0;">Shaped by Hand</h3>
                 <p style="font-size: 0.88rem; color: #E8E2D8; max-width: 600px;">Skilled jewellers shaping, setting and polishing solid 925 sterling silver by hand.</p>
               </div>
               <a href="javascript:void(0)" onclick="window.HJ.openAppointmentModal()" class="btn-gold" style="padding: 0.75rem 1.75rem; font-size: 0.78rem;">Book a Consultation ↗</a>
@@ -3046,7 +3055,7 @@
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">08</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Polishing & Finishing</h4>
-              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Hand polishing and a rhodium or 18K gold finish for a bright shine that resists tarnish.</p>
+              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Hand polishing and an anti-tarnish rhodium finish for a bright shine that resists tarnish.</p>
             </div>
 
             <div class="craft-step-card about-story-reveal">

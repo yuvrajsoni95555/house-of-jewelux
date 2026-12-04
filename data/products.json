@@ -41,7 +41,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -58,10 +58,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -131,7 +127,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -148,10 +144,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -218,7 +210,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -235,10 +227,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -271,7 +259,7 @@
     "handle": "the-royal-marquise-diamond-pavilion-ring-hj-rng-004",
     "name": "The Royal Marquise Diamond Pavilion Ring",
     "category": "rings",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 48430,
     "compareAtPrice": 65399,
     "discountPercent": 26,
@@ -287,16 +275,16 @@
       "images/authentic_diamond_ring_macro.webp",
       "images/authentic_chelsea_ring.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "2.2ct Marquise Cut Lab Diamond",
-    "purity": "18K Gold Plated 925 Hallmarked",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Marquise Modified Brilliant",
     "clarity": "VVS1 D-Color",
     "dimensions": "12x6mm Center Stone",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
-    "description": "An elongated marquise silhouette that flatters the finger with graceful symmetry, finished in warm warm antique champagne gold.",
+    "description": "An elongated marquise silhouette that flatters the finger with graceful symmetry, finished in bright rhodium silver.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": true,
     "stockStatus": "In Stock",
     "sku": "HJ-RNG-004",
@@ -308,7 +296,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -325,17 +313,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-RNG-004 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond"
     ],
     "primaryMaterial": "diamond",
@@ -396,7 +379,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -413,10 +396,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -484,7 +463,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -501,10 +480,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -571,7 +546,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -588,10 +563,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -641,16 +612,16 @@
       "images/authentic_diamond_ring_macro.webp",
       "images/authentic_chelsea_ring.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "1.8ct Pear Cut Lab Diamond",
     "purity": "925 Hallmarked",
     "cut": "Pear Modified Brilliant",
     "clarity": "VVS1",
     "dimensions": "9x6mm Pear Stone",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
-    "description": "Sensuous teardrop shape capturing feminine grace, set on a whispered knife-edge shank finished in romantic rose gold.",
+    "description": "Sensuous teardrop shape capturing feminine grace, set on a whispered knife-edge shank finished in bright rhodium silver.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": true,
     "stockStatus": "In Stock",
     "sku": "HJ-RNG-008",
@@ -662,7 +633,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -679,17 +650,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-RNG-008 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond"
     ],
     "primaryMaterial": "diamond",
@@ -750,7 +716,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -767,10 +733,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -840,7 +802,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -857,10 +819,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -927,7 +885,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -944,10 +902,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -993,7 +947,7 @@
       "images/authentic_earrings_stone.webp",
       "images/authentic_earrings_macro.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Dual-Row Micro-Pavé Diamonds",
     "purity": "925 Hallmarked",
     "cut": "Round Brilliant",
@@ -1002,7 +956,7 @@
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
     "description": "Ergonomic click-latch closure huggies sculpted for daily wear. Seamless comfort whether seated in boardrooms or dining in Venice.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": false,
     "stockStatus": "In Stock",
     "sku": "HJ-EAR-002",
@@ -1014,7 +968,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1031,17 +985,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-EAR-002 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond"
     ],
     "primaryMaterial": "diamond",
@@ -1100,7 +1049,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1117,10 +1066,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -1150,7 +1095,7 @@
     "handle": "the-royal-colombian-emerald-halo-studs-hj-ear-004",
     "name": "The Royal Colombian Emerald Halo Studs",
     "category": "earrings",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 31730,
     "compareAtPrice": 42799,
     "discountPercent": 26,
@@ -1165,16 +1110,16 @@
       "images/authentic_earrings_huggie.webp",
       "images/authentic_earrings_stone.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Lab-Grown Colombian Emeralds with Diamond Halos",
-    "purity": "18K Gold over 925 Silver",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Octagonal Step Cut",
     "clarity": "VVS Vivid Green",
     "dimensions": "8x6mm Emerald Center",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
     "description": "Vivid deep verdant emeralds encircled by sixteen micro-pavé halos. An opulent tribute to classic royal European dynasty jewels.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": false,
     "stockStatus": "In Stock",
     "sku": "HJ-EAR-004",
@@ -1186,7 +1131,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1203,17 +1148,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-EAR-004 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond",
       "gemstone"
     ],
@@ -1275,7 +1215,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1292,10 +1232,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -1364,7 +1300,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1381,10 +1317,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -1414,7 +1346,7 @@
     "handle": "the-bellini-south-sea-pearl-drops-hj-ear-007",
     "name": "The Bellini South Sea Pearl Drops",
     "category": "earrings",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 22963,
     "compareAtPrice": 30999,
     "discountPercent": 26,
@@ -1429,16 +1361,16 @@
       "images/authentic_earrings_macro.webp",
       "images/authentic_earrings_huggie.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "11mm Luminous South Sea Pearl Drops",
-    "purity": "18K Gold Plated 925",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Natural Spheroid Pearl",
     "clarity": "AAA High Luster",
     "dimensions": "11mm Pearl • 28mm Full Drop",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
-    "description": "Silken, unblemished luster pearls suspended below champagne gold diamond-set ribbons. Soft, warm vanilla luminescence.",
+    "description": "Silken, unblemished luster pearls suspended below bright rhodium silver diamond-set ribbons. Soft, warm vanilla luminescence.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": true,
     "stockStatus": "In Stock",
     "sku": "HJ-EAR-007",
@@ -1450,7 +1382,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1467,17 +1399,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-EAR-007 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond",
       "gemstone"
     ],
@@ -1537,7 +1464,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1554,10 +1481,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -1622,7 +1545,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1639,10 +1562,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -1686,16 +1605,16 @@
       "images/authentic_earrings_stone.webp",
       "images/authentic_earrings_macro.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Uncut Polki Moissanites & Seed Pearls",
-    "purity": "925 Core with 22K Gold Finish",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Traditional Polki Flat Slice",
     "clarity": "Authentic Antique Cut",
     "dimensions": "42mm Bell Drop",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
     "description": "Reinvented temple bell jhumkas with suspended pearl fringe, echoing centuries of divine Indian wedding celebrations.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": true,
     "stockStatus": "In Stock",
     "sku": "HJ-EAR-010",
@@ -1707,7 +1626,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1724,17 +1643,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-EAR-010 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond",
       "gemstone"
     ],
@@ -1797,7 +1711,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1814,10 +1728,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -1880,7 +1790,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1897,10 +1807,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -1929,7 +1835,7 @@
     "handle": "the-royal-baguette-bar-link-bracelet-hj-brc-003",
     "name": "The Royal Baguette Bar Link Bracelet",
     "category": "bracelets",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 28390,
     "compareAtPrice": 38299,
     "discountPercent": 26,
@@ -1942,16 +1848,16 @@
     "gallery": [
       "images/authentic_bracelet_bangles.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Alternating Channel Baguette Diamonds",
-    "purity": "18K Gold Plated 925",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Precision Step-Cut Baguettes",
     "clarity": "VVS1",
     "dimensions": "7.2 inches • 3.8mm Width",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
-    "description": "Architectural link bars inset with channel-set baguette stones. Warm warm antique champagne gold finish reflects opulent evening grandeur.",
+    "description": "Architectural link bars inset with channel-set baguette stones. Warm bright rhodium silver finish reflects opulent evening grandeur.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": false,
     "stockStatus": "In Stock",
     "sku": "HJ-BRC-003",
@@ -1963,7 +1869,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -1980,20 +1886,15 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-BRC-003 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond"
     ],
-    "primaryMaterial": "gold",
+    "primaryMaterial": "silver",
     "collections": [
       "architectural-jewellery",
       "contemporary-jewellery",
@@ -2048,7 +1949,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2065,10 +1966,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -2131,7 +2028,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2148,10 +2045,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -2181,7 +2074,7 @@
     "handle": "the-intricate-mesh-ribbon-silver-bracelet-hj-brc-006",
     "name": "The Intricate Mesh Ribbon Silver Bracelet",
     "category": "bracelets",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 24633,
     "compareAtPrice": 33299,
     "discountPercent": 26,
@@ -2194,16 +2087,16 @@
     "gallery": [
       "images/authentic_bracelet_bangles.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Pavé Diamond Bar Centerpiece",
-    "purity": "18K Vermeil Stamped 925",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Pavé Setting",
     "clarity": "VVS1",
     "dimensions": "8mm Flexible Mesh Band",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
     "description": "Woven with the fluidity of silken fabric, this Milanese mesh band contours smoothly to the wrist with an opulent magnetic buckle.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": true,
     "stockStatus": "In Stock",
     "sku": "HJ-BRC-006",
@@ -2215,7 +2108,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2232,17 +2125,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-BRC-006 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond"
     ],
     "primaryMaterial": "diamond",
@@ -2301,7 +2189,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2318,10 +2206,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -2386,7 +2270,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2403,10 +2287,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -2472,7 +2352,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2489,10 +2369,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -2557,7 +2433,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2574,10 +2450,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -2643,7 +2515,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2660,10 +2532,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -2695,7 +2563,7 @@
     "handle": "the-empress-emerald-diamond-regal-choker-hj-nck-002",
     "name": "The Empress Emerald & Diamond Regal Choker",
     "category": "necklaces",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 104375,
     "compareAtPrice": 140899,
     "discountPercent": 26,
@@ -2710,16 +2578,16 @@
       "images/authentic_necklace_hero.webp",
       "images/authentic_temple_heritage.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "18.5 carats Certified Colombian Emeralds & D-Flawless Moissanite",
-    "purity": "18K Gold Vermeil Stamped",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Step Cut Octagonal & Marquis",
     "clarity": "VVS Royal Green",
     "dimensions": "15.5 inch Articulated Choker",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
     "description": "Our atelier masterpiece. Cascading vibrant verdant emeralds accented by pear-cut lab diamonds. Delivered in handcrafted velvet archival trunk.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": false,
     "stockStatus": "In Stock",
     "sku": "HJ-NCK-002",
@@ -2731,7 +2599,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2748,17 +2616,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-NCK-002 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond",
       "gemstone"
     ],
@@ -2824,7 +2687,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2841,10 +2704,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -2888,16 +2747,16 @@
       "images/authentic_temple_heritage.webp",
       "images/authentic_necklace_hero.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Uncut Polki Moissanites & Basra Pearl Cluster",
-    "purity": "22K Gold Finish on 925 Silver",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Polki Flat Cut",
     "clarity": "Authentic Heritage Finish",
     "dimensions": "32mm Hand-Chased Locket Pendant",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
-    "description": "Hand-engraved sacred floral mandala locket opening to hold personal memories or vows, suspended from a hand-twisted gold rope chain.",
+    "description": "Hand-engraved sacred floral mandala locket opening to hold personal memories or vows, suspended from a hand-twisted silver rope chain.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": true,
     "stockStatus": "In Stock",
     "sku": "HJ-NCK-004",
@@ -2909,7 +2768,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -2926,17 +2785,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Physical Client Reference - Zero AI Imagery",
     "imageVerification": "Client-Supplied Verified Reference Photography (Lord Venkateswara Sacred Nakshi Pendant Spec HJ-NCK-004)",
     "materials": [
       "silver",
-      "gold",
       "diamond",
       "gemstone"
     ],
@@ -2998,7 +2852,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3015,10 +2869,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -3083,7 +2933,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3100,10 +2950,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -3170,7 +3016,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3187,10 +3033,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -3220,7 +3062,7 @@
     "handle": "the-royal-sapphire-halo-duchess-necklace-hj-nck-008",
     "name": "The Royal Sapphire Halo Duchess Necklace",
     "category": "necklaces",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 32983,
     "compareAtPrice": 44499,
     "discountPercent": 26,
@@ -3235,7 +3077,7 @@
       "images/authentic_necklace_hero.webp",
       "images/authentic_temple_heritage.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "3.5ct Royal Ceylon Blue Sapphire with Halo",
     "purity": "925 Core 18K White Finish",
     "cut": "Oval Brilliant Facet",
@@ -3244,7 +3086,7 @@
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
     "description": "Velvety midnight blue sapphire radiating regal poise, encircled by a scintillation halo of micropavé diamonds.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": false,
     "stockStatus": "In Stock",
     "sku": "HJ-NCK-008",
@@ -3256,7 +3098,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3273,17 +3115,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-NCK-008 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond",
       "gemstone"
     ],
@@ -3343,7 +3180,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3360,10 +3197,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -3394,9 +3227,9 @@
   {
     "id": "HJ-NCK-010",
     "handle": "the-florence-baroque-pearl-gold-link-collar-hj-nck-010",
-    "name": "The Florence Baroque Pearl & Gold Link Collar",
+    "name": "The Florence Baroque Pearl & Silver Link Collar",
     "category": "necklaces",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 26720,
     "compareAtPrice": 36099,
     "discountPercent": 26,
@@ -3411,16 +3244,16 @@
       "images/authentic_necklace_hero.webp",
       "images/authentic_temple_heritage.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Sculptural Freshwater Baroque Pearl Centerpiece",
-    "purity": "18K Vermeil over 925 Silver",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Organic Baroque Pearl & Pavé Ring",
     "clarity": "Luminous Mirror Orient",
     "dimensions": "16 inch Paperclip Links • 22mm Pearl",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
-    "description": "Each organic baroque pearl is unique, hung from hand-assembled paperclip oval links finished in champagne gold.",
+    "description": "Each organic baroque pearl is unique, hung from hand-assembled paperclip oval links finished in bright rhodium silver.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": true,
     "stockStatus": "In Stock",
     "sku": "HJ-NCK-010",
@@ -3432,7 +3265,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3449,17 +3282,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-NCK-010 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "gemstone"
     ],
     "primaryMaterial": "gemstone",
@@ -3519,7 +3347,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3536,10 +3364,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Physical Client Reference - Zero AI Imagery",
@@ -3575,7 +3399,7 @@
     "handle": "the-royal-fleur-diamond-lapel-pin-hj-bro-002",
     "name": "The Royal Fleur Diamond Lapel Pin",
     "category": "brooches",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 17535,
     "compareAtPrice": 23699,
     "discountPercent": 26,
@@ -3590,16 +3414,16 @@
       "images/authentic_brooch_flower.webp",
       "images/authentic_atelier_craft.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Pavé Diamond Petals with Dewdrop Moissanite",
-    "purity": "18K Vermeil over 925",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Round Brilliant Pavé",
     "clarity": "VVS1",
     "dimensions": "32mm Height",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
-    "description": "The regal heraldic fleur-de-lis of Florence sculpted in warm champagne gold, encrusted with brilliant pavé diamonds.",
+    "description": "The regal heraldic fleur-de-lis of Florence sculpted in bright rhodium silver, encrusted with brilliant pavé diamonds.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": false,
     "stockStatus": "In Stock",
     "sku": "HJ-BRO-002",
@@ -3611,7 +3435,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3628,20 +3452,15 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-BRO-002 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond"
     ],
-    "primaryMaterial": "gold",
+    "primaryMaterial": "silver",
     "collections": [
       "architectural-jewellery",
       "bridal-jewellery",
@@ -3700,7 +3519,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3717,10 +3536,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -3765,16 +3580,16 @@
       "images/user_ganesha_leaf_brooch.webp",
       "images/user_elephant_brooch.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Central Colombian Emerald with Blue Sapphire Eye",
-    "purity": "925 Silver Core 22K Gold Finish",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Cabochon Emerald & Brilliant Pavé",
     "clarity": "Deep Vivid Hue",
     "dimensions": "55mm Length",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
     "description": "Capturing the sacred national emblem of India. Detailed filigree feathers bloom outward from a vivid royal green emerald center.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": false,
     "stockStatus": "In Stock",
     "sku": "HJ-BRO-004",
@@ -3786,7 +3601,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3803,17 +3618,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Physical Client Reference - Zero AI Imagery",
     "imageVerification": "Client-Supplied Verified Reference Photography (Diamond Jaguars on Octagonal Emerald Spec HJ-BRO-004)",
     "materials": [
       "silver",
-      "gold",
       "gemstone"
     ],
     "primaryMaterial": "gemstone",
@@ -3877,7 +3687,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3894,10 +3704,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -3961,7 +3767,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -3978,10 +3784,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -4014,9 +3816,9 @@
   {
     "id": "HJ-BRO-007",
     "handle": "the-golden-palm-leaf-statement-pin-hj-bro-007",
-    "name": "The Golden Palm Leaf Statement Pin",
+    "name": "The Palm Leaf Statement Pin",
     "category": "brooches",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 19205,
     "compareAtPrice": 25899,
     "discountPercent": 26,
@@ -4030,16 +3832,16 @@
       "images/user_elephant_brooch.webp",
       "images/user_ganesha_leaf_brooch.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Micro-Pavé Vein Accents",
-    "purity": "18K Gold Finish 925",
+    "purity": "Stamped 925 Hallmarked",
     "cut": "Micro Round Brilliant",
     "clarity": "VVS1",
     "dimensions": "50mm Linear Frond",
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
     "description": "Organic palm frond with hand-hammered texture along each leaf, bisected by a brilliant row of micro-pavé diamonds.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": false,
     "stockStatus": "In Stock",
     "sku": "HJ-BRO-007",
@@ -4051,7 +3853,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -4068,20 +3870,15 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Physical Client Reference - Zero AI Imagery",
     "imageVerification": "Client-Supplied Verified Reference Photography (Royal Elephant Polki & Emerald Brooch Spec HJ-BRO-007)",
     "materials": [
       "silver",
-      "gold",
       "diamond"
     ],
-    "primaryMaterial": "gold",
+    "primaryMaterial": "silver",
     "collections": [
       "floral-botanical",
       "nature-inspired",
@@ -4136,7 +3933,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -4153,10 +3950,6 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
@@ -4200,7 +3993,7 @@
       "images/user_swan_diamond_brooch.webp",
       "images/user_falcon_brooch_white.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Natural Teardrop Pearl Body & Pavé Wings",
     "purity": "925 Core 18K Finish",
     "cut": "Natural Organic Pearl & Pavé",
@@ -4209,7 +4002,7 @@
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
     "description": "Opulent monarch wings carved with micro-pavé veins framing an incandescent genuine natural pearl thorax.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": true,
     "stockStatus": "In Stock",
     "sku": "HJ-BRO-009",
@@ -4221,7 +4014,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -4238,17 +4031,12 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Physical Client Reference - Zero AI Imagery",
     "imageVerification": "Client-Supplied Verified Reference Photography (Dual Swan Diamond & Morganite Brooch Spec HJ-BRO-009)",
     "materials": [
       "silver",
-      "gold",
       "diamond",
       "gemstone"
     ],
@@ -4275,9 +4063,9 @@
   {
     "id": "HJ-BRO-010",
     "handle": "the-minimalist-architectural-gold-quill-pin-hj-bro-010",
-    "name": "The Minimalist Architectural Gold Quill Pin",
+    "name": "The Minimalist Architectural Quill Pin",
     "category": "brooches",
-    "collection": "gold-vault",
+    "collection": "silver-edit",
     "price": 14613,
     "compareAtPrice": 19699,
     "discountPercent": 26,
@@ -4292,7 +4080,7 @@
       "images/authentic_brooch_flower.webp",
       "images/authentic_atelier_craft.webp"
     ],
-    "metal": "BIS Hallmarked 925 Sterling Silver (Micron Gold Plated)",
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
     "stone": "Solitaire Diamond Nib Point",
     "purity": "Solid 925 Core",
     "cut": "Round Brilliant",
@@ -4301,7 +4089,7 @@
     "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
     "description": "Sleek Didone feather quill celebrating literature and diplomacy. Designed with an ultra-fine safety pin mechanism for fine fabrics.",
     "isSilver": true,
-    "isGold": true,
+    "isGold": false,
     "isNew": true,
     "stockStatus": "In Stock",
     "sku": "HJ-BRO-010",
@@ -4313,7 +4101,7 @@
       },
       {
         "label": "Plating",
-        "value": "Liquid Rhodium & 18K Micron Gold"
+        "value": "Anti-Tarnish Rhodium"
       },
       {
         "label": "Hallmark",
@@ -4330,20 +4118,15 @@
       {
         "label": "Water Resistance",
         "value": "Water-Safe & Anti-Tarnish Coating"
-      },
-      {
-        "label": "Origin",
-        "value": "Designed & Handcrafted in Jaipur, India"
       }
     ],
     "imageStatus": "Verified Authentic Photography",
     "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-BRO-010 - Zero AI Imagery",
     "materials": [
       "silver",
-      "gold",
       "diamond"
     ],
-    "primaryMaterial": "gold",
+    "primaryMaterial": "silver",
     "collections": [
       "animal-wildlife",
       "architectural-jewellery",
@@ -4360,5 +4143,272 @@
       "Silver-tone flower brooch with grey petals edged in clear stones",
       "Bracelet of linked clear stones on a black background"
     ]
+  },
+  {
+    "id": "HJ-GLD-001",
+    "handle": "the-aurora-18k-gold-solitaire-ring-hj-gld-001",
+    "name": "The Aurora 18K Gold Solitaire Ring",
+    "category": "rings",
+    "collection": "gold-edit",
+    "price": 48500,
+    "compareAtPrice": 48500,
+    "discountPercent": 0,
+    "badge": "New Arrival",
+    "tag": "Solid Gold",
+    "image": "images/authentic_rings_couple_hands.webp",
+    "hoverImage": "images/authentic_diamond_ring_macro.webp",
+    "gallery": [
+      "images/authentic_rings_couple_hands.webp",
+      "images/authentic_diamond_ring_macro.webp"
+    ],
+    "imageAlt": "Gold ring worn on joined hands",
+    "hoverImageAlt": "Gold ring worn on joined hands",
+    "metal": "BIS Hallmarked 18K Solid Yellow Gold",
+    "stone": "Lab-Grown Diamond Solitaire",
+    "purity": "18K Hallmarked",
+    "weight": "2.8g",
+    "description": "A single lab-grown diamond held in a slim four-prong crown on a polished 18K yellow gold band. Light enough for every day, special enough for a proposal.",
+    "isSilver": false,
+    "isGold": true,
+    "isNew": true,
+    "stockStatus": "Made to Order",
+    "sku": "HJ-GLD-001",
+    "specifications": [
+      {
+        "label": "Metal",
+        "value": "18K Solid Yellow Gold"
+      },
+      {
+        "label": "Hallmark",
+        "value": "BIS Hallmarked (HUID)"
+      },
+      {
+        "label": "Stone Type",
+        "value": "Lab-Grown Diamond Solitaire"
+      }
+    ],
+    "materials": [
+      "gold"
+    ],
+    "primaryMaterial": "gold",
+    "collections": [
+      "yellow-gold",
+      "everyday-luxury",
+      "bridal-jewellery"
+    ],
+    "productType": "rings"
+  },
+  {
+    "id": "HJ-GLD-002",
+    "handle": "the-nakshi-temple-22k-gold-pendant-hj-gld-002",
+    "name": "The Nakshi Temple 22K Gold Pendant",
+    "category": "necklaces",
+    "collection": "gold-edit",
+    "price": 86500,
+    "compareAtPrice": 86500,
+    "discountPercent": 0,
+    "badge": "New Arrival",
+    "tag": "Solid Gold",
+    "image": "images/user_royal_nakshi_necklace.webp",
+    "hoverImage": "images/user_balaji_temple_pendant.webp",
+    "gallery": [
+      "images/user_royal_nakshi_necklace.webp",
+      "images/user_balaji_temple_pendant.webp"
+    ],
+    "imageAlt": "Gold nakshi temple necklace",
+    "hoverImageAlt": "Gold nakshi temple necklace",
+    "metal": "BIS Hallmarked 22K Solid Yellow Gold",
+    "stone": "Hand-engraved nakshi work, no stones",
+    "purity": "22K Hallmarked",
+    "weight": "7.4g",
+    "description": "A temple-style pendant with hand-chased nakshi detailing, finished in warm 22K yellow gold on a fine cable chain.",
+    "isSilver": false,
+    "isGold": true,
+    "isNew": true,
+    "stockStatus": "Made to Order",
+    "sku": "HJ-GLD-002",
+    "specifications": [
+      {
+        "label": "Metal",
+        "value": "22K Solid Yellow Gold"
+      },
+      {
+        "label": "Hallmark",
+        "value": "BIS Hallmarked (HUID)"
+      },
+      {
+        "label": "Stone Type",
+        "value": "Hand-engraved nakshi work, no stones"
+      }
+    ],
+    "materials": [
+      "gold"
+    ],
+    "primaryMaterial": "gold",
+    "collections": [
+      "yellow-gold",
+      "temple-jewellery",
+      "bridal-jewellery"
+    ],
+    "productType": "necklaces"
+  },
+  {
+    "id": "HJ-GLD-003",
+    "handle": "the-luna-18k-rose-gold-hoops-hj-gld-003",
+    "name": "The Luna 18K Rose Gold Hoops",
+    "category": "earrings",
+    "collection": "gold-edit",
+    "price": 32800,
+    "compareAtPrice": 32800,
+    "discountPercent": 0,
+    "badge": "New Arrival",
+    "tag": "Solid Gold",
+    "image": "images/authentic_earrings_hoop.webp",
+    "hoverImage": "images/authentic_earrings_huggie.webp",
+    "gallery": [
+      "images/authentic_earrings_hoop.webp",
+      "images/authentic_earrings_huggie.webp"
+    ],
+    "imageAlt": "Gold hoop earrings",
+    "hoverImageAlt": "Gold hoop earrings",
+    "metal": "BIS Hallmarked 18K Solid Rose Gold",
+    "stone": "Plain polished gold",
+    "purity": "18K Hallmarked",
+    "weight": "3.2g",
+    "description": "Everyday hoops in 18K rose gold with a soft rounded profile and a secure hinged closure.",
+    "isSilver": false,
+    "isGold": true,
+    "isNew": true,
+    "stockStatus": "Made to Order",
+    "sku": "HJ-GLD-003",
+    "specifications": [
+      {
+        "label": "Metal",
+        "value": "18K Solid Rose Gold"
+      },
+      {
+        "label": "Hallmark",
+        "value": "BIS Hallmarked (HUID)"
+      },
+      {
+        "label": "Stone Type",
+        "value": "Plain polished gold"
+      }
+    ],
+    "materials": [
+      "gold"
+    ],
+    "primaryMaterial": "gold",
+    "collections": [
+      "rose-gold",
+      "everyday-luxury"
+    ],
+    "productType": "earrings"
+  },
+  {
+    "id": "HJ-GLD-004",
+    "handle": "the-riviera-18k-white-gold-tennis-bracelet-hj-gld-004",
+    "name": "The Riviera 18K White Gold Tennis Bracelet",
+    "category": "bracelets",
+    "collection": "gold-edit",
+    "price": 124000,
+    "compareAtPrice": 124000,
+    "discountPercent": 0,
+    "badge": "New Arrival",
+    "tag": "Solid Gold",
+    "image": "images/authentic_bracelet_tennis.webp",
+    "hoverImage": "images/authentic_bracelet_bangles.webp",
+    "gallery": [
+      "images/authentic_bracelet_tennis.webp",
+      "images/authentic_bracelet_bangles.webp"
+    ],
+    "imageAlt": "Gold tennis bracelet",
+    "hoverImageAlt": "Gold tennis bracelet",
+    "metal": "BIS Hallmarked 18K Solid White Gold",
+    "stone": "Lab-Grown Diamonds, 1.5ct total",
+    "purity": "18K Hallmarked",
+    "weight": "9.6g",
+    "description": "A continuous line of lab-grown diamonds set in 18K white gold, finished with a double-lock box clasp.",
+    "isSilver": false,
+    "isGold": true,
+    "isNew": true,
+    "stockStatus": "Made to Order",
+    "sku": "HJ-GLD-004",
+    "specifications": [
+      {
+        "label": "Metal",
+        "value": "18K Solid White Gold"
+      },
+      {
+        "label": "Hallmark",
+        "value": "BIS Hallmarked (HUID)"
+      },
+      {
+        "label": "Stone Type",
+        "value": "Lab-Grown Diamonds, 1.5ct total"
+      }
+    ],
+    "materials": [
+      "gold"
+    ],
+    "primaryMaterial": "gold",
+    "collections": [
+      "white-gold",
+      "fine-jewellery"
+    ],
+    "productType": "bracelets"
+  },
+  {
+    "id": "HJ-GLD-005",
+    "handle": "the-falcon-crest-22k-gold-brooch-hj-gld-005",
+    "name": "The Falcon Crest 22K Gold Brooch",
+    "category": "brooches",
+    "collection": "gold-edit",
+    "price": 68000,
+    "compareAtPrice": 68000,
+    "discountPercent": 0,
+    "badge": "New Arrival",
+    "tag": "Solid Gold",
+    "image": "images/user_falcon_brooch_royal_gold.webp",
+    "hoverImage": "images/user_falcon_brooch_emerald.webp",
+    "gallery": [
+      "images/user_falcon_brooch_royal_gold.webp",
+      "images/user_falcon_brooch_emerald.webp"
+    ],
+    "imageAlt": "Gold falcon brooch",
+    "hoverImageAlt": "Gold falcon brooch",
+    "metal": "BIS Hallmarked 22K Solid Yellow and White Gold (Dual Tone)",
+    "stone": "Emerald accents",
+    "purity": "22K Hallmarked",
+    "weight": "6.1g",
+    "description": "A falcon in flight in dual-tone 22K gold with emerald accents, made for a sherwani, bandhgala or blazer lapel.",
+    "isSilver": false,
+    "isGold": true,
+    "isNew": true,
+    "stockStatus": "Made to Order",
+    "sku": "HJ-GLD-005",
+    "specifications": [
+      {
+        "label": "Metal",
+        "value": "22K Solid Yellow and White Gold (Dual Tone)"
+      },
+      {
+        "label": "Hallmark",
+        "value": "BIS Hallmarked (HUID)"
+      },
+      {
+        "label": "Stone Type",
+        "value": "Emerald accents"
+      }
+    ],
+    "materials": [
+      "gold"
+    ],
+    "primaryMaterial": "gold",
+    "collections": [
+      "dual-tone-gold",
+      "statement-jewellery"
+    ],
+    "productType": "brooches"
   }
 ]
