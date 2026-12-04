@@ -7671,3 +7671,9 @@ body[data-store="gold"] .store-silver-only { display: none !important; }
 /* Cards in a row line their buttons up along the bottom, whatever the text length above */
 .pepite-story-card { display: flex; flex-direction: column; }
 .pepite-story-card > a:last-child, .pepite-story-card > div:last-child:has(> a:only-child) { margin-top: auto !important; align-self: flex-start; }
+/* Staggered product grids: every other column sits lower, like the gold Our Creations grid. translate keeps the grid flow and the card's own hover transform intact */
+@media (min-width: 1025px) { .products-grid > .product-card:nth-child(4n+2), .products-grid > .product-card:nth-child(4n+4) { translate: 0 2.75rem !important; } }
+@media (min-width: 769px) and (max-width: 1024px) { .products-grid > .product-card:nth-child(3n+2) { translate: 0 2.5rem !important; } }
+@media (min-width: 769px) and (max-width: 991px) { .store .products-grid > .product-card { translate: none !important; } .store .products-grid > .product-card:nth-child(even) { translate: 0 2.5rem !important; } }
+@media (max-width: 768px) { .products-grid > .product-card:nth-child(even) { translate: 0 1.75rem !important; } }
+.products-grid:has(> .product-card:nth-child(2)) { padding-bottom: 2.75rem; }
