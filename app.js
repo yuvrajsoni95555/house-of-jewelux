@@ -2057,11 +2057,11 @@
       <!-- A. EDITORIAL ABOUT HERO -->
       <section style="background: var(--color-warm-ivory); padding: 5rem 0 3rem; text-align: center;">
         <div class="container" style="max-width: 860px;">
-          <span class="hero-badge-pill about-story-reveal" style="display: inline-block; margin-bottom: 0.85rem;">✦ The Jaipur Atelier • Stamped BIS 925 Hallmark</span>
-          <h1 class="section-title about-story-reveal" style="font-family: var(--font-serif); font-size: 3.2rem; line-height: 1.15; margin: 0.5rem 0 1.25rem; color: var(--color-deep-heritage-brown);">Where Elegance Becomes Eternal</h1>
+          <span class="hero-badge-pill about-story-reveal" style="display: inline-block; margin-bottom: 0.85rem;">✦ Jaipur Design Studio • BIS 925 Hallmarked</span>
+          <h1 class="section-title about-story-reveal" style="font-family: var(--font-serif); font-size: 3.2rem; line-height: 1.15; margin: 0.5rem 0 1.25rem; color: var(--color-deep-heritage-brown);">Modern Jewellery, Quietly Sophisticated</h1>
           <div class="section-divider about-story-reveal" style="margin-bottom: 1.5rem;"><span class="section-divider-gem"></span></div>
           <p class="about-story-reveal" style="font-size: 1.1rem; color: var(--color-stone-muted); line-height: 1.85; max-width: 780px; margin: 0 auto;">
-            Founded by Yuvraj Soni in Jaipur, Rajasthan, House of Jewelux is a celebration of India's timeless jewellery heritage, reimagined through the lens of modern luxury. Rooted in traditional Indian artistry and inspired by contemporary minimalism, we bring together the enduring beauty of gold, silver and diamonds through thoughtfully crafted fine jewellery. Each creation reflects a harmonious balance of heritage, refined simplicity and modern elegance, designed to transcend trends and become timeless treasures.
+            House of Jewelux is a modern jewellery house founded by Yuvraj Soni in Jaipur. We design 925 sterling silver jewellery that is clean, confident and made for real life: pieces you wear to work, to dinner and to the moments that matter. Our ideas come from many places, from nature and old architecture to the myths and stories of India, but every design is drawn for today. Simple lines, careful detail and a premium experience, from the first look to the box at your door.
           </p>
         </div>
       </section>
@@ -2072,27 +2072,27 @@
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 4rem; align-items: center;">
             <!-- Left: Editorial Photo in Pebble Frame -->
             <div class="about-image-reveal" style="position: relative; border-radius: var(--radius-pepite-card-lg); overflow: hidden; box-shadow: var(--shadow-pepite-hover); border: 1px solid rgba(47,36,26,0.08);">
-              <img src="images/authentic_atelier_craft.jpg" alt="Master Goldsmith at Bench in Jaipur Atelier - Micro Stone Setting & Pure 925 Silver Forging" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;" />
+              <img src="images/authentic_atelier_craft.jpg" alt="Jeweller at the bench in the House of Jewelux Jaipur studio, finishing a 925 silver piece" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;" />
               <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(0deg, rgba(31,23,16,0.92) 0%, rgba(31,23,16,0) 100%); padding: 2rem 1.75rem 1.5rem; color: #FFF;">
-                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--color-muted-gold); font-weight: 700;">Jaipur Atelier Workbench</span>
-                <div style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; margin-top: 0.35rem;">Authentic Handcraftsmanship & Sacred Stone Setting</div>
+                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--color-muted-gold); font-weight: 700;">Inside Our Jaipur Studio</span>
+                <div style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; margin-top: 0.35rem;">Hand-Finished 925 Sterling Silver</div>
               </div>
             </div>
 
             <!-- Right: The Maison Manifesto -->
             <div class="about-story-reveal">
-              <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-gold); font-weight: 700;">Maison Manifesto • Royal Provenance</span>
-              <h2 style="font-family: var(--font-serif); font-size: 2.4rem; line-height: 1.25; margin: 0.6rem 0 1.25rem; color: var(--color-deep-heritage-brown);">Centuries of Heritage. Refined for Now.</h2>
+              <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-gold); font-weight: 700;">Our Approach • Modern by Design</span>
+              <h2 style="font-family: var(--font-serif); font-size: 2.4rem; line-height: 1.25; margin: 0.6rem 0 1.25rem; color: var(--color-deep-heritage-brown);">Inspired by Stories. Designed for Today.</h2>
               <p style="color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1.25rem; font-size: 0.95rem;">
-                Every creation begins at our bench in Rajasthan, where fourth-generation silversmiths harmonize ancestral hammer-forging with micron electroplating. We do not mass-produce. Over 40 hours of artisanal hand-sculpting, microscope stone-setting, and Bureau of Indian Standards laser inspection are poured into every design.
+                Every piece starts as a sketch in our Jaipur studio and is shaped by skilled jewellers who finish it by hand. We make in small batches, set every stone with care and check each piece before it reaches you.
               </p>
               <p style="color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 2rem; font-size: 0.95rem;">
-                Whether you acquire a royal falcon brooch crowned with Zambian emeralds or an architectural solitaire ring, you hold a tangible heirloom crafted to endure across generations.
+                We borrow from nature, from the lines of old palaces and from the symbols of Indian mythology, then pare them back into jewellery that feels light, modern and easy to wear. A ring for every day, a pendant for a special evening, a gift that says what words cannot.
               </p>
-              
+
               <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <a href="#collections/all" class="btn-primary">Explore All 50 Pieces ↗</a>
-                <a href="javascript:void(0)" onclick="window.HJ.openAppointmentModal()" class="btn-outline">Book Private Atelier</a>
+                <a href="#collections/all" class="btn-primary">Explore the Collection ↗</a>
+                <a href="javascript:void(0)" onclick="window.HJ.openAppointmentModal()" class="btn-outline">Book a Consultation</a>
               </div>
             </div>
           </div>
@@ -2103,8 +2103,8 @@
       <section style="padding: 5rem 0; background: var(--color-warm-ivory);">
         <div class="container">
           <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
-            <div class="section-pretitle" style="color: var(--color-muted-gold);">Material Mastery</div>
-            <h2 class="section-title">Three Houses of Creation</h2>
+            <div class="section-pretitle" style="color: var(--color-muted-gold);">What We Work With</div>
+            <h2 class="section-title">Our Materials</h2>
             <div class="section-divider"><span class="section-divider-gem"></span></div>
           </div>
 
@@ -2113,7 +2113,7 @@
             <div class="pepite-story-card about-story-reveal" style="border: 1px solid rgba(184,151,88,0.15);">
               <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(184,151,88,0.08); border: 1px solid var(--color-muted-gold-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--color-muted-gold); font-size: 1.5rem;">Ag</div>
               <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Silver Jewellery</h3>
-              <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">Solid 925 sterling silver with liquid platinum-rhodium finish. Hereditary Rajasthani silversmithing, BIS 925 hallmarked, hypoallergenic and water-safe.</p>
+              <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">Solid 925 sterling silver with a bright rhodium finish. BIS 925 hallmarked, hypoallergenic and made to keep its shine every day.</p>
               <a href="#collections/silver-category" class="btn-gold" style="padding: 0.65rem 1.4rem; font-size: 0.75rem;">Explore Silver Collection ↗</a>
             </div>
 
@@ -2121,7 +2121,7 @@
             <div class="pepite-story-card about-story-reveal" style="border: 1px solid rgba(184,151,88,0.15);">
               <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(184,151,88,0.12); border: 1px solid var(--color-muted-gold-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--color-muted-gold); font-size: 1.5rem;">Au</div>
               <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Gold-Plated Silver</h3>
-              <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">18K gold finish and vermeil over BIS 925 silver. Royal haute joaillerie treatments, champagne gold plating, and micron-thick luxury finishes.</p>
+              <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">18K gold finish over BIS 925 sterling silver. Warm, polished and easy to layer, made to be worn every day.</p>
               <a href="/silver-jewellery/?finish=gold-plated" class="btn-gold" style="padding: 0.65rem 1.4rem; font-size: 0.75rem;">Explore Gold-Plated Silver ↗</a>
             </div>
 
@@ -2129,7 +2129,7 @@
             <div class="pepite-story-card about-story-reveal" style="border: 1px solid rgba(184,151,88,0.15);">
               <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(184,151,88,0.12); border: 1px solid var(--color-muted-gold-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--color-muted-gold); font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700;">C</div>
               <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Diamond Jewellery</h3>
-              <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">Real Natural Diamonds, Lab-Grown Diamonds, and Moissanite Diamonds. Certified VVS1 clarity, Hearts & Arrows cut, micropavé bench settings, and eternal brilliance.</p>
+              <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">Natural diamonds, lab-grown diamonds and moissanite, set with care in clean, modern settings for lasting sparkle.</p>
               <a href="#collections/diamond-category" class="btn-gold" style="padding: 0.65rem 1.4rem; font-size: 0.75rem;">Explore Diamond Collection ↗</a>
             </div>
           </div>
@@ -2140,33 +2140,33 @@
       <section style="padding: 4.5rem 0; background: var(--color-soft-offwhite); border-top: 1px solid rgba(47,36,26,0.06); border-bottom: 1px solid rgba(47,36,26,0.06);">
         <div class="container">
           <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
-            <div class="section-pretitle" style="color: var(--color-muted-gold);">The Pillars of Permanence</div>
-            <h2 class="section-title">The Three House Commitments</h2>
+            <div class="section-pretitle" style="color: var(--color-muted-gold);">What You Can Count On</div>
+            <h2 class="section-title">Our Three Promises</h2>
             <div class="section-divider"><span class="section-divider-gem"></span></div>
           </div>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem;">
             <div class="pepite-story-card about-story-reveal">
               <div class="pepite-number-badge">01</div>
-              <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Generational Bench Artistry</h3>
+              <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Made by Hand, Finished with Care</h3>
               <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75;">
-                Hand-forged by hereditary Rajasthani goldsmiths. Every curve, openwork jali, and prong is sculpted manually using ancestral hammers and diamond gravers.
+                Skilled jewellers shape, set and polish every piece by hand in our Jaipur studio, so each one leaves us finished to a high standard.
               </p>
             </div>
 
             <div class="pepite-story-card about-story-reveal">
               <div class="pepite-number-badge">02</div>
-              <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Stamped Material Purity</h3>
+              <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Pure, Hallmarked Silver</h3>
               <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75;">
-                Solid 92.5% elemental sterling silver alloyed strictly with deoxidized copper. Stamped with the official Bureau of Indian Standards (BIS) hallmark.
+                Solid 92.5% sterling silver, stamped with the official Bureau of Indian Standards (BIS) hallmark.
               </p>
             </div>
 
             <div class="pepite-story-card about-story-reveal">
               <div class="pepite-number-badge">03</div>
-              <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Atelier Maintenance Covenant</h3>
+              <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Care That Lasts</h3>
               <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75;">
-                Triple-layer liquid platinum-rhodium and 18K micron gold shielding. Every acquisition includes atelier ultrasonic cleansing and professional refinishing support.
+                Rhodium and 18K gold finishes protect the shine, and we help with cleaning and refinishing so your jewellery stays beautiful for longer.
               </p>
             </div>
           </div>
@@ -2179,7 +2179,7 @@
           <div class="pepite-quote-box about-story-reveal">
             <span style="font-size: 2.5rem; color: var(--color-muted-gold); line-height: 1; font-family: var(--font-serif);">“</span>
             <p style="font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.7; color: var(--color-deep-heritage-brown); margin: 0.5rem 0 1.75rem; font-style: italic;">
-              True luxury is not about novelty or fleeting seasonal trends. It is about holding an object so meticulously conceived and generationally forged that it carries the soul of its craftsmen into your family's future.
+              Luxury today is not about looking old or loud. It is about a piece so well made and so easy to wear that it becomes part of your everyday, and part of your story.
             </p>
             <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
               <div style="text-align: center;">
@@ -3098,11 +3098,11 @@
       <!-- A. EDITORIAL CRAFTSMANSHIP HERO -->
       <section style="background: var(--color-warm-ivory); padding: 5rem 0 2rem; text-align: center;">
         <div class="container" style="max-width: 860px;">
-          <span class="hero-badge-pill about-story-reveal" style="display: inline-block; margin-bottom: 0.85rem;">✦ Jaipur Bench Artistry • Stamped BIS 925</span>
-          <h1 class="section-title about-story-reveal" style="font-family: var(--font-serif); font-size: 3.2rem; line-height: 1.15; margin: 0.5rem 0 1.25rem; color: var(--color-deep-heritage-brown);">The 10-Stage Goldsmithing Journey</h1>
+          <span class="hero-badge-pill about-story-reveal" style="display: inline-block; margin-bottom: 0.85rem;">✦ Jaipur Design Studio • BIS 925 Hallmarked</span>
+          <h1 class="section-title about-story-reveal" style="font-family: var(--font-serif); font-size: 3.2rem; line-height: 1.15; margin: 0.5rem 0 1.25rem; color: var(--color-deep-heritage-brown);">How Every Piece Is Made</h1>
           <div class="section-divider about-story-reveal" style="margin-bottom: 1.5rem;"><span class="section-divider-gem"></span></div>
           <p class="about-story-reveal" style="font-size: 1.1rem; color: var(--color-stone-muted); line-height: 1.85; max-width: 780px; margin: 0 auto;">
-            Every House of Jewelux creation passes through ten sacred bench stages in Rajasthan, honoring centuries of royal Indian court metallurgy and contemporary haute joaillerie precision.
+            Every House of Jewelux piece goes through ten careful steps in our Jaipur studio, where skilled hands meet modern tools like 3D design and precise stone setting. The result is jewellery that looks clean, feels light and is made to last.
           </p>
         </div>
       </section>
@@ -3111,15 +3111,15 @@
       <section style="padding: 1.5rem 0 4rem; background: var(--color-warm-ivory);">
         <div class="container">
           <div class="about-image-reveal" style="position: relative; height: 380px; border-radius: var(--radius-pepite-card-lg); overflow: hidden; box-shadow: var(--shadow-pepite-card); border: 1px solid rgba(47,36,26,0.08);">
-            <img src="images/craftsmanship_panther_bench_banner.jpg" alt="Living Goldsmith Heritage at Bench — House of Jewelux" style="width: 100%; height: 100%; object-fit: cover; object-position: center center;" />
+            <img src="images/craftsmanship_panther_bench_banner.jpg" alt="Jeweller at work in the House of Jewelux Jaipur studio" style="width: 100%; height: 100%; object-fit: cover; object-position: center center;" />
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(31,23,16,0.85) 0%, rgba(31,23,16,0.1) 60%);"></div>
             <div style="position: absolute; bottom: 2.5rem; left: 2.5rem; right: 2.5rem; color: #FFFFFF; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
               <div>
-                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-gold); font-weight: 700;">Atelier Bench Camera</span>
-                <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin: 0.35rem 0;">Living Goldsmith Heritage at Bench</h3>
-                <p style="font-size: 0.88rem; color: #E8E2D8; max-width: 600px;">Generational silversmiths applying hand gravers, liquid flux, and open flame to solid 925 sterling silver.</p>
+                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-gold); font-weight: 700;">Inside Our Studio</span>
+                <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin: 0.35rem 0;">Handcrafted in Jaipur</h3>
+                <p style="font-size: 0.88rem; color: #E8E2D8; max-width: 600px;">Skilled jewellers shaping, setting and polishing solid 925 sterling silver by hand.</p>
               </div>
-              <a href="javascript:void(0)" onclick="window.HJ.openAppointmentModal()" class="btn-gold" style="padding: 0.75rem 1.75rem; font-size: 0.78rem;">Experience in Atelier ↗</a>
+              <a href="javascript:void(0)" onclick="window.HJ.openAppointmentModal()" class="btn-gold" style="padding: 0.75rem 1.75rem; font-size: 0.78rem;">Book a Consultation ↗</a>
             </div>
           </div>
         </div>
@@ -3132,37 +3132,37 @@
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">01</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Inspiration & Research</h4>
-              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Studying Jaipur royal archways, jharokha latticework, Mughal and Rajput court iconography, and contemporary design trends to spark each new concept.</p>
+              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Ideas from nature, architecture, mythology and modern design, collected and shaped into a fresh concept for each piece.</p>
             </div>
 
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">02</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Concept & Design</h4>
-              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Hand-sketched creative direction, proportions, motif development, and design refinement in gouache watercolor on architect's paper.</p>
+              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Hand sketches that set the shape, proportions and details, refined until the design feels balanced and modern.</p>
             </div>
 
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">03</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Technical Design & CAD</h4>
-              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Precision 3D CAD modeling, dimensional specification, and high-resolution wax printing ensuring micro-comfort shanks and flawless wear balance.</p>
+              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Precise 3D CAD modelling and wax printing, so every piece fits comfortably and sits perfectly when worn.</p>
             </div>
 
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">04</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Material Selection</h4>
-              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Certified 92.5% pure sterling silver, conflict-free VVS1 laboratory stones, Zambian emeralds, and hypoallergenic deoxidized copper alloy selection.</p>
+              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Certified 92.5% sterling silver and carefully chosen stones, picked for quality, comfort and lasting shine.</p>
             </div>
 
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">05</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Metal Preparation</h4>
-              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Alloying, melting, and material readiness — pure silver mixed with deoxidized copper, flux preparation, and crucible heating for bench forging.</p>
+              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Silver is alloyed and melted to the right purity, then prepared for casting and shaping.</p>
             </div>
 
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">06</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Forming & Shaping</h4>
-              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Traditional anvil hammer forging, hand-pierced filigree openwork, casting, and fabrication techniques shaping each silhouette.</p>
+              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Casting, hammering and hand fabrication give each piece its final form and clean, modern lines.</p>
             </div>
 
             <div class="craft-step-card about-story-reveal">
@@ -3174,25 +3174,25 @@
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">08</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Polishing & Finishing</h4>
-              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Surface finishing, hand polishing, liquid rhodium electroplating, and 18K micron gold flashing for anti-tarnish luminosity.</p>
+              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Hand polishing and a rhodium or 18K gold finish for a bright shine that resists tarnish.</p>
             </div>
 
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">09</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Quality Inspection</h4>
-              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Laser XRF spectrometry hallmark verification, craftsmanship checklist, measurement validation, and BIS 925 laser assay stamping.</p>
+              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Purity and size checks, a detailed quality checklist and BIS 925 hallmarking before any piece leaves the studio.</p>
             </div>
 
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">10</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Final Presentation</h4>
-              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">Final ultrasonic cleansing, emerald velvet presentation coffer packaging, and insured armored courier dispatch across India.</p>
+              <p style="font-size: 0.86rem; color: var(--color-stone-muted); line-height: 1.7;">A final clean, premium gift-ready packaging and insured delivery across India.</p>
             </div>
           </div>
 
           <div style="text-align: center; margin-top: 3.5rem;">
-            <a href="#collections/all" class="btn-primary" style="margin-right: 1rem;">Explore Master Catalogue (50) ↗</a>
-            <a href="#custom-order" class="btn-outline">Commission Bespoke Creation</a>
+            <a href="#collections/all" class="btn-primary" style="margin-right: 1rem;">Explore the Collection ↗</a>
+            <a href="#custom-order" class="btn-outline">Request a Custom Piece</a>
           </div>
         </div>
       </section>
