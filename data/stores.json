@@ -106,7 +106,7 @@
       "name": "Gold Jewellery",
       "menu": "Gold",
       "tagline": "Solid gold jewellery from our Jaipur atelier.",
-      "comingSoon": "Our solid gold collection is being crafted in the atelier. Until it arrives, book a consultation or order a custom gold piece made for you.",
+      "comingSoon": "Our solid gold collection is being crafted in the atelier. Until it arrives, book a private consultation with our team.",
       "seoTitle": "Gold Jewellery | House of Jewelux",
       "seoDesc": "Solid gold jewellery from the House of Jewelux atelier in Jaipur. Book a private consultation for a gold piece made for you.",
       "hero": "images/pillar_heritage_craft_clean.webp",
@@ -115,9 +115,9 @@
         {
           "image": "images/pillar_heritage_craft_clean.webp",
           "alt": "Temple-style gold necklace worn with an ivory silk saree",
-          "caption": "Heirloom gold, made to order",
-          "cta": "Commission a piece",
-          "link": "#custom-order"
+          "caption": "Solid gold, coming soon",
+          "cta": "Book a consultation",
+          "link": "#appointment"
         },
         {
           "image": "images/authentic_hero_editorial.webp",
@@ -134,7 +134,7 @@
           "link": "#craftsmanship"
         }
       ],
-      "intro": "Our gold store is for solid gold jewellery only, kept separate from our silver so that every piece is described exactly as it is. The first solid gold pieces are being made in our Jaipur atelier and will appear here, with their purity, weight and price, as soon as they are ready.\n\nUntil then, you can book a private consultation or order a custom gold piece made for you.",
+      "intro": "Our gold store is for solid gold jewellery only, kept separate from our silver so that every piece is described exactly as it is. The first solid gold pieces are being made in our Jaipur atelier and will appear here, with their purity, weight and price, as soon as they are ready.\n\nUntil then, you can book a private consultation with our team.",
       "home": {
         "heroTitle": [
           "Solid Gold",
@@ -146,41 +146,36 @@
         },
         "creations": {
           "eyebrow": "Our creations",
-          "title": "Made to order in gold",
+          "title": "Our gold creations",
           "tiles": [
             [
               "Gold necklaces",
               "images/user_royal_nakshi_necklace.webp",
               "Temple-style gold necklace with green beads on a stand",
-              "#custom-order"
+              "#appointment"
             ],
             [
               "Chains & pendants",
               "images/authentic_hero_editorial.webp",
               "Layered gold chains with a blue stone pendant and a crescent charm",
-              "#custom-order"
+              "#appointment"
             ],
             [
               "Temple jewellery",
               "images/pillar_heritage_craft_clean.webp",
               "Temple-style gold necklace worn with an ivory silk saree",
-              "#custom-order"
+              "#appointment"
             ],
             [
               "Statement pieces",
               "images/craftsmanship_panther_bench_banner.webp",
               "Gold panther jewel resting on dark wood and satin",
-              "#custom-order"
+              "#appointment"
             ]
           ]
         },
         "collectionsTitle": "Stories in gold",
         "madeForYou": [
-          [
-            "Custom gold jewellery",
-            "Design a piece with our atelier, from sketch to finish.",
-            "#custom-order"
-          ],
           [
             "Book a consultation",
             "Visit the Jaipur atelier or talk to us on a video call.",
@@ -192,31 +187,6 @@
             "#contact"
           ]
         ],
-        "customise": {
-          "eyebrow": "Made to order",
-          "title": "Choose your colour, size and purity",
-          "text": "Tell us the piece you have in mind. Our atelier makes it in the gold colour, size and purity you choose, and confirms the price and timeline before we begin.",
-          "colours": [
-            [
-              "Yellow gold",
-              "#D4AF37"
-            ],
-            [
-              "Rose gold",
-              "#D9A08B"
-            ],
-            [
-              "White gold",
-              "#E4E4E2"
-            ],
-            [
-              "Dual tone",
-              "linear-gradient(135deg, #D4AF37 50%, #E4E4E2 50%)"
-            ]
-          ],
-          "cta": "Customise now",
-          "link": "#custom-order"
-        },
         "promise": [
           [
             "Solid gold only",
@@ -227,8 +197,8 @@
             "Each piece lists its purity and weight."
           ],
           [
-            "Made to order",
-            "Commission a piece in our Jaipur atelier."
+            "Private consultation",
+            "Talk to our team in Jaipur or on a video call."
           ],
           [
             "Free insured shipping",
@@ -263,26 +233,26 @@
               "Bridal",
               "images/pillar_heritage_craft_temple.webp",
               "Bride in a gold silk saree wearing a long temple necklace",
-              "#custom-order"
+              "#appointment"
             ],
             [
               "Festive",
               "images/pillar_contemporary_luxury.webp",
               "Woman in a red saree wearing a gold choker and bangles",
-              "#custom-order"
+              "#appointment"
             ],
             [
               "Everyday",
               "images/user_flagship_hero_model.webp",
               "Fine gold chains and rings worn with a white shirt",
-              "#custom-order"
+              "#appointment"
             ]
           ]
         },
         "bonds": {
           "eyebrow": "Curated for every bond",
           "title": "Gifts in gold",
-          "link": "#custom-order",
+          "link": "#appointment",
           "tiles": [
             [
               "Mother",

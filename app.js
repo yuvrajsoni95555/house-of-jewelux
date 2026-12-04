@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261123_prod_v23';
+    const cacheBust = 'v=20261204_nocustom';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -255,7 +255,7 @@
       renderBlog(appView, route.replace(/\/(index\.html)?$/, ''));
     } else if (route === 'about') {
       renderAboutPage(appView);
-    } else if (route === 'craftsmanship' || route === 'custom-order') {
+    } else if (route === 'craftsmanship') {
       renderCraftsmanshipPage(appView);
     } else if (route === 'contact') {
       renderContactPage(appView);
@@ -292,12 +292,12 @@
     // Store switch: the store you are in (store page, or the metal of the product you are viewing) is highlighted and remembered
     const prodRoute = route.match(/^\/?products\/([^/]+)/);
     const prodHere = prodRoute && state.products.find((p) => p.handle === prodRoute[1] || p.id === prodRoute[1]);
-    const storeHere = storeRoute ? storeRoute.store.finish : prodHere ? (isSolidGold(prodHere) ? 'gold' : isSilver(prodHere) ? 'silver' : '') : (route === '' || route === 'home') ? 'silver' : route === 'custom-order' ? 'gold' : ''; // custom orders are made in gold // the homepage is the Silver storefront
+    const storeHere = storeRoute ? storeRoute.store.finish : prodHere ? (isSolidGold(prodHere) ? 'gold' : isSilver(prodHere) ? 'silver' : '') : (route === '' || route === 'home') ? 'silver' : ''; // the homepage is the Silver storefront
     if (storeHere) sessionStorage.setItem('hj_store', storeHere);
     const activeStore = storeHere || sessionStorage.getItem('hj_store') || '';
     document.body.dataset.store = activeStore;
     // About, contact, FAQ, craft and policy pages take the clean white palette through CSS variables (style.css: body[data-inner])
-    document.body.dataset.inner = /^(about|craftsmanship|custom-order|thank-you|contact|faq|shipping|returns|exchange|cancellation|privacy|terms|cookie|care-guide|jewellery-care|size-guide|warranty)/.test(route) ? '1' : '';
+    document.body.dataset.inner = /^(about|craftsmanship|thank-you|contact|faq|shipping|returns|exchange|cancellation|privacy|terms|cookie|care-guide|jewellery-care|size-guide|warranty)/.test(route) ? '1' : '';
     document.querySelectorAll('.store-switch a').forEach((a) => { if (a.dataset.store === activeStore) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 
     // Update Active Navigation Pill & Account State
@@ -311,7 +311,7 @@
         isActive = true;
       } else if (cleanHref === 'collections/new-arrivals' && (route === 'collections/new-arrivals' || route === 'whats-new')) {
         isActive = true;
-      } else if (cleanHref === 'craftsmanship' && (route === 'craftsmanship' || route === 'custom-order')) {
+      } else if (cleanHref === 'craftsmanship' && (route === 'craftsmanship')) {
         isActive = true;
       } else if (cleanHref === 'about' && route === 'about') {
         isActive = true;
@@ -969,7 +969,7 @@
     if (!all.length) {
       container.innerHTML = `${shellTop.replace(/<div class="lx-rail lx-cat-rail"[\s\S]*?<\/nav>[\s\S]*?<\/button><\/div>/, '')}</div>
         <div class="store-soon"><p>${escHtml(store.comingSoon || 'New pieces are on their way.')}</p>
-          <p><a class="btn-primary" href="#custom-order">Custom gold jewellery</a> <a class="btn-gold" href="#appointment">Book a consultation</a></p></div>
+          <p><a class="btn-primary" href="#appointment">Book a consultation</a></p></div>
         </div></div>`;
       return;
     }
@@ -2780,7 +2780,6 @@
     `;
   }
 
-  // ==================== VIEW: CUSTOM ORDER / BESPOKE PAGE (Animated Enquiry Form) ====================
   // Thank-you pages (#thank-you/order, #thank-you/consultation) have their own address so GTM can count them; details come from sessionStorage
   function renderThankYou(container, kind) {
     let t = {};
@@ -2803,200 +2802,6 @@
     window.scrollTo(0, 0);
   }
   const showThanks = (kind, data) => { sessionStorage.setItem('hj_thanks', JSON.stringify(data)); location.hash = 'thank-you/' + kind; };
-
-  function renderCustomOrderPage(container) {
-    container.innerHTML = `
-      <!-- A. EDITORIAL BESPOKE HERO -->
-      <section style="background: var(--color-warm-ivory); padding: 5rem 0 2rem; text-align: center;">
-        <div class="container" style="max-width: 860px;">
-          <span class="hero-badge-pill about-story-reveal" style="display: inline-block; margin-bottom: 0.85rem;">✦ The Bespoke Goldsmith Studio</span>
-          <h1 class="section-title about-story-reveal" style="font-family: var(--font-serif); font-size: 3.2rem; line-height: 1.15; margin: 0.5rem 0 1.25rem; color: var(--color-deep-heritage-brown);">Commission a Bespoke Creation</h1>
-          <div class="section-divider about-story-reveal" style="margin-bottom: 1.5rem;"><span class="section-divider-gem"></span></div>
-          <p class="about-story-reveal" style="font-size: 1.1rem; color: var(--color-stone-muted); line-height: 1.85; max-width: 760px; margin: 0 auto;">
-            Work directly with Master Goldsmith Yuvraj Soni to create a one-of-a-kind heirloom. From initial gouache concept sketches to final BIS 925 laser hallmarking, every facet is conceived exclusively for you.
-          </p>
-        </div>
-      </section>
-
-      <!-- B. BESPOKE ATELIER WORKFLOW & ENQUIRY FORM -->
-      <section style="padding: 3rem 0 6rem; background: var(--color-warm-ivory);">
-        <div class="container">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 3.5rem; align-items: start;">
-            
-            <!-- Left: The 4-Step Bespoke Journey -->
-            <div class="about-story-reveal" style="display: flex; flex-direction: column; gap: 1.5rem;">
-              <div class="pepite-story-card">
-                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--color-muted-gold); font-weight: 700;">Atelier Protocol</span>
-                <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--color-deep-heritage-brown); margin: 0.4rem 0 1.25rem;">The Bespoke Commissioning Path</h3>
-                
-                <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-                  <div style="display: flex; gap: 1rem; align-items: flex-start;">
-                    <div class="pepite-number-badge" style="font-size: 1.3rem !important; margin: 0;">01</div>
-                    <div>
-                      <div style="font-family: var(--font-serif); font-weight: 700; color: var(--color-espresso); font-size: 1rem;">Private Consultation & Vision</div>
-                      <p style="font-size: 0.82rem; color: var(--color-stone-muted); line-height: 1.6; margin-top: 0.2rem;">One-on-one video session or Jaipur atelier meeting to define your stone selections, metal alloys, and symbolic motifs.</p>
-                    </div>
-                  </div>
-
-                  <div style="display: flex; gap: 1rem; align-items: flex-start;">
-                    <div class="pepite-number-badge" style="font-size: 1.3rem !important; margin: 0;">02</div>
-                    <div>
-                      <div style="font-family: var(--font-serif); font-weight: 700; color: var(--color-espresso); font-size: 1rem;">Scale Gouache Jewel Rendering</div>
-                      <p style="font-size: 0.82rem; color: var(--color-stone-muted); line-height: 1.6; margin-top: 0.2rem;">Master Goldsmith Yuvraj Soni creates a scale gouache watercolor painting capturing light reflections and prong proportions.</p>
-                    </div>
-                  </div>
-
-                  <div style="display: flex; gap: 1rem; align-items: flex-start;">
-                    <div class="pepite-number-badge" style="font-size: 1.3rem !important; margin: 0;">03</div>
-                    <div>
-                      <div style="font-family: var(--font-serif); font-weight: 700; color: var(--color-espresso); font-size: 1rem;">3D Proportions & Comfort Wax</div>
-                      <p style="font-size: 0.82rem; color: var(--color-stone-muted); line-height: 1.6; margin-top: 0.2rem;">Physical wax cast delivered to verify exact finger fit, weight distribution, and tactile ergonomics prior to bench forging.</p>
-                    </div>
-                  </div>
-
-                  <div style="display: flex; gap: 1rem; align-items: flex-start;">
-                    <div class="pepite-number-badge" style="font-size: 1.3rem !important; margin: 0;">04</div>
-                    <div>
-                      <div style="font-family: var(--font-serif); font-weight: 700; color: var(--color-espresso); font-size: 1rem;">Bench Forging & BIS 925 Hallmark</div>
-                      <p style="font-size: 0.82rem; color: var(--color-stone-muted); line-height: 1.6; margin-top: 0.2rem;">Cast in certified 925 silver, plated in liquid rhodium, stamped with BIS hallmark, and delivered via armored courier.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(47,36,26,0.08); display: flex; gap: 1rem; align-items: center;">
-                  <a href="https://wa.me/916377061020?text=Hello%20Master%20Goldsmith%20Yuvraj%20Soni,%20I%20would%20like%20to%20discuss%20a%20bespoke%20jewellery%20commission." target="_blank" class="btn-gold" style="padding: 0.65rem 1.4rem; font-size: 0.75rem;">Instant WhatsApp Concierge ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right: The Bespoke Commission Form -->
-            <div class="about-story-reveal">
-              <form id="bespoke-form" class="pepite-story-card" style="display: flex; flex-direction: column; gap: 1.25rem;">
-                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--color-muted-gold); font-weight: 700;">Private Commission Dossier</span>
-                <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--color-deep-heritage-brown); margin: 0;">Submit Your Vision</h3>
-                <p style="font-size: 0.82rem; color: var(--color-stone-muted); margin-bottom: 0.5rem;">Our senior atelier concierge will review your requirements and respond within 24 business hours.</p>
-
-                <div class="form-row-2col">
-                  <div>
-                    <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">Full Name *</label>
-                    <input name="fullName" type="text" class="form-input" required placeholder="Your noble name" />
-                  </div>
-                  <div>
-                    <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">Email Address *</label>
-                    <input name="email" type="email" class="form-input" required placeholder="client@domain.com" />
-                  </div>
-                </div>
-
-                <div class="form-row-2col">
-                  <div>
-                    <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">Mobile Phone *</label>
-                    <input type="tel" name="phone" class="form-input" required placeholder="+91 98765 43210" />
-                  </div>
-                  <div>
-                    <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">Budget Band *</label>
-                    <select name="budgetRange" class="form-select" required>
-                      <option value="">Select budget band</option>
-                      <option value="under-25k">Under ₹25,000</option>
-                      <option value="25k-50k">₹25,000 – ₹50,000</option>
-                      <option value="50k-1lakh">₹50,000 – ₹1,00,000</option>
-                      <option value="above-1lakh">Above ₹1,00,000 (Haute Heritage)</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">Jewellery Category *</label>
-                  <select name="jewelleryType" class="form-select" required>
-                    <option value="">Select category</option>
-                    <option value="ring">Solitaire / Royal Seal Ring</option>
-                    <option value="earrings">The Earrings Suite / Jhumkas</option>
-                    <option value="necklace">Necklace / Royal Choker</option>
-                    <option value="bracelet">Tennis Bracelet / Royal Bangle</option>
-                    <option value="brooch">Sovereign Falcon Brooch / Crest</option>
-                    <option value="temple">Temple Nakshi Medallion</option>
-                    <option value="wedding-suite">Complete Bridal Haute Suite</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">Design Vision & Specifications *</label>
-                  <textarea name="description" class="form-textarea" rows="4" required placeholder="Describe your dream creation: preferred gemstones, motifs, engraving, metal finish..."></textarea>
-                </div>
-
-                <button type="submit" class="btn-primary" style="padding: 1rem 2rem; font-size: 0.82rem; letter-spacing: 0.12em; align-self: flex-start;">
-                  Submit Bespoke Commission Dossier ✦
-                </button>
-                <div id="bespoke-form-message" style="margin-top: 0.5rem; font-size: 0.82rem; min-height: 1.2rem;"></div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-    `;
-
-    const form = document.getElementById('bespoke-form');
-    const messageEl = document.getElementById('bespoke-form-message');
-    if (form && messageEl) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const btn = form.querySelector('button[type="submit"]');
-        const originalText = btn.textContent;
-        
-        gsap.to(btn, { scale: 0.95, duration: 0.1, yoyo: true, repeat: 1, onComplete: () => {
-          btn.textContent = 'Submitting…';
-          gsap.to(btn, { opacity: 0.7, duration: 0.2 });
-          
-          // Submit to real API
-          const formData = new FormData(form);
-          const data = {
-            fullName: formData.get('fullName') || '',
-            phone: formData.get('mobile') || formData.get('phone') || '',
-            email: formData.get('email') || '',
-            jewelleryType: formData.get('jewelleryType') || '',
-            metalPreference: '',
-            budgetBand: formData.get('budgetRange') || '',
-            description: formData.get('designDescription') || formData.get('description') || ''
-          };
-          
-          const submitCustom = async () => {
-            let successMsg = 'Your bespoke commission has been submitted. Master Goldsmith Yuvraj Soni will review your design within 24 hours.';
-            try {
-              const res = await fetch(API_BASE + '/api/custom-order', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-              });
-              if (res.ok) {
-                const result = await res.json();
-                if (result.message) successMsg = result.message;
-              } else {
-                throw new Error('API offline');
-              }
-            } catch (err) {
-              // Static hosting fallback
-              const existing = JSON.parse(localStorage.getItem('hj_custom_orders') || '[]');
-              existing.unshift({ id: `HJ-BESPOKE-${Date.now()}`, ...data, createdAt: new Date().toISOString() });
-              localStorage.setItem('hj_custom_orders', JSON.stringify(existing));
-            }
-
-            gsap.to(btn, { opacity: 1, scale: 1, duration: 0.2, onComplete: () => {
-              btn.textContent = 'Submitted ✦';
-              gsap.to(btn, { backgroundColor: 'var(--color-antique-gold)', color: '#140F0D', duration: 0.3 });
-              messageEl.innerHTML = '<span style="color: #2E7D32;">✓ ' + successMsg + '</span>';
-              gsap.fromTo(messageEl, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 });
-              
-              setTimeout(() => {
-                btn.textContent = originalText;
-                gsap.to(btn, { backgroundColor: '', color: '', duration: 0.3 });
-                messageEl.innerHTML = '';
-              }, 3000);
-            }});
-          };
-          submitCustom();
-        }});
-      });
-    }
-  }
 
   // ==================== VIEW: CART PAGE ====================
   function renderCartPage(container) {
@@ -3192,7 +2997,6 @@
 
           <div style="text-align: center; margin-top: 3.5rem;">
             <a href="#collections/all" class="btn-primary" style="margin-right: 1rem;">Explore the Collection ↗</a>
-            <a href="#custom-order" class="btn-outline">Request a Custom Piece</a>
           </div>
         </div>
       </section>
