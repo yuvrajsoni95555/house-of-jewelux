@@ -134,6 +134,12 @@
           "link": "#craftsmanship"
         }
       ],
+      "slides": [
+        { "title": "Rings", "text": "Solitaires and bands in solid gold", "image": "images/authentic_rings_couple_hands.webp", "alt": "Gold rings worn by a couple", "link": "/gold-jewellery/rings/" },
+        { "title": "Necklaces", "text": "Pendants and statement gold necklaces", "image": "images/user_royal_nakshi_necklace.webp", "alt": "A gold nakshi necklace", "link": "/gold-jewellery/necklaces/" },
+        { "title": "Earrings", "text": "Studs, hoops and gold drops", "image": "images/authentic_earrings_hoop.webp", "alt": "Gold hoop earrings", "link": "/gold-jewellery/earrings/" },
+        { "title": "Bracelets", "text": "Bangles and bracelets in gold", "image": "images/authentic_bracelet_bangles.webp", "alt": "Gold bangles", "link": "/gold-jewellery/bracelets/" }
+      ],
       "intro": "Our gold store is for solid gold jewellery only, kept separate from our silver so that every piece is described exactly as it is. The first solid gold pieces are being made in our Jaipur atelier and will appear here, with their purity, weight and price, as soon as they are ready.\n\nUntil then, you can book a private consultation with our team.",
       "home": {
         "heroTitle": [
@@ -145,39 +151,27 @@
           "link": "#appointment"
         },
         "creations": {
-          "eyebrow": "Shop by collection",
-          "title": "Our gold collections",
+          "eyebrow": "Discover by category",
+          "title": "Our Creations",
           "tiles": [
-            [
-              "Rings",
-              "images/authentic_rings_couple_hands.webp",
-              "A pair of wedding rings worn on joined hands",
-              "/gold-jewellery/rings/"
-            ],
-            [
-              "Necklaces & Pendants",
-              "images/user_royal_nakshi_necklace.webp",
-              "Gold necklace with green beads on a stand",
-              "/gold-jewellery/necklaces/"
-            ],
-            [
-              "Earrings",
-              "images/authentic_earrings_hoop.webp",
-              "A pair of hoop earrings",
-              "/gold-jewellery/earrings/"
-            ],
-            [
-              "Bracelets",
-              "images/authentic_bracelet_bangles.webp",
-              "Bangles stacked on a wrist",
-              "/gold-jewellery/bracelets/"
-            ],
-            [
-              "Men's Jewellery",
-              "images/user_falcon_brooch_royal_gold.webp",
-              "A gold falcon brooch",
-              "/gold-jewellery/brooches/"
-            ]
+            ["Gold Rings", "images/authentic_rings_couple_hands.webp", "Gold rings worn on joined hands", "/gold-jewellery/rings/"],
+            ["Gold Pendants", "images/user_balaji_temple_pendant.webp", "A gold temple pendant", "/gold-jewellery/necklaces/"],
+            ["Gold Earrings", "images/authentic_earrings_hoop.webp", "Gold hoop earrings", "/gold-jewellery/earrings/"],
+            ["Gold Bracelets", "images/authentic_bracelet_bangles.webp", "Gold bangles and bracelets", "/gold-jewellery/bracelets/"],
+            ["Gold Necklaces", "images/user_royal_nakshi_necklace.webp", "A gold nakshi necklace", "/gold-jewellery/necklaces/"],
+            ["Men's Gold", "images/user_falcon_brooch_royal_gold.webp", "A gold falcon brooch", "/gold-jewellery/brooches/"],
+            ["Everyday Gold", "images/authentic_hero_editorial.webp", "Layered everyday gold chains", "/gold-jewellery/everyday-essentials/"],
+            ["Gold Gifts", "images/authentic_diamond_ring_macro.webp", "A gold ring ready to gift", "/gold-jewellery/gifting/"]
+          ]
+        },
+        "colours": {
+          "eyebrow": "Find your shade",
+          "title": "Shop by Colour",
+          "tiles": [
+            ["Yellow Gold", "images/authentic_necklace_chain.webp", "A yellow gold pendant on a fine chain", "/gold-jewellery/?tag=yellow-gold", "linear-gradient(135deg, #F7E7A1, #D4A62A 55%, #F3D98B)"],
+            ["Rose Gold", "images/authentic_diamond_ring_macro.webp", "A rose gold ring", "/gold-jewellery/?tag=rose-gold", "linear-gradient(135deg, #FBD3C9, #E79A88 55%, #F8C8BC)"],
+            ["White Gold", "images/authentic_earrings_stone.webp", "White gold stud earrings", "/gold-jewellery/?tag=white-gold", "linear-gradient(135deg, #FFFFFF, #CFCFD4 55%, #F2F2F4)"],
+            ["Dual Tone Gold", "images/authentic_chelsea_ring.webp", "A two-tone gold ring", "/gold-jewellery/?tag=dual-tone-gold", "linear-gradient(135deg, #F2B9AA 0 47%, #FFFFFF 47% 53%, #D4A62A 53% 100%)"]
           ]
         },
         "collectionsTitle": "Stories in gold",
@@ -252,6 +246,42 @@
               "images/user_flagship_hero_model.webp",
               "Fine gold chains and rings worn with a white shirt",
               "#appointment"
+            ]
+          ]
+        },
+        "milestones": {
+          "title": "Milestone Moments",
+          "text": "Gold for the days you will always remember.",
+          "cta": "Shop Now",
+          "link": "/gold-jewellery/gifting/",
+          "image": "images/pillar_contemporary_luxury.webp",
+          "alt": "Gold jewellery laid out for a celebration",
+          "brandLine": "Gold for every milestone",
+          "badge": "Made in Jaipur",
+          "tiles": [
+            [
+              "Your First Diamond",
+              "images/authentic_necklace_chain.webp",
+              "A fine gold pendant with a diamond",
+              "/gold-jewellery/necklaces/"
+            ],
+            [
+              "Celebrating Success",
+              "images/authentic_bracelet_tennis.webp",
+              "A gold tennis bracelet",
+              "/gold-jewellery/bracelets/"
+            ],
+            [
+              "New Moms",
+              "images/authentic_earrings_huggie.webp",
+              "Small gold huggie earrings",
+              "/gold-jewellery/earrings/"
+            ],
+            [
+              "Golden Anniversary",
+              "images/authentic_solitaire_ring.webp",
+              "A gold solitaire ring",
+              "/gold-jewellery/rings/"
             ]
           ]
         },

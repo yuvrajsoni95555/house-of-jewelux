@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261204_goldcol';
+    const cacheBust = 'v=20261204_mandala';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -1078,6 +1078,11 @@
           <div class="lx-creations">${H.creations.tiles.map(([t, src, alt, link]) => `<a class="lx-feature lx-wipe" href="${escHtml(link)}">${img(src, alt)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(t)}</span></span></a>`).join('')}</div>
         </section>` : ''}
 
+        ${H.colours ? `<section class="container lx-section" aria-label="Shop by colour">
+          ${head(H.colours.eyebrow, H.colours.title)}
+          <div class="lx-colours">${H.colours.tiles.map(([t, src, alt, link, swatch]) => `<a class="lx-colour" href="${escHtml(link)}"><span class="lx-colour-img">${img(src, alt)}<span class="lx-colour-swatch" style="background: ${escHtml(swatch)}" aria-hidden="true"></span></span><span class="lx-colour-name">${escHtml(t)}</span></a>`).join('')}</div>
+        </section>` : ''}
+
         ${H.assure ? `<section class="container lx-section lx-assure" aria-label="${escHtml(H.assure.title)}">
           ${head(H.assure.eyebrow, H.assure.title)}
           <ul class="lx-pills">${(H.promise || []).map(([t, d], i) => `<li><span class="lx-pill-icon" aria-hidden="true">${PILL_ICONS[(H.assure.icons || [])[i]] || PILL_ICONS.gem}</span><span><strong>${escHtml(t)}</strong><br>${escHtml(d)}</span></li>`).join('')}</ul>
@@ -1110,6 +1115,12 @@
         ${H.bonds ? `<section class="lx-bonds" aria-label="${escHtml(H.bonds.title)}"><div class="container lx-section">
           ${head(H.bonds.eyebrow, H.bonds.title)}
           <div class="lx-tiles">${H.bonds.tiles.map(([t, d]) => `<a class="lx-tile" href="${escHtml(H.bonds.link)}"><span class="lx-tile-label">${escHtml(t)}</span><span class="lx-tile-count">${escHtml(d)}</span></a>`).join('')}</div>
+        </div></section>` : ''}
+
+        ${H.milestones ? `<section class="container lx-section" aria-label="${escHtml(H.milestones.title)}"><div class="lx-milestones">
+          <a class="lx-ms-hero" href="${escHtml(H.milestones.link)}">${img(H.milestones.image, H.milestones.alt)}${H.milestones.badge ? `<span class="lx-ms-badge">${escHtml(H.milestones.badge)}</span>` : ''}<span class="lx-ms-hero-text"><span class="lx-ms-title">${escHtml(H.milestones.title)}</span><span class="lx-ms-sub">${escHtml(H.milestones.text)}</span><span class="lx-ms-btn">${escHtml(H.milestones.cta)} <span aria-hidden="true">›</span></span></span></a>
+          <p class="lx-ms-brand"><span>House of Jewelux</span><small>${escHtml(H.milestones.brandLine)}</small></p>
+          <div class="lx-ms-grid">${H.milestones.tiles.map(([t, src, alt, link]) => `<a class="lx-ms-tile" href="${escHtml(link)}"><span class="lx-ms-img">${img(src, alt)}</span><span class="lx-ms-name">${escHtml(t)}</span></a>`).join('')}</div>
         </div></section>` : ''}
 
         ${(H.reviews || []).length ? `<section class="container lx-section" aria-label="Client stories">${head('Client stories', 'Moments, made in gold')}<div class="lx-tiles">${H.reviews.map(([q, name]) => `<figure class="lx-tile lx-review"><blockquote>${escHtml(q)}</blockquote><figcaption>${escHtml(name)}</figcaption></figure>`).join('')}</div></section>` : ''}
