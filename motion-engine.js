@@ -283,26 +283,7 @@
      * Uses pure translate3d for zero layout thrashing
      */
     animateProductGrids: function () {
-      const grids = document.querySelectorAll('.products-grid');
-      grids.forEach(grid => {
-        const cards = grid.querySelectorAll('.product-card');
-        if (!cards.length) return;
-
-        cards.forEach((card, idx) => {
-          gsap.from(card, {
-            y: 16,
-            duration: 0.55,
-            delay: (idx % 4) * 0.05,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 96%',
-              toggleActions: 'play none none none',
-              once: true
-            }
-          });
-        });
-      });
+      // No slide-in for product cards: a card whose scroll trigger never fired stayed 16px low and broke the row
     },
 
     /**

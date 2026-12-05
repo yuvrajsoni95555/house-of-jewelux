@@ -28,6 +28,25 @@
         "gifting": "Gifting shows every piece in our silver store, sorted from the lowest price up, so you can start with your budget and choose from there. Every gift is BIS hallmarked 925 sterling silver with a bright rhodium finish, crafted in our Jaipur atelier.\n\nOrders from ₹2,500 ship free and insured across India. Use the price filter to stay within a budget, or the collection filter for themes such as bridal, nature-inspired or everyday luxury. Each product page lists the metal, stones, size and weight, so you can be sure of what you are giving. For birthdays, anniversaries and weddings, rings, earrings and pendants are the gifts our clients choose most."
       },
       "home": {
+        "giftsFor": [
+          ["Gifts for Him", "images/authentic_mens_sherwani_jewel.jpg", "A groom in a sherwani with jewelled buttons", "/silver-jewellery/brooches/"],
+          ["Gifts for Her", "images/pillar_timeless_elegance_model.jpg", "A woman wearing a necklace, earrings, rings and a bracelet set with green stones", "/silver-jewellery/gifting/"]
+        ],
+        "collectionCards": { "eyebrow": "Our collections", "title": "Find your collection", "tiles": [
+            ["Bridal Glow", "Bridal & Occasion Collection", "images/authentic_rings_couple_hands.webp", "A couple's hands wearing silver wedding rings", "/silver-jewellery/?tag=bridal-jewellery"],
+            ["Shiny New Arrivals", "Fresh Drop", "images/authentic_necklace_chain.webp", "Fine layered silver necklaces worn with a white shirt", "/silver-jewellery/?sort=new"],
+            ["Nature's Charm", "Nature-Inspired Collection", "images/user_swan_diamond_brooch.webp", "A silver swan brooch set with stones", "/silver-jewellery/?tag=nature-inspired"],
+            ["Bold and Beautiful", "Statement Collection", "images/authentic_diamond_choker.webp", "A statement silver necklace on a display bust", "/silver-jewellery/?tag=statement-jewellery"],
+            ["Everyday Shine", "Everyday Luxury Collection", "images/authentic_earrings_huggie.webp", "Small silver huggie earrings", "/silver-jewellery/everyday-essentials/"]
+        ]},
+        "bondCards": { "eyebrow": "Gifts for the ones you love", "title": "Shop by Bond", "tiles": [
+            ["Wife", "images/user_floral_diamond_earrings.webp", "Floral silver earrings set with stones", "/silver-jewellery/gifting/"],
+            ["Husband", "images/authentic_mens_sherwani_jewel.jpg", "A man's jewelled button on a sherwani", "/silver-jewellery/brooches/"],
+            ["Mother", "images/user_balaji_temple_pendant.webp", "A silver temple pendant", "/silver-jewellery/necklaces/"],
+            ["Brother", "images/authentic_bracelet_bangles.webp", "Silver bangles and bracelets", "/silver-jewellery/bracelets/"],
+            ["Sister", "images/authentic_earrings_stone.webp", "Silver earrings with coloured stones", "/silver-jewellery/earrings/"],
+            ["Friends", "images/authentic_bracelet_gemstones.webp", "Silver bracelets with gemstones", "/silver-jewellery/gifting/"]
+        ]},
         "heroTitle": [
           "925 Sterling Silver",
           "Jewellery"
@@ -71,30 +90,7 @@
           ["Gift Cards", "Let them choose. Ask our concierge for one.", "images/authentic_earrings_huggie.webp", "Silver huggie earrings", "#contact"],
           ["Gift Finder", "Gifts sorted by budget.", "images/user_floral_diamond_earrings.webp", "Floral earrings set with stones", "/silver-jewellery/gifting/"]
         ],
-        "occasions": {
-          "eyebrow": "Shop by occasion",
-          "title": "Silver for every moment",
-          "tiles": [
-            [
-              "Bridal",
-              "images/authentic_rings_couple_hands.webp",
-              "A couple's hands with wedding rings",
-              "#collections/bridal-jewellery"
-            ],
-            [
-              "Festive",
-              "images/authentic_diamond_choker.webp",
-              "A statement necklace set with green stones on a display bust",
-              "#collections/statement-jewellery"
-            ],
-            [
-              "Everyday",
-              "images/authentic_necklace_chain.webp",
-              "Fine layered necklaces and rings worn with a white shirt",
-              "/silver-jewellery/everyday-essentials/"
-            ]
-          ]
-        }
+        "bestsellers": false
       }
     },
     {

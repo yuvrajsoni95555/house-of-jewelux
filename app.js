@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261204_noplated';
+    const cacheBust = 'v=20261205_nooccasion';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -1105,6 +1105,13 @@
           ${catRail(circlesHtml(all, base, null), 'Shop by category')}
         </section>` : ''}
 
+        ${H.collectionCards ? `<section class="container lx-section" aria-label="${escHtml(H.collectionCards.title)}">
+          ${head(H.collectionCards.eyebrow, H.collectionCards.title)}
+          <div class="lx-colcards">${H.collectionCards.tiles.map(([t, sub, src, alt, link]) => `<a class="lx-colcard" href="${escHtml(link)}">${img(src, alt)}<span class="lx-colcard-text"><span class="lx-colcard-name">${escHtml(t)}</span><span class="lx-colcard-sub">${escHtml(sub)}</span></span></a>`).join('')}</div>
+        </section>` : ''}
+
+        ${(H.giftsFor || []).length ? `<section class="container lx-section lx-giftsfor" aria-label="Gifts for him and her">${H.giftsFor.map(([t, src, alt, link], i) => `<a class="lx-gf ${i ? 'lx-gf-her' : 'lx-gf-him'}" href="${escHtml(link)}"><span class="lx-gf-img">${img(src, alt)}</span><span class="lx-gf-btn">${escHtml(t)} <span aria-hidden="true">&#9656;</span></span></a>`).join('')}</section>` : ''}
+
         ${H.madeForYou ? `<section class="container lx-section" aria-label="Made for you">
           ${head('Made for you', 'Gold, crafted to your wish')}
           <div class="lx-tiles lx-made">${H.madeForYou.map(([t, d, link]) => `<a class="lx-tile" href="${escHtml(link)}"><span class="lx-tile-label">${escHtml(t)}</span><span class="lx-tile-count">${escHtml(d)}</span></a>`).join('')}</div>
@@ -1123,6 +1130,11 @@
           <div class="lx-occasions">${H.occasions.tiles.map(([t, src, alt, link]) => `<a class="lx-feature lx-wipe" href="${escHtml(link)}">${img(src, alt)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(t)}</span></span></a>`).join('')}</div>
         </section>` : ''}
 
+        ${H.bondCards ? `<section class="container lx-section" aria-label="${escHtml(H.bondCards.title)}">
+          ${head(H.bondCards.eyebrow, H.bondCards.title)}
+          <div class="lx-bondcards">${H.bondCards.tiles.map(([t, src, alt, link]) => `<a class="lx-bondcard" href="${escHtml(link)}"><span class="lx-bondcard-img">${img(src, alt)}</span><span class="lx-bondcard-name">${escHtml(t)}</span></a>`).join('')}</div>
+        </section>` : ''}
+
         ${H.bonds ? `<section class="lx-bonds" aria-label="${escHtml(H.bonds.title)}"><div class="container lx-section">
           ${head(H.bonds.eyebrow, H.bonds.title)}
           <div class="lx-tiles">${H.bonds.tiles.map(([t, d]) => `<a class="lx-tile" href="${escHtml(H.bonds.link)}"><span class="lx-tile-label">${escHtml(t)}</span><span class="lx-tile-count">${escHtml(d)}</span></a>`).join('')}</div>
@@ -1136,7 +1148,7 @@
 
         ${(H.reviews || []).length ? `<section class="container lx-section" aria-label="Client stories">${head('Client stories', 'Moments, made in gold')}<div class="lx-tiles">${H.reviews.map(([q, name]) => `<figure class="lx-tile lx-review"><blockquote>${escHtml(q)}</blockquote><figcaption>${escHtml(name)}</figcaption></figure>`).join('')}</div></section>` : ''}
 
-        ${best.length && !H.occasions ? `<section class="container lx-section" aria-label="Bestsellers">${head('Most loved', 'Bestsellers', base + '?sort=bestselling')}${rail(best, 'bestsellers')}</section>` : ''}
+        ${best.length && !H.occasions && H.bestsellers !== false ? `<section class="container lx-section" aria-label="Bestsellers">${head('Most loved', 'Bestsellers', base + '?sort=bestselling')}${rail(best, 'bestsellers')}</section>` : ''}
 
 
         ${bands.length ? `<section class="container lx-section" aria-label="Shop by price">
