@@ -1186,15 +1186,15 @@
   const BADGE_STYLES = [['new', 'New arrival', { bg: '#5A1A2A', color: '#FFF3F5' }], ['best', 'Bestseller', { bg: '#6A1E33', color: '#FFF3F5' }], ['sale', 'Sale', { grad: 'gold', color: '#1C1417' }],
     ['limited', 'Limited edition', { bg: 'none', color: '#5A1A2A', borderColor: '#5A1A2A', borderWidth: 1 }], ['gift', 'Gift idea', { bg: '#F3E1DC', color: '#5A1A2A' }],
     ['handmade', 'Handcrafted', { bg: '#FBF7F1', color: '#6A1E33', borderColor: '#D9C3A5', borderWidth: 1 }]];
-  const TEXT_STYLES = [['lux', 'Luxury heading', 'h2', 'THE BRIDAL EDIT', { font: 'cinzel', size: 40, case: 'uppercase', letterSpacing: 4, color: '#6A1E33' }],
-    ['editorial', 'Editorial serif', 'h2', 'Where elegance becomes eternal', { font: 'cormorant', size: 44, italic: true, color: '#6A1E33' }],
+  const TEXT_STYLES = [['lux', 'Luxury heading', 'h2', 'THE BRIDAL EDIT', { font: 'bodoni', size: 40, case: 'uppercase', letterSpacing: 4, color: '#6A1E33' }],
+    ['editorial', 'Editorial serif', 'h2', 'Where elegance becomes eternal', { font: 'bodoni', size: 44, italic: true, color: '#6A1E33' }],
     ['display', 'Brand display', 'h2', 'House of Jewelux', { font: 'display', size: 48, color: '#6A1E33' }],
-    ['eyebrow', 'Section eyebrow', 'p', 'NEW COLLECTION', { font: 'manrope', size: 12, case: 'uppercase', letterSpacing: 3, weight: '600', color: '#C56B82' }],
-    ['sub', 'Subheading', 'h3', 'A new chapter of fine jewellery', { font: 'playfair', size: 24, color: '#6A1E33' }],
-    ['body', 'Body text', 'p', 'Add a little bit of body text', { font: 'manrope', size: 16, lineHeight: 1.7, color: '#6C757D' }],
-    ['quote', 'Quote', 'p', '“Indian soul, international elegance.”', { font: 'cormorant', size: 28, italic: true, color: '#5A1A2A' }],
-    ['price', 'Price', 'p', '₹14,613', { font: 'playfair', size: 28, weight: '600', color: '#1C1417' }],
-    ['caption', 'Caption', 'p', 'Add a caption', { font: 'manrope', size: 12, letterSpacing: 1, color: '#6D6D69' }]];
+    ['eyebrow', 'Section eyebrow', 'p', 'NEW COLLECTION', { font: 'jost', size: 12, case: 'uppercase', letterSpacing: 3, weight: '600', color: '#C56B82' }],
+    ['sub', 'Subheading', 'h3', 'A new chapter of fine jewellery', { font: 'bodoni', size: 24, color: '#6A1E33' }],
+    ['body', 'Body text', 'p', 'Add a little bit of body text', { font: 'jost', size: 16, lineHeight: 1.7, color: '#6C757D' }],
+    ['quote', 'Quote', 'p', '“Indian soul, international elegance.”', { font: 'bodoni', size: 28, italic: true, color: '#5A1A2A' }],
+    ['price', 'Price', 'p', '₹14,613', { font: 'bodoni', size: 28, weight: '600', color: '#1C1417' }],
+    ['caption', 'Caption', 'p', 'Add a caption', { font: 'jost', size: 12, letterSpacing: 1, color: '#6D6D69' }]];
   const THEMES = [['ivory', 'Ivory classic', { bg: '#FBF7F1', color: '#6A1E33', borderColor: '#D9C3A5' }], ['espresso', 'Espresso night', { bg: '#1C1417', color: '#FFF3F5', borderColor: '#C56B82' }],
     ['wine', 'Wine royale', { grad: 'wine', color: '#FFF3F5' }], ['gold', 'Champagne gold', { grad: 'gold', color: '#1C1417' }], ['rose', 'Rose blush', { grad: 'rose', color: '#6A1E33' }],
     ['champagne', 'Champagne silk', { grad: 'champagne', color: '#6A1E33' }], ['emerald', 'Emerald velvet', { bg: '#1F4D3A', color: '#FFF3F5', borderColor: '#C56B82' }],
@@ -1717,7 +1717,7 @@
           <div class="full"><label class="check"><input type="checkbox" data-e="newTab" ${o.newTab ? 'checked' : ''}> Open in a new tab</label></div>` : ''}
         ${/^h[1-6]$/.test(it.tag) && !D ? `<div><label for="e-tag">Heading level (SEO)</label>${sel('e-tag', 'data-e="tag"', [1, 2, 3, 4, 5, 6].map((n) => ['h' + n, 'H' + n]), o.tag || it.tag)}</div>` : ''}`)) +
       group('Typography', `
-        <div><label for="e-font">Font</label>${sel('e-font', 'data-e="font"', [['', 'Default'], ['display', 'Lawrence (brand)'], ['cinzel', 'Cinzel'], ['cormorant', 'Cormorant Garamond'], ['playfair', 'Playfair Display'], ['serif', 'Site serif'], ['manrope', 'Manrope'], ['montserrat', 'Montserrat'], ['sans', 'Site sans-serif']], o.font || '')}</div>
+        <div><label for="e-font">Font</label>${sel('e-font', 'data-e="font"', [['', 'Default'], ['bodoni', 'Bodoni Moda'], ['serif', 'Site serif'], ['jost', 'Jost'], ['sans', 'Site sans-serif']], o.font || '')}</div>
         ${numField('e-size', 'Size (px)', 'data-e="size"', o.size, 'Default', 8, 160)}
         <div><label for="e-weight">Weight</label>${sel('e-weight', 'data-e="weight"', [['', 'Default'], ['300', 'Light'], ['400', 'Regular'], ['500', 'Medium'], ['600', 'Semibold'], ['700', 'Bold']], o.weight || '')}</div>
         ${numField('e-lh', 'Line height', 'data-e="lineHeight"', o.lineHeight, 'Default', 0.8, 4, 0.05)}

@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261205_world';
+    const cacheBust = 'v=20261205_fonts3';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -1152,7 +1152,7 @@
           ${(H.gifts || []).length ? `<div class="lx-occasions lx-gifts">${H.gifts.map(([t, d, src, alt, link]) => `<a class="lx-feature lx-wipe" href="${escHtml(link)}">${img(src, alt)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(t)}</span><span>${escHtml(d)}</span></span></a>`).join('')}</div>` : ''}
         </section>` : ''}
 
-        ${H.collectionCards ? `<section class="container lx-section" aria-label="${escHtml(H.collectionCards.title)}">
+        ${H.collectionCards ? `<section class="container lx-section lx-world" aria-label="${escHtml(H.collectionCards.title)}">
           ${head(H.collectionCards.eyebrow, H.collectionCards.title)}
           <div class="lx-colcards">${H.collectionCards.tiles.map(([t, sub, src, alt, link]) => `<a class="lx-colcard" href="${escHtml(link)}">${img(src, alt)}<span class="lx-colcard-text"><span class="lx-colcard-name">${escHtml(t)}</span><span class="lx-colcard-sub">${escHtml(sub)}</span></span></a>`).join('')}</div>
         </section>` : ''}
@@ -4326,8 +4326,8 @@
   }
 
   // Fonts the site already loads (index.html + style.css), so choosing one costs no extra download
-  const FONTS = { serif: 'var(--font-serif, Georgia, serif)', sans: 'var(--font-sans, system-ui, sans-serif)', display: "'Lawrence', Georgia, serif",
-    cinzel: "'Cinzel', Georgia, serif", cormorant: "'Cormorant Garamond', Georgia, serif", playfair: "'Playfair Display', Georgia, serif", manrope: "'Manrope', system-ui, sans-serif", montserrat: "'Montserrat', system-ui, sans-serif" };
+  const FONTS = { serif: 'var(--font-serif, Georgia, serif)', sans: 'var(--font-sans, system-ui, sans-serif)', display: "'Bodoni Moda', Georgia, serif",
+    bodoni: "'Bodoni Moda', Georgia, serif", jost: "'Jost', system-ui, sans-serif" };
   const TEXT_SHADOWS = { none: 'none', soft: '0 2px 8px rgba(0,0,0,.25)', strong: '0 3px 14px rgba(0,0,0,.55)', glow: '0 0 14px rgba(232,211,184,.8)' };
   const ANIMS = { fade: 'hj-a-fade', up: 'hj-a-up', down: 'hj-a-down', left: 'hj-a-left', right: 'hj-a-right', zoom: 'hj-a-zoom', rotate: 'hj-a-rotate',
     pop: 'hj-a-pop', flip: 'hj-a-flip', blur: 'hj-a-blur', bounce: 'hj-a-bounce', drop: 'hj-a-drop', wipe: 'hj-a-wipe' };

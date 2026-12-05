@@ -6,22 +6,6 @@
 
 /* Google Fonts loaded via preconnected <link> in index.html for maximum render performance */
 
-@font-face {
-  font-family: 'Lawrence';
-  src: url('/fonts/Lawrence-Regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lawrence';
-  src: url('/fonts/Lawrence-Bold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* ===================================================================
      HOUSE OF JEWELUX — OFF-WHITE HERITAGE LUXURY PALETTE
@@ -150,9 +134,9 @@
   --shadow-drawer: -6px 0 28px rgba(0, 0, 0, 0.12);
 
   /* Typography */
-  --font-serif: 'Cormorant Garamond', 'Cinzel', 'Lawrence', serif; /* refined mixed-case serif; Cinzel (all caps) stays as fallback */
-  --font-display: 'Playfair Display', 'Cormorant Garamond', serif;
-  --font-sans: 'Manrope', 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif; /* high-contrast Didone, from the brand reference */
+  --font-display: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-sans: 'Jost', 'Futura', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* thin geometric sans, from the brand reference */
 }
 
 /* Base Reset */
@@ -7765,3 +7749,10 @@ main section:is([style*="--color-warm-ivory"], [style*="--color-soft-offwhite"],
   .lx-gf-img, .store-gold .lx-gf-img { width: 165px; clip-path: inset(-200px 0 0 0 round 0 0 91px 0); }
   .lx-gf-her .lx-gf-img { clip-path: inset(-200px 0 0 0 round 0 0 0 91px); }
 }
+/* "The World of House of Jewelux": centred serif heading on a soft full-width band */
+.lx-world { position: relative; padding-top: 3.5rem; padding-bottom: 3.5rem; background: #FDF4F5; box-shadow: 0 0 0 100vmax #FDF4F5; clip-path: inset(0 -100vmax); }
+.lx-world .lx-head { justify-content: center; text-align: center; margin-bottom: 2.5rem; }
+.lx-world .lx-eyebrow { display: none; }
+.lx-world .lx-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.8rem, 3.2vw, 2.9rem); letter-spacing: .01em; color: #1A1A1A; }
+.store-gold .lx-world { background: #F8F2EA; box-shadow: 0 0 0 100vmax #F8F2EA; }
+.lx-home .lx-world .lx-title, .lx-home .lx-world .lx-title span { color: #1A1A1A !important; font-family: var(--font-serif) !important; }
