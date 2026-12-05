@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261205_models';
+    const cacheBust = 'v=20261205_world';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -1105,11 +1105,6 @@
           ${catRail(circlesHtml(all, base, null), 'Shop by category')}
         </section>` : ''}
 
-        ${H.collectionCards ? `<section class="container lx-section" aria-label="${escHtml(H.collectionCards.title)}">
-          ${head(H.collectionCards.eyebrow, H.collectionCards.title)}
-          <div class="lx-colcards">${H.collectionCards.tiles.map(([t, sub, src, alt, link]) => `<a class="lx-colcard" href="${escHtml(link)}">${img(src, alt)}<span class="lx-colcard-text"><span class="lx-colcard-name">${escHtml(t)}</span><span class="lx-colcard-sub">${escHtml(sub)}</span></span></a>`).join('')}</div>
-        </section>` : ''}
-
         ${(H.giftsFor || []).length ? `<section class="container lx-section lx-giftsfor" aria-label="Gifts for him and her">${H.giftsFor.map(([t, src, alt, link], i) => `<a class="lx-gf ${i ? 'lx-gf-her' : 'lx-gf-him'}" href="${escHtml(link)}"><span class="lx-gf-img">${img(src, alt)}</span><span class="lx-gf-btn">${escHtml(t)} <span aria-hidden="true">&#9656;</span></span></a>`).join('')}</section>` : ''}
 
         ${H.madeForYou ? `<section class="container lx-section" aria-label="Made for you">
@@ -1155,6 +1150,11 @@
           ${head('Gifting made easy', 'Shop by price')}
           <div class="lx-tiles">${bands.map(({ b }) => `<a class="lx-tile lx-price" href="${base}?price=${b[0]}"><span class="lx-price-kicker">${b[2] ? (b[3] === Infinity ? 'Premium' : 'Between') : 'Under'}</span><span class="lx-tile-label">${escHtml(b[1].replace(/^Under /, ''))}</span></a>`).join('')}</div>
           ${(H.gifts || []).length ? `<div class="lx-occasions lx-gifts">${H.gifts.map(([t, d, src, alt, link]) => `<a class="lx-feature lx-wipe" href="${escHtml(link)}">${img(src, alt)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(t)}</span><span>${escHtml(d)}</span></span></a>`).join('')}</div>` : ''}
+        </section>` : ''}
+
+        ${H.collectionCards ? `<section class="container lx-section" aria-label="${escHtml(H.collectionCards.title)}">
+          ${head(H.collectionCards.eyebrow, H.collectionCards.title)}
+          <div class="lx-colcards">${H.collectionCards.tiles.map(([t, sub, src, alt, link]) => `<a class="lx-colcard" href="${escHtml(link)}">${img(src, alt)}<span class="lx-colcard-text"><span class="lx-colcard-name">${escHtml(t)}</span><span class="lx-colcard-sub">${escHtml(sub)}</span></span></a>`).join('')}</div>
         </section>` : ''}
 
         ${fresh.length ? `<section class="container lx-section" aria-label="New arrivals">${head('Just in', 'New arrivals', base + '?sort=new')}${rail(fresh, 'new arrivals')}</section>` : ''}
