@@ -7723,3 +7723,45 @@ main section:is([style*="--color-warm-ivory"], [style*="--color-soft-offwhite"],
 /* Promise boxes stand out from the white page: soft store tint, clear border and a coloured top edge */
 .lx-trust .lx-trust-item { background: linear-gradient(180deg, #FBEEF1 0%, #FFFFFF 100%) !important; border: 1px solid rgba(122, 31, 61, .2) !important; border-top: 3px solid var(--sv-wine, #7A1F3D) !important; box-shadow: 0 8px 22px rgba(74, 16, 32, .08) !important; }
 .store-gold .lx-trust .lx-trust-item { background: linear-gradient(180deg, #F3EADF 0%, #FFFFFF 100%) !important; border-color: rgba(107, 74, 46, .25) !important; border-top-color: #6B4A2E !important; box-shadow: 0 8px 22px rgba(58, 36, 24, .08) !important; }
+/* Gifts for Him / Her models are cut-outs: they sit straight on the soft panel colour */
+.lx-gf-img { background: #F6D9DF; } .store-gold .lx-gf-img { background: #EADBC6; }
+.lx-gf-img img { object-position: center 8%; }
+/* Gifts for Him / Her, reference layout: one soft panel with a big round end, the model standing in it and rising above its top edge, and a long button running in under the model */
+.lx-gf { height: 300px; }
+.lx-gf::before { top: 52px; border-radius: 0 160px 160px 0; background: linear-gradient(90deg, rgba(249, 228, 232, 0) 0%, #FBE7EB 35%, #F7DCE2 100%); }
+.lx-gf-her::before { border-radius: 160px 0 0 160px; background: linear-gradient(270deg, rgba(249, 228, 232, 0) 0%, #FBE7EB 35%, #F7DCE2 100%); }
+.lx-gf-img, .store-gold .lx-gf-img { top: 0; bottom: 0; right: 14%; left: auto; width: 230px; z-index: 2; overflow: hidden; border-radius: 0; background: none; }
+.lx-gf-her .lx-gf-img { right: auto; left: 14%; border-radius: 0; }
+.lx-gf-img img { width: 100%; height: 140%; object-fit: cover; object-position: center top; }
+.lx-gf-her .lx-gf-img img { height: 155%; }
+.lx-gf:hover .lx-gf-img img { transform: none; }
+.lx-gf-btn { top: 58%; left: 7%; right: 28%; justify-content: center; padding: .85rem 2rem; border-radius: 12px; font-size: 1.75rem; }
+.lx-gf-her .lx-gf-btn { left: 28%; right: 7%; }
+.store-gold .lx-gf::before { background: linear-gradient(90deg, rgba(234, 219, 198, 0) 0%, #F3EADF 35%, #EADBC6 100%); }
+.store-gold .lx-gf-her::before { background: linear-gradient(270deg, rgba(234, 219, 198, 0) 0%, #F3EADF 35%, #EADBC6 100%); }
+@media (max-width: 767px) {
+  .lx-gf { height: 220px; } .lx-gf::before { top: 38px; border-radius: 0 110px 110px 0; } .lx-gf-her::before { border-radius: 110px 0 0 110px; }
+  .lx-gf-img, .store-gold .lx-gf-img { width: 160px; right: 6%; } .lx-gf-her .lx-gf-img { left: 6%; right: auto; }
+  .lx-gf-btn { left: 4%; right: 30%; font-size: 1.15rem; padding: .6rem 1rem; } .lx-gf-her .lx-gf-btn { left: 30%; right: 4%; }
+}
+.lx-gf-img, .store-gold .lx-gf-img { right: 6%; } .lx-gf-her .lx-gf-img { left: 6%; right: auto; }
+.lx-gf-btn { left: 7%; right: 20%; padding-right: 9rem; } .lx-gf-her .lx-gf-btn { left: 20%; right: 7%; padding-right: 2rem; padding-left: 9rem; }
+@media (max-width: 767px) { .lx-gf-btn { left: 4%; right: 22%; padding-right: 5.5rem; } .lx-gf-her .lx-gf-btn { left: 22%; right: 4%; padding-right: 1rem; padding-left: 5.5rem; } }
+@media (max-width: 767px) { .lx-gf-btn { padding-right: 6.25rem; } .lx-gf-her .lx-gf-btn { padding-right: .75rem; padding-left: 6.25rem; } }
+/* Show the model's full width (shoulders included) and trim only the bottom; the lower outer corner follows the panel's curve */
+.lx-gf-img, .store-gold .lx-gf-img { width: 290px; border-radius: 0 0 110px 0; }
+.lx-gf-her .lx-gf-img { border-radius: 0 0 0 110px; }
+.lx-gf-img img, .lx-gf-her .lx-gf-img img { width: 100%; height: auto; object-fit: initial; }
+@media (max-width: 767px) { .lx-gf-img, .store-gold .lx-gf-img { width: 185px; border-radius: 0 0 75px 0; } .lx-gf-her .lx-gf-img { border-radius: 0 0 0 75px; } }
+@media (min-width: 768px) { .lx-gf-btn { padding-right: 10rem; } .lx-gf-her .lx-gf-btn { padding-right: 1.5rem; padding-left: 10.5rem; } }
+@media (max-width: 767px) { .lx-gf-img, .store-gold .lx-gf-img { width: 165px; } .lx-gf-btn, .lx-gf-her .lx-gf-btn { left: 4%; right: 4%; padding: .6rem 1.1rem; } .lx-gf-btn { justify-content: flex-start; } .lx-gf-her .lx-gf-btn { justify-content: flex-end; } }
+@media (max-width: 767px) { .lx-gf-btn { font-size: 1.05rem; gap: .5rem; } }
+/* Models end flat on the panel bottom edge; no rounded cut through the clothes */
+.lx-gf-img, .lx-gf-her .lx-gf-img, .store-gold .lx-gf-img { border-radius: 0 !important; }
+/* Clip each model to the panel's round end: the photo box starts at the card edge (padding keeps the model where it was), so its rounded bottom corner matches the panel curve (radius = half the 248px panel height) */
+.lx-gf-img, .store-gold .lx-gf-img { right: 0; padding-right: 6%; width: 290px; box-sizing: content-box; clip-path: inset(-200px 0 0 0 round 0 0 124px 0); }
+.lx-gf-her .lx-gf-img { left: 0; right: auto; padding-right: 0; padding-left: 6%; clip-path: inset(-200px 0 0 0 round 0 0 0 124px); }
+@media (max-width: 767px) {
+  .lx-gf-img, .store-gold .lx-gf-img { width: 165px; clip-path: inset(-200px 0 0 0 round 0 0 91px 0); }
+  .lx-gf-her .lx-gf-img { clip-path: inset(-200px 0 0 0 round 0 0 0 91px); }
+}

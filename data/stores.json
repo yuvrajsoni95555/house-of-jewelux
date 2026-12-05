@@ -29,8 +29,8 @@
       },
       "home": {
         "giftsFor": [
-          ["Gifts for Him", "images/authentic_mens_sherwani_jewel.jpg", "A groom in a sherwani with jewelled buttons", "/silver-jewellery/brooches/"],
-          ["Gifts for Her", "images/pillar_timeless_elegance_model.jpg", "A woman wearing a necklace, earrings, rings and a bracelet set with green stones", "/silver-jewellery/gifting/"]
+          ["Gifts for Him", "images/gifts_for_him_model.webp", "A man in a black bandhgala with arms folded", "/silver-jewellery/brooches/"],
+          ["Gifts for Her", "images/gifts_for_her_model.webp", "A smiling woman in a wine top wearing earrings and a fine bracelet", "/silver-jewellery/gifting/"]
         ],
         "collectionCards": { "eyebrow": "Our collections", "title": "Find your collection", "tiles": [
             ["Bridal Glow", "Bridal & Occasion Collection", "images/authentic_rings_couple_hands.webp", "A couple's hands wearing silver wedding rings", "/silver-jewellery/?tag=bridal-jewellery"],
