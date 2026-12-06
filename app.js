@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261206_footer';
+    const cacheBust = 'v=20261206_size25';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -1532,7 +1532,7 @@
   }
 
   // Ring sizes on the Indian scale with inner circumference in mm
-  const RING_SIZES = [[5, 44.8], [6, 45.9], [7, 47.1], [8, 48.1], [9, 49], [10, 50], [11, 50.9], [12, 51.8], [13, 52.8], [14, 54], [15, 55], [16, 55.9], [17, 56.9], [18, 57.8], [19, 59.1], [20, 60], [21, 60.9], [22, 61.9], [23, 62.8], [24, 63.8]];
+  const RING_SIZES = [[5, 44.8], [6, 45.9], [7, 47.1], [8, 48.1], [9, 49], [10, 50], [11, 50.9], [12, 51.8], [13, 52.8], [14, 54], [15, 55], [16, 55.9], [17, 56.9], [18, 57.8], [19, 59.1], [20, 60], [21, 60.9], [22, 61.9], [23, 62.8], [24, 63.8], [25, 64.7]];
   function ringSizeHtml(p) {
     return `<div class="pdp-ringsize" data-hj-id="pdp-ringsize">
         <div class="pdp-rs-card">
