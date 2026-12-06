@@ -7860,3 +7860,5 @@ body:not([data-store-home="1"]) .store-switch { display: none; }
 .pdp-theme-gold .pdp-rs-confirm { background: linear-gradient(135deg, #8A6440, #4A3020); }
 .pdp-rs-confirm:disabled { opacity: .45; cursor: not-allowed; }
 @media (max-width: 560px) { .pdp-rs-grid { gap: .5rem; } .pdp-rs-grid button span { font-size: .7rem; } .pdp-rs-confirm { padding: 0 1.6rem; } }
+/* Gold store: the wave above the footer matches the brown footer (its SVG fill is the silver dark #1C1417) */
+body[data-store="gold"] .pepite-wave-divider path { fill: #1A120E; }
