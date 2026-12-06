@@ -7881,3 +7881,7 @@ body[data-store="gold"] .pepite-wave-divider path { fill: #1A120E; }
 
 /* Photo icons: no white ring around the square icon box */
 .lx-pills-photo .lx-pill-icon { box-shadow: none; }
+
+/* Consultation banner: the photo fills its side of the pill, no inner padding */
+.store-gold a.lx-strip-photo .lx-strip-img { padding: 0; display: block; border-left: 0; border-top: 0; }
+.store-gold a.lx-strip-photo .lx-strip-img img { display: block; }
