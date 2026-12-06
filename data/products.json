@@ -4410,5 +4410,93 @@
       "statement-jewellery"
     ],
     "productType": "brooches"
+  },
+  {
+    "id": "HJ-RNG-001-COPY",
+    "handle": "the-celestial-radiance-925-solitaire-ring-hj-rng-001-copy",
+    "name": "The Celestial Radiance 925 Solitaire Ring (copy)",
+    "category": "rings",
+    "collection": "silver-edit",
+    "price": 15448,
+    "compareAtPrice": 20899,
+    "discountPercent": 26,
+    "rating": "4.7",
+    "reviewsCount": 38,
+    "badge": "Bestseller",
+    "tag": "Silver Flagship",
+    "image": "images/authentic_solitaire_ring.webp",
+    "hoverImage": "images/authentic_diamond_ring_macro.webp",
+    "gallery": [
+      "images/authentic_solitaire_ring.webp",
+      "images/authentic_diamond_ring_macro.webp",
+      "images/authentic_chelsea_ring.webp",
+      "images/authentic_rings_couple_hands.webp"
+    ],
+    "metal": "BIS Hallmarked 925 Sterling Silver (Anti-Tarnish Rhodium Finish)",
+    "stone": "2.5ct Certified Lab Moissanite (D-Flawless)",
+    "purity": "Stamped 925 Hallmarked",
+    "cut": "Hearts & Arrows Ideal Brilliant",
+    "clarity": "VVS1 Laboratory Certified",
+    "dimensions": "8.5mm Center Stone • 2.0mm Pavé Band",
+    "certificate": "BIS Hallmarked 925 Silver • Specialist Gemological Inspection Card",
+    "description": "Architectural 6-prong crown setting cradling a radiant 2.5-carat lab-grown moissanite. Dipped in liquid rhodium for lifelong anti-tarnish luster.",
+    "isSilver": true,
+    "isGold": false,
+    "isNew": true,
+    "stockStatus": "In Stock",
+    "sku": "HJ-RNG-001-COPY",
+    "weight": "3.5g",
+    "specifications": [
+      {
+        "label": "Base Metal",
+        "value": "Solid 925 Sterling Silver"
+      },
+      {
+        "label": "Plating",
+        "value": "Anti-Tarnish Rhodium"
+      },
+      {
+        "label": "Hallmark",
+        "value": "BIS 925 Hallmarked & Stamped"
+      },
+      {
+        "label": "Stone Type",
+        "value": "2.5ct Certified Lab Moissanite (D-Flawless)"
+      },
+      {
+        "label": "Hypoallergenic",
+        "value": "100% Nickel-Free & Lead-Free"
+      },
+      {
+        "label": "Water Resistance",
+        "value": "Water-Safe & Anti-Tarnish Coating"
+      }
+    ],
+    "imageStatus": "Verified Authentic Photography",
+    "imageVerification": "Authentic fine jewellery studio reference for Jaipur Atelier Spec HJ-RNG-001 - Zero AI Imagery",
+    "materials": [
+      "silver",
+      "diamond"
+    ],
+    "primaryMaterial": "diamond",
+    "collections": [
+      "architectural-jewellery",
+      "contemporary-jewellery",
+      "everyday-luxury",
+      "fine-jewellery",
+      "modern-art",
+      "nature-inspired"
+    ],
+    "productType": "rings",
+    "imageAlt": "Cocktail ring with a large oval green gemstone in a halo of clear stones, on dark wood",
+    "hoverImageAlt": "Rose gold ring with a cushion-cut pink gemstone, halo and pavé band",
+    "galleryAlt": [
+      "Cocktail ring with a large oval green gemstone in a halo of clear stones, on dark wood",
+      "Rose gold ring with a cushion-cut pink gemstone, halo and pavé band",
+      "Hand wearing an oval solitaire ring with a pavé band",
+      "Couple holding hands, the bride wearing a solitaire ring"
+    ],
+    "status": "draft",
+    "updatedAt": "2026-12-06T19:20:44.562Z"
   }
 ]
