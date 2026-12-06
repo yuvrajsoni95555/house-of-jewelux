@@ -7862,3 +7862,19 @@ body:not([data-store-home="1"]) .store-switch { display: none; }
 @media (max-width: 560px) { .pdp-rs-grid { gap: .5rem; } .pdp-rs-grid button span { font-size: .7rem; } .pdp-rs-confirm { padding: 0 1.6rem; } }
 /* Gold store: the wave above the footer matches the brown footer (its SVG fill is the silver dark #1C1417) */
 body[data-store="gold"] .pepite-wave-divider path { fill: #1A120E; }
+/* Gifts for Him / Her: one geometry for every screen. Sizes are in card-width units (cqi), both models share one height,
+   top and bottom, and each photo box ends on the panel's round end with the same curve, so no straight photo edge shows. */
+.lx-gf { container-type: inline-size; height: auto; aspect-ratio: 2.15; }
+.lx-gf::before { top: 17%; border-radius: 0 19.3cqi 19.3cqi 0; }
+.lx-gf-her::before { border-radius: 19.3cqi 0 0 19.3cqi; }
+.lx-gf-img, .store-gold .lx-gf-img, .lx-gf-her .lx-gf-img { top: auto; bottom: 0; height: 46.5cqi; width: auto; overflow: hidden; }
+.lx-gf-img img, .lx-gf-her .lx-gf-img img { width: 100%; max-width: none; height: auto; object-fit: initial; }
+/* him: the source's folded arms reach its side edges from row 980 of 1536, so show rows 40-950 only */
+.lx-gf-him .lx-gf-img { right: 0; left: auto; aspect-ratio: 1024 / 910; border-radius: 0 0 19.3cqi 0; }
+.lx-gf-him .lx-gf-img img { margin-top: -3.9%; }
+/* her: head to gown neckline (rows 0-620 of 667) */
+.lx-gf-her .lx-gf-img, .store-gold .lx-gf-her .lx-gf-img { left: 0; right: auto; aspect-ratio: 879 / 620; border-radius: 0 0 0 19.3cqi; }
+.lx-gf-btn { left: 4cqi; right: 44cqi; font-size: clamp(.8rem, 4.2cqi, 1.75rem); padding: .6em 1.1em; }
+.lx-gf-her .lx-gf-btn { left: 30cqi; right: 4cqi; justify-content: flex-end; }
+@media (min-width: 768px) and (max-width: 991px) { .lx-giftsfor { grid-template-columns: 1fr; gap: 1.5rem; } }
+@media (max-width: 400px) { .lx-gf-btn { font-size: .74rem; padding: .6em .8em; } }
