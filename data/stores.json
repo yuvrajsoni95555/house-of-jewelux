@@ -202,8 +202,16 @@
             "seal",
             "craft",
             "truck"
+          ],
+          "images": [
+            "images/gold_assure_shield.webp",
+            "images/gold_assure_seal.webp",
+            "images/gold_assure_lens.webp",
+            "images/gold_assure_truck.webp"
           ]
         },
+        "stripImage": "images/gold_assure_gift.webp",
+        "stripLink": "#appointment",
         "strip": [
           [
             "Private consultation",

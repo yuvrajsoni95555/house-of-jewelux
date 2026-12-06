@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261206_storefix';
+    const cacheBust = 'v=20261206_assure7';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -1100,8 +1100,9 @@
 
         ${H.assure ? `<section class="container lx-section lx-assure" aria-label="${escHtml(H.assure.title)}">
           ${head(H.assure.eyebrow, H.assure.title)}
-          <ul class="lx-pills">${(H.promise || []).map(([t, d], i) => `<li><span class="lx-pill-icon" aria-hidden="true">${PILL_ICONS[(H.assure.icons || [])[i]] || PILL_ICONS.gem}</span><span><strong>${escHtml(t)}</strong><br>${escHtml(d)}</span></li>`).join('')}</ul>
-          ${H.strip ? `<p class="lx-strip">${H.strip.map(([t, d]) => `<span><strong>${escHtml(t)}</strong>${escHtml(d)}</span>`).join('')}</p>` : ''}
+          <ul class="lx-pills${(H.assure.images || []).length ? ' lx-pills-photo' : ''}">${(H.promise || []).map(([t, d], i) => `<li><span class="lx-pill-icon" aria-hidden="true">${(H.assure.images || [])[i] ? img(H.assure.images[i], '') : PILL_ICONS[(H.assure.icons || [])[i]] || PILL_ICONS.gem}</span><span><strong>${escHtml(t)}</strong><br>${escHtml(d)}</span></li>`).join('')}</ul>
+          ${H.strip && H.stripImage ? `<a class="lx-strip lx-strip-photo" href="${escHtml(H.stripLink || '#appointment')}"><span class="lx-strip-img">${img(H.stripImage, '')}</span>${H.strip.map(([t, d]) => `<span class="lx-strip-text"><strong>${escHtml(t)}</strong>${escHtml(d)}.</span>`).join('')}<span class="lx-strip-arrow" aria-hidden="true">&rarr;</span></a>`
+            : H.strip ? `<p class="lx-strip">${H.strip.map(([t, d]) => `<span><strong>${escHtml(t)}</strong>${escHtml(d)}</span>`).join('')}</p>` : ''}
         </section>` : ''}
 
         ${all.length && H.categoryRail !== false ? `<section class="container lx-section ${(store.slides || []).length ? 'lx-cats-under' : ''}" aria-label="Shop by category">

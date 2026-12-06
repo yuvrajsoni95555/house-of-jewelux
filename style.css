@@ -7772,3 +7772,51 @@ body .store-gold .lx-bond-photo .lx-tile-count { font-size: .95rem; line-height:
   body .store-gold .lx-bond-photo .lx-tile-label { font-size: 1.5rem; }
   body .store-gold .lx-bond-photo .lx-tile-count { font-size: .85rem; }
 }
+/* Gold assurance: cream pill cards with 3D gold icons, and a gift-box consultation banner (user sample) */
+.lx-pills-photo li { gap: 1.1rem; padding: 1rem 1.6rem 1rem 1rem; border: 1.5px solid #C9A46A; background: linear-gradient(120deg, #FCF4EA, #F5E4CC); box-shadow: 0 10px 26px rgba(120, 84, 40, .12); font-size: .9rem; color: #3A2418; }
+.lx-pills-photo .lx-pill-icon { width: 76px; height: 76px; border-radius: 0; background: none; padding-right: 1rem; box-sizing: content-box; border-right: 1px solid rgba(160, 120, 70, .45); }
+.lx-pills-photo .lx-pill-icon img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.lx-pills-photo strong { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 600; color: #2A1A10; }
+a.lx-strip-photo { position: relative; overflow: hidden; display: flex; align-items: center; gap: 2rem; min-height: 150px; margin-top: 1.75rem; padding: 0 2rem 0 0; border: 1.5px solid #C9A46A; border-radius: 999px; background: linear-gradient(100deg, #F6E6CF, #FBF1E4 55%, #F3DFC4); box-shadow: 0 14px 34px rgba(120, 84, 40, .14); color: #2A1A10; text-align: left; text-decoration: none; }
+.lx-strip-photo .lx-strip-img { flex: none; align-self: stretch; width: 34%; border-right: 1px solid rgba(160, 120, 70, .45); }
+.lx-strip-photo .lx-strip-img img { width: 100%; height: 100%; object-fit: cover; object-position: left center; -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
+.store-gold a.lx-strip-photo .lx-strip-text { flex: 1; padding: 0; gap: .35rem; font-size: clamp(1rem, 1.4vw, 1.35rem); }
+.lx-strip-photo .lx-strip-text strong { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.8vw, 2.6rem); font-weight: 600; }
+.lx-strip-photo .lx-strip-arrow { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #C9A46A, #6B4A2E); color: #fff; font-size: 1.4rem; }
+.store-gold .lx-strip-photo .lx-strip-text + .lx-strip-arrow { border: 0; padding: 0; }
+@media (max-width: 767px) {
+  .lx-pills-photo li { flex-direction: row; text-align: left; border-radius: 22px; padding: .8rem; gap: .8rem; }
+  .lx-pills-photo .lx-pill-icon { width: 54px; height: 54px; padding-right: .6rem; }
+  .lx-pills-photo strong { font-size: .98rem; }
+  a.lx-strip-photo { flex-direction: column; align-items: stretch; gap: 1rem; padding: 0 0 1.25rem; border-radius: 26px; }
+  .lx-strip-photo .lx-strip-img { width: 100%; height: 150px; border-right: 0; }
+  .lx-strip-photo .lx-strip-img img { -webkit-mask-image: none; mask-image: none; object-position: center; }
+  .store-gold a.lx-strip-photo .lx-strip-text { padding: 0 1.25rem; }
+  .lx-strip-photo .lx-strip-arrow { position: absolute; right: 1rem; bottom: 1rem; width: 44px; height: 44px; }
+}
+.store-gold a.lx-strip-photo { background: linear-gradient(100deg, #F6E6CF, #FBF1E4 55%, #F3DFC4); color: #2A1A10; }
+@media (min-width: 768px) {
+  .lx-pills-photo li { gap: .8rem; padding: .85rem 1.2rem .85rem .85rem; }
+  .lx-pills-photo .lx-pill-icon { width: 62px; height: 62px; padding-right: .7rem; }
+  .lx-pills-photo strong { font-size: 1rem; white-space: nowrap; }
+}
+@media (max-width: 767px) { .lx-pills.lx-pills-photo { grid-template-columns: 1fr; gap: .75rem; } }
+/* v2 of the gold assurance sample: round silk icons, dark bronze consultation banner */
+.lx-pills-photo .lx-pill-icon img { border-radius: 50%; mix-blend-mode: normal; transform: scale(1.06); box-shadow: 0 6px 14px rgba(74, 46, 28, .28); }
+.lx-pills-photo .lx-pill-icon { border-right-color: #C9A46A; }
+.store-gold a.lx-strip-photo { border: 2px solid #C9A46A; background: radial-gradient(120% 140% at 70% 30%, #6E4A30 0%, #4E321F 45%, #3A2416 100%); color: #F6EBDD; box-shadow: 0 16px 36px rgba(58, 36, 22, .3); }
+.lx-strip-photo .lx-strip-img { border-right: 0; width: 36%; }
+.lx-strip-photo .lx-strip-img img { -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+.store-gold a.lx-strip-photo .lx-strip-text { border-left: 2px solid #C9A46A; padding-left: 2rem; color: #EADBC8; }
+.store-gold .lx-strip-photo .lx-strip-text strong { color: #F6EBDD; font-weight: 500; }
+.lx-strip-photo .lx-strip-arrow { position: relative; background: transparent; border: 2px solid #C9A46A; color: #F6EBDD; margin-left: 9rem; }
+.lx-strip-photo .lx-strip-arrow::before { content: ''; position: absolute; right: 100%; top: 50%; width: 8rem; height: 1.5px; background: linear-gradient(90deg, transparent, #C9A46A); }
+@media (max-width: 1100px) { .lx-strip-photo .lx-strip-arrow { margin-left: 2rem; } .lx-strip-photo .lx-strip-arrow::before { width: 1.5rem; } }
+@media (max-width: 767px) {
+  .store-gold a.lx-strip-photo .lx-strip-text { border-left: 0; padding: 0 4.5rem 0 1.25rem; }
+  .lx-strip-photo .lx-strip-img { width: 100%; }
+  .lx-strip-photo .lx-strip-img img { -webkit-mask-image: none; mask-image: none; }
+  .lx-strip-photo .lx-strip-arrow { margin: 0; } .lx-strip-photo .lx-strip-arrow::before { display: none; }
+}
+.store-gold .lx-strip-photo .lx-strip-text + .lx-strip-arrow { border: 2px solid #C9A46A; }
+@media (max-width: 767px) { .store-gold .lx-strip-photo .lx-strip-arrow { position: absolute; right: 1rem; bottom: 1.1rem; width: 44px; height: 44px; } }
