@@ -218,30 +218,7 @@
             "At our Jaipur atelier or on a video call"
           ]
         ],
-        "occasions": {
-          "eyebrow": "Shop by occasion",
-          "title": "Gold for every moment",
-          "tiles": [
-            [
-              "Bridal",
-              "images/pillar_heritage_craft_temple.webp",
-              "Bride in a gold silk saree wearing a long temple necklace",
-              "#appointment"
-            ],
-            [
-              "Festive",
-              "images/pillar_contemporary_luxury.webp",
-              "Woman in a red saree wearing a gold choker and bangles",
-              "#appointment"
-            ],
-            [
-              "Everyday",
-              "images/user_flagship_hero_model.webp",
-              "Fine gold chains and rings worn with a white shirt",
-              "#appointment"
-            ]
-          ]
-        },
+        "bestsellers": false,
         "milestones": {
           "title": "Milestone Moments",
           "text": "Gold for the days you will always remember.",
