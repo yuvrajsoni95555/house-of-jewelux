@@ -1055,7 +1055,9 @@
       .concat(cats.filter((c) => c.maxPrice || c.all).map((c) => ({ c, list: all.filter((p) => inCategory(c, p)).sort((a, b) => a.price - b.price) })))
       .filter((x) => x.list.length);
     const used = new Set();
+    const own = ((state.stores.stores || []).find((s) => base === '/' + s.slug + '/') || {}).categoryImages || {}; // a store's chosen category photos win over product photos
     circles.forEach((x) => {
+      if (own[x.c.id]) { x.image = own[x.c.id]; return; }
       const word = (x.c.types || [])[0] ? String(x.c.types[0]).replace(/s$/, '') : '';
       const pick = x.list.find((p) => p.image && !used.has(p.image) && (!word || new RegExp(word, 'i').test(p.imageAlt || '')))
         || x.list.find((p) => p.image && !used.has(p.image)) || x.list[0];

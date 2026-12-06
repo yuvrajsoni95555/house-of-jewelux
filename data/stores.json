@@ -3,6 +3,7 @@
     {
       "slug": "silver-jewellery",
       "finish": "silver",
+      "categoryImages": { "rings": "images/cat_rings.webp", "earrings": "images/cat_earrings.webp", "necklaces": "images/cat_necklaces.webp", "bracelets": "images/cat_bracelets.webp", "brooches": "images/cat_brooches.webp", "everyday-essentials": "images/cat_everyday.webp", "gifting": "images/cat_gifting.webp" },
       "name": "Silver Jewellery",
       "menu": "Silver",
       "tagline": "BIS hallmarked 925 sterling silver with an anti-tarnish rhodium finish.",
