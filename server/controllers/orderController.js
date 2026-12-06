@@ -120,7 +120,7 @@ const trackOrder = async (req, res, next) => {
         estimatedDelivery: matched.estimatedDelivery || null,
         shippingCity: matched.shippingAddress && matched.shippingAddress.city ? matched.shippingAddress.city : null,
         itemCount: matched.items ? matched.items.length : 0,
-        items: (matched.items || []).map((i) => ({ name: i.name, quantity: i.quantity, metal: i.metal, image: i.image })),
+        items: (matched.items || []).map((i) => ({ name: i.name, quantity: i.quantity, metal: i.metal, image: i.image, size: i.size })),
         total: matched.pricing ? matched.pricing.grandTotal : null
       }
     });

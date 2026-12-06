@@ -7824,3 +7824,39 @@ a.lx-strip-photo { position: relative; overflow: hidden; display: flex; align-it
 .store-switch.is-away { opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%) translateY(-8px); }
 .store-switch { transition: top .25s ease, opacity .3s ease, transform .3s ease, visibility .3s; }
 body:not([data-store-home="1"]) .store-switch { display: none; }
+/* Ring size picker on ring product pages, with a "find your fit" sheet (app.js ringSizeHtml / initRingSize) */
+.pdp-ringsize { --rs-accent: #7A1F3D; --rs-tint: #FBF1F3; margin: 1.1rem 0 1.25rem; }
+.pdp-theme-gold .pdp-ringsize { --rs-accent: #6B4A2E; --rs-tint: #F8F2EA; }
+.pdp-rs-card { position: relative; z-index: 1; padding: 1.1rem 1.25rem 1.25rem; border: 1px solid #ECE4DC; border-radius: 18px; background: #fff; box-shadow: 0 6px 18px rgba(40, 24, 16, .06); }
+.pdp-rs-label { margin: 0 0 .7rem; font-weight: 600; font-size: .95rem; color: #2A1A10; }
+.pdp-rs-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 54px; padding: 0 1.1rem; border: 1px solid #E4DCD4; border-radius: 14px; }
+.pdp-rs-pick { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 0; border: 0; background: none; font: inherit; font-weight: 600; color: #2A1A10; cursor: pointer; }
+.pdp-ringsize:not(.has-size) .pdp-rs-value { color: #8A7C72; font-weight: 500; }
+.pdp-rs-find { padding: .3rem 0; border: 0; border-bottom: 1.5px dotted #2A1A10; background: none; font: inherit; font-weight: 600; font-size: .92rem; color: #2A1A10; cursor: pointer; }
+.pdp-rs-note { margin: -10px 1.25rem 0; padding: 1.1rem 1rem .6rem; border-radius: 0 0 16px 16px; background: var(--rs-tint); text-align: center; font-size: .85rem; color: var(--rs-accent); }
+.pdp-rs-sheet { width: min(560px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; background: #FBF8F4; display: flex; flex-direction: column; color: #2A1A10; }
+.pdp-rs-sheet:not([open]) { display: none; }
+.pdp-rs-sheet::backdrop { background: rgba(20, 12, 8, .45); }
+.pdp-rs-head { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.5rem 1rem; }
+.pdp-rs-head h2 { margin: 0; font-family: var(--font-sans); font-size: 1.3rem; font-weight: 600; }
+.pdp-rs-head p { margin: .35rem 0 0; font-size: .85rem; color: #6D6259; }
+.pdp-rs-close { flex: none; width: 40px; height: 40px; border: 0; background: none; font-size: 1.9rem; line-height: 1; color: #2A1A10; cursor: pointer; }
+.pdp-rs-body { flex: 1; overflow-y: auto; padding: 0 1.25rem 1.25rem; }
+.pdp-rs-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #000; object-fit: cover; }
+.pdp-rs-grid-card { margin-top: 1.25rem; padding: 1.25rem; border-radius: 18px; background: #fff; }
+.pdp-rs-grid-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+.pdp-rs-grid-head p { margin: 0; font-size: 1.05rem; }
+.pdp-rs-chosen { font-weight: 600; }
+.pdp-rs-grid-head a { font-weight: 600; font-size: .9rem; color: #2A1A10; text-decoration: none; border-bottom: 1.5px dotted #2A1A10; }
+.pdp-rs-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7rem; }
+.pdp-rs-grid button { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .7rem .2rem; border: 1px solid #E4DCD4; border-radius: 12px; background: #fff; font: inherit; color: #5A5049; cursor: pointer; transition: border-color .2s, background .2s; }
+.pdp-rs-grid button b { font-weight: 500; font-size: 1.1rem; color: #2A1A10; }
+.pdp-rs-grid button span { font-size: .78rem; }
+.pdp-rs-grid button:hover { border-color: var(--rs-accent); }
+.pdp-rs-grid button[aria-checked="true"] { border: 1.5px solid #2A1A10; background: #F7F2EE; }
+.pdp-rs-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; border-top: 1px solid #ECE4DC; background: #fff; }
+.pdp-rs-price { font-size: 1.3rem; font-weight: 600; }
+.pdp-rs-confirm { min-height: 50px; padding: 0 2.6rem; border: 0; border-radius: 999px; background: var(--rs-accent); color: #fff; font: inherit; font-weight: 600; font-size: 1rem; cursor: pointer; }
+.pdp-theme-gold .pdp-rs-confirm { background: linear-gradient(135deg, #8A6440, #4A3020); }
+.pdp-rs-confirm:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 560px) { .pdp-rs-grid { gap: .5rem; } .pdp-rs-grid button span { font-size: .7rem; } .pdp-rs-confirm { padding: 0 1.6rem; } }

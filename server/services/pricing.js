@@ -23,7 +23,8 @@ function priceCart(items, couponCode, isGiftBox) {
     const quantity = Math.min(MAX_QTY, Math.max(1, parseInt(item.quantity, 10) || 1));
     const itemTotal = prod.price * quantity;
     subtotal += itemTotal;
-    lines.push({ id: prod.id, name: prod.name, sku: prod.sku || '', price: prod.price, metal: prod.metal || '', quantity, image: prod.image, itemTotal });
+    const size = parseInt(item.size, 10); // ring size (Indian scale) picked on the product page
+    lines.push({ id: prod.id, name: prod.name, sku: prod.sku || '', price: prod.price, metal: prod.metal || '', quantity, image: prod.image, itemTotal, ...(size >= 1 && size <= 30 ? { size } : {}) });
   }
   let discount = 0;
   let appliedCoupon = null;

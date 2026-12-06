@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261206_switch2';
+    const cacheBust = 'v=20261206_ringsize';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -1531,14 +1531,76 @@
     g.querySelector('.pdp-main').addEventListener('click', () => openLightbox(shots, at, show));
   }
 
+  // Ring sizes on the Indian scale with inner circumference in mm
+  const RING_SIZES = [[5, 44.8], [6, 45.9], [7, 47.1], [8, 48.1], [9, 49], [10, 50], [11, 50.9], [12, 51.8], [13, 52.8], [14, 54], [15, 55], [16, 55.9], [17, 56.9], [18, 57.8], [19, 59.1], [20, 60], [21, 60.9], [22, 61.9], [23, 62.8], [24, 63.8]];
+  function ringSizeHtml(p) {
+    return `<div class="pdp-ringsize" data-hj-id="pdp-ringsize">
+        <div class="pdp-rs-card">
+          <p class="pdp-rs-label">Ring Size</p>
+          <div class="pdp-rs-row">
+            <button type="button" class="pdp-rs-pick" aria-haspopup="dialog"><span class="pdp-rs-value">Select size</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button type="button" class="pdp-rs-find">Find My Size</button>
+          </div>
+        </div>
+        <p class="pdp-rs-note">Unsure about your size? We'll exchange it.</p>
+        <dialog class="pdp-rs-sheet" aria-labelledby="pdp-rs-title">
+          <div class="pdp-rs-head"><div><h2 id="pdp-rs-title">Let's find your perfect fit</h2><p>Picking the right fit starts with knowing your ring size</p></div>
+            <button type="button" class="pdp-rs-close" aria-label="Close">&times;</button></div>
+          <div class="pdp-rs-body">
+            <video class="pdp-rs-video" src="/videos/ring-size-guide.mp4" poster="/videos/ring-size-guide.jpg" controls muted playsinline preload="none"></video>
+            <div class="pdp-rs-grid-card">
+              <div class="pdp-rs-grid-head"><p><b>Ring Size</b> <span class="pdp-rs-chosen"></span></p><a href="#contact">Need Help?</a></div>
+              <div class="pdp-rs-grid" role="radiogroup" aria-label="Ring size">${RING_SIZES.map(([n, mm]) => `<button type="button" role="radio" aria-checked="false" data-size="${n}" data-mm="${mm}"><b>${n}</b><span>(${mm})</span></button>`).join('')}</div>
+            </div>
+          </div>
+          <div class="pdp-rs-foot"><span class="pdp-rs-price">${formatPrice(p.price)}</span><button type="button" class="pdp-rs-confirm" disabled>Confirm Size</button></div>
+        </dialog>
+      </div>`;
+  }
+  function initRingSize(root) {
+    const box = root.querySelector('.pdp-ringsize');
+    if (!box) return null;
+    const sheet = box.querySelector('.pdp-rs-sheet');
+    const video = sheet.querySelector('video');
+    const confirm = sheet.querySelector('.pdp-rs-confirm');
+    let chosen = 0; let picking = 0; let after = null;
+    const mark = (n) => {
+      picking = n;
+      sheet.querySelectorAll('[data-size]').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.size) === n)));
+      const b = sheet.querySelector(`[data-size="${n}"]`);
+      sheet.querySelector('.pdp-rs-chosen').textContent = b ? `${n} (${b.dataset.mm} mm)` : '';
+      confirm.disabled = !n;
+    };
+    const open = (then) => { after = typeof then === 'function' ? then : null; mark(chosen); if (!sheet.open) sheet.showModal(); if (video) video.play().catch(() => {}); };
+    const close = () => { if (video) video.pause(); if (sheet.open) sheet.close(); };
+    box.querySelector('.pdp-rs-pick').addEventListener('click', () => open());
+    box.querySelector('.pdp-rs-find').addEventListener('click', () => open());
+    sheet.querySelector('.pdp-rs-close').addEventListener('click', close);
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); }); // tap outside the panel
+    sheet.addEventListener('close', () => { if (video) video.pause(); });
+    sheet.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('click', () => mark(Number(b.dataset.size))));
+    confirm.addEventListener('click', () => {
+      chosen = picking;
+      box.querySelector('.pdp-rs-value').textContent = 'Size ' + chosen;
+      box.classList.add('has-size');
+      close();
+      const go = after; after = null;
+      if (go) go(chosen);
+    });
+    return { size: () => chosen, open };
+  }
+
   // Quantity, Add to Cart / Buy Now (main and sticky), and the sticky bar that appears only after the main buttons scroll away
   function initPdpPurchase(root, p) {
     const qtyIn = root.querySelector('.pdp-qty-input');
     const qty = () => Math.max(1, Math.min(10, parseInt(qtyIn && qtyIn.value, 10) || 1));
     root.querySelectorAll('.pdp-qty-btn').forEach((b) => b.addEventListener('click', () => { qtyIn.value = Math.max(1, Math.min(10, qty() + Number(b.dataset.q))); }));
     if (qtyIn) qtyIn.addEventListener('change', () => { qtyIn.value = qty(); });
-    root.querySelectorAll('.pdp-add').forEach((b) => b.addEventListener('click', (e) => window.HJ.addToCart(p.id, qty(), e)));
-    root.querySelectorAll('.pdp-buynow').forEach((b) => b.addEventListener('click', () => window.HJ.buyNow(p.id, qty())));
+    const sizer = initRingSize(root);
+    // Rings need a size first: without one, the size sheet opens and the purchase continues once a size is confirmed
+    const withSize = (go) => (sizer && !sizer.size() ? sizer.open(go) : go(sizer ? sizer.size() : undefined));
+    root.querySelectorAll('.pdp-add').forEach((b) => b.addEventListener('click', (e) => { const ev = { stopPropagation() {}, currentTarget: e.currentTarget }; withSize((size) => window.HJ.addToCart(p.id, qty(), ev, size)); }));
+    root.querySelectorAll('.pdp-buynow').forEach((b) => b.addEventListener('click', () => withSize((size) => window.HJ.buyNow(p.id, qty(), size))));
     const buy = root.querySelector('.pdp-buy');
     const bar = root.querySelector('.pdp-sticky');
     if (!buy || !bar || !('IntersectionObserver' in window)) return;
@@ -1717,6 +1779,7 @@
             ${p.description ? `<p class="pdp-intro" data-hj-id="pdp-intro">${escHtml(p.description)}</p>` : ''}
             <p class="pdp-stock ${inStock ? 'is-in' : 'is-out'}" data-hj-id="pdp-stock">${escHtml(p.stockStatus || 'In Stock')}</p>
 
+            ${p.category === 'rings' ? ringSizeHtml(p) : ''}
             <div class="pdp-buy" data-hj-id="pdp-buy">
               <div class="pdp-qty" role="group" aria-label="Quantity">
                 <button type="button" class="pdp-qty-btn" data-q="-1" aria-label="Decrease quantity">−</button>
@@ -1910,7 +1973,7 @@
                     <img class="cart-item-img" src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px;" />
                     <div class="cart-item-info">
                       <div class="cart-item-name">${item.name}</div>
-                      <div class="cart-item-variant">Qty: ${item.quantity} • ${item.metal || '925 Silver'}</div>
+                      <div class="cart-item-variant">Qty: ${item.quantity} • ${item.metal || '925 Silver'}${item.size ? ' • Size ' + escHtml(item.size) : ''}</div>
                     </div>
                     <div class="cart-item-price-col">
                       <span class="cart-item-total">${formatPrice(item.price * item.quantity)}</span>
@@ -2581,7 +2644,7 @@
           <img class="cart-item-img" src="${escHtml(item.image)}" alt="${escHtml(item.name)}" />
           <div class="cart-item-info">
             <a href="/products/${item.handle || item.id}/" onclick="window.HJ.closeCart()" class="cart-item-name">${escHtml(item.name)}</a>
-            <div class="cart-item-variant">${escHtml(item.metal || '925 Silver')}</div>
+            <div class="cart-item-variant">${escHtml(item.metal || '925 Silver')}${item.size ? ' · Size ' + escHtml(item.size) : ''}</div>
             <div class="qty-control-row">
               <button type="button" class="qty-btn" onclick="window.HJ.updateCartQty('${item.id}', -1)" aria-label="One less ${escHtml(item.name)}">−</button>
               <span class="qty-display" aria-live="polite">${item.quantity}</span>
@@ -2891,7 +2954,7 @@
                   <a href="/products/${item.handle || item.id}/" class="lx-cart-img"><img src="${escHtml(item.image)}" alt="${escHtml(item.name)}" loading="lazy"></a>
                   <div class="lx-cart-info">
                     <a href="/products/${item.handle || item.id}/" class="lx-cart-name">${escHtml(item.name)}</a>
-                    <span class="lx-cart-meta">${escHtml(item.metal || '925 Silver')}</span>
+                    <span class="lx-cart-meta">${escHtml(item.metal || '925 Silver')}${item.size ? ' · Size ' + escHtml(item.size) : ''}</span>
                     <div class="qty-control-row">
                       <button type="button" class="qty-btn" onclick="window.HJ.updateCartQty('${item.id}', -1)" aria-label="One less ${escHtml(item.name)}">−</button>
                       <span class="qty-display" aria-live="polite">${item.quantity}</span>
@@ -3111,13 +3174,14 @@
   window.HJ = {
     navigate: function (route) { navigate(route); },
 
-    addToCart: function (productId, qty = 1, e) {
+    addToCart: function (productId, qty = 1, e, size) {
       if (e) e.stopPropagation();
       const prod = state.products.find(p => p.id === productId);
       if (!prod) return;
       const existing = state.cart.find(item => item.id === productId);
       if (existing) {
         existing.quantity += qty;
+        if (size) existing.size = size; // one line per piece: the latest ring size picked wins
       } else {
         state.cart.push({
           id: prod.id,
@@ -3126,7 +3190,8 @@
           image: prod.image,
           handle: prod.handle,
           metal: String(prod.metal || '').split(' (')[0],
-          quantity: qty
+          quantity: qty,
+          ...(size ? { size } : {})
         });
       }
       saveCart();
@@ -3377,8 +3442,8 @@
       }
     },
 
-    buyNow: function (productId, qty = 1) {
-      window.HJ.addToCart(productId, qty);
+    buyNow: function (productId, qty = 1, size) {
+      window.HJ.addToCart(productId, qty, null, size);
       window.HJ.closeCart();
       window.HJ.navigate('checkout');
     },
