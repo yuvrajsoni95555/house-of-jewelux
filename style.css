@@ -7878,3 +7878,6 @@ body[data-store="gold"] .pepite-wave-divider path { fill: #1A120E; }
 .lx-gf-her .lx-gf-btn { left: 30cqi; right: 4cqi; justify-content: flex-end; }
 @media (min-width: 768px) and (max-width: 991px) { .lx-giftsfor { grid-template-columns: 1fr; gap: 1.5rem; } }
 @media (max-width: 400px) { .lx-gf-btn { font-size: .74rem; padding: .6em .8em; } }
+
+/* Photo icons: no white ring around the square icon box */
+.lx-pills-photo .lx-pill-icon { box-shadow: none; }
