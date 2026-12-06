@@ -219,6 +219,48 @@
           ]
         ],
         "bestsellers": false,
+        "latest": {
+          "eyebrow": "Just in",
+          "title": "Latest Collections",
+          "items": [
+            [
+              "Temple Heritage",
+              "Nakshi and temple gold, handcrafted in Jaipur",
+              "images/user_temple_nakshi_mandir.webp",
+              "A carved golden temple lit by oil lamps",
+              "/gold-jewellery/?tag=temple-jewellery",
+              [
+                "HJ-GLD-002",
+                "HJ-GLD-005",
+                "HJ-GLD-001"
+              ]
+            ],
+            [
+              "Bridal Gold",
+              "Solid gold for the wedding and every day after",
+              "images/pillar_heritage_craft_temple.webp",
+              "Bride in a gold silk saree wearing a long temple necklace",
+              "/gold-jewellery/?tag=bridal-jewellery",
+              [
+                "HJ-GLD-001",
+                "HJ-GLD-002",
+                "HJ-GLD-004"
+              ]
+            ],
+            [
+              "Everyday Gold",
+              "Light 18K pieces made to be worn daily",
+              "images/user_flagship_hero_model.webp",
+              "Fine gold chains and rings worn with a white shirt",
+              "/gold-jewellery/?tag=everyday-luxury",
+              [
+                "HJ-GLD-003",
+                "HJ-GLD-001",
+                "HJ-GLD-004"
+              ]
+            ]
+          ]
+        },
         "milestones": {
           "title": "Milestone Moments",
           "text": "Gold for the days you will always remember.",

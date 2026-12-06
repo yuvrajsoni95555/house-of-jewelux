@@ -1155,6 +1155,14 @@
           </div>
         </section>` : ''}
 
+        ${H.latest ? `<section class="container lx-section lx-latest" aria-label="${escHtml(H.latest.title)}">
+          ${head(H.latest.eyebrow, H.latest.title)}
+          <div class="lx-rail" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous collections">‹</button><div class="lx-rail-track" tabindex="0" aria-label="${escHtml(H.latest.title)}">${H.latest.items.map(([t, sub, src, alt, link, ids]) => `<article class="lx-latest-card">
+            <a class="lx-latest-banner" href="${escHtml(link)}">${img(src, alt, '', '(max-width: 768px) 90vw, 46vw')}<span class="lx-latest-text"><span class="lx-latest-name">${escHtml(t)}</span><span class="lx-latest-sub">${escHtml(sub)}</span><span class="lx-latest-cta">Explore <span aria-hidden="true">→</span></span></span></a>
+            <div class="lx-latest-thumbs">${(ids || []).map((id) => all.find((p) => p.id === id)).filter(Boolean).slice(0, 3).map((p) => `<a href="/products/${escHtml(p.handle || p.id)}/" aria-label="${escHtml(p.name)}">${img(p.image, '', '', '160px')}</a>`).join('')}</div>
+          </article>`).join('')}</div><button type="button" class="lx-rail-btn next" aria-label="More collections">›</button></div>
+        </section>` : ''}
+
         ${H.occasions ? `<section class="container lx-section" aria-label="${escHtml(H.occasions.title)}">
           ${head(H.occasions.eyebrow, H.occasions.title)}
           <div class="lx-occasions">${H.occasions.tiles.map(([t, src, alt, link]) => `<a class="lx-feature lx-wipe" href="${escHtml(link)}">${img(src, alt)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(t)}</span></span></a>`).join('')}</div>
