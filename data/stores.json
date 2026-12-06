@@ -40,12 +40,12 @@
             ["Everyday Shine", "Everyday Luxury Collection", "images/authentic_earrings_huggie.webp", "Small silver huggie earrings", "/silver-jewellery/everyday-essentials/"]
         ]},
         "bondCards": { "eyebrow": "Gifts for the ones you love", "title": "Shop by Bond", "tiles": [
-            ["Wife", "images/user_floral_diamond_earrings.webp", "Floral silver earrings set with stones", "/silver-jewellery/gifting/"],
-            ["Husband", "images/authentic_mens_sherwani_jewel.jpg", "A man's jewelled button on a sherwani", "/silver-jewellery/brooches/"],
-            ["Mother", "images/user_balaji_temple_pendant.webp", "A silver temple pendant", "/silver-jewellery/necklaces/"],
-            ["Brother", "images/authentic_bracelet_bangles.webp", "Silver bangles and bracelets", "/silver-jewellery/bracelets/"],
-            ["Sister", "images/authentic_earrings_stone.webp", "Silver earrings with coloured stones", "/silver-jewellery/earrings/"],
-            ["Friends", "images/authentic_bracelet_gemstones.webp", "Silver bracelets with gemstones", "/silver-jewellery/gifting/"]
+            ["Wife", "images/bond_wife.webp", "Woman in a maroon outfit wearing silver earrings, pendant and bracelet", "/silver-jewellery/gifting/"],
+            ["Husband", "images/bond_husband.webp", "Smiling couple, she wears silver earrings and he a silver ring", "/silver-jewellery/brooches/"],
+            ["Mother", "images/bond_mother.webp", "Mother in a maroon saree wearing silver earrings and a pendant", "/silver-jewellery/necklaces/"],
+            ["Brother", "images/bond_brother.webp", "Smiling man in a maroon shirt wearing a watch", "/silver-jewellery/bracelets/"],
+            ["Sister", "images/bond_sister.webp", "Young woman in maroon wearing silver earrings and a pendant", "/silver-jewellery/earrings/"],
+            ["Friends", "images/bond_friends.webp", "Three friends laughing together", "/silver-jewellery/gifting/"]
         ]},
         "heroTitle": [
           "925 Sterling Silver",
