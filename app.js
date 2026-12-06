@@ -989,7 +989,7 @@
         <div class="store-slide-dots">${banners.map((b, i) => `<button type="button" aria-label="Show banner ${i + 1}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
       </section>`}
       <div class="container">
-        ${catRail(circlesHtml(all, base, catId), store.name + ' categories', 'store-circles')}
+        ${col ? '' : catRail(circlesHtml(all, base, catId), store.name + ' categories', 'store-circles')}
         ${intro ? (() => {
           // A short lead, three quick facts and the rest folded under "Read more": shoppers scan, they do not read long paragraphs
           const [lead, ...more] = intro.split(/\n\n+/);
