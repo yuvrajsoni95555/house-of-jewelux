@@ -7820,3 +7820,7 @@ a.lx-strip-photo { position: relative; overflow: hidden; display: flex; align-it
 }
 .store-gold .lx-strip-photo .lx-strip-text + .lx-strip-arrow { border: 2px solid #C9A46A; }
 @media (max-width: 767px) { .store-gold .lx-strip-photo .lx-strip-arrow { position: absolute; right: 1rem; bottom: 1.1rem; width: 44px; height: 44px; } }
+/* Store switch fades out once the hero banner has scrolled away (app.js keepStoreSwitchInView) */
+.store-switch.is-away { opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%) translateY(-8px); }
+.store-switch { transition: top .25s ease, opacity .3s ease, transform .3s ease, visibility .3s; }
+body:not([data-store-home="1"]) .store-switch { display: none; }

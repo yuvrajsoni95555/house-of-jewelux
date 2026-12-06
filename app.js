@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261206_assure7';
+    const cacheBust = 'v=20261206_switch2';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -303,6 +303,8 @@
     if (storeHere) sessionStorage.setItem('hj_store', storeHere);
     const activeStore = storeHere || sessionStorage.getItem('hj_store') || '';
     document.body.dataset.store = activeStore;
+    // The Silver/Gold switch shows only on the two store home pages ("/" and "/gold-jewellery/")
+    document.body.dataset.storeHome = (route === '' || route === 'home' || (storeRoute && storeRoute.store.finish === 'gold' && !storeRoute.cat)) ? '1' : '';
     // Collections menus point at the store you are in, so each store lists only its own pieces
     document.querySelectorAll('[data-store-nav] a[href^="/silver-jewellery/"], [data-store-nav] a[href^="/gold-jewellery/"]').forEach((a) => a.setAttribute('href', a.getAttribute('href').replace(/^\/(silver|gold)-jewellery\//, activeStore === 'gold' ? '/gold-jewellery/' : '/silver-jewellery/')));
     // About, contact, FAQ, craft and policy pages take the clean white palette through CSS variables (style.css: body[data-inner])
@@ -1224,11 +1226,20 @@
     const hd = document.querySelector('.site-header');
     if (!sw || !hd) return;
     let raf = 0;
-    const place = () => { raf = 0; sw.style.top = Math.max(8, Math.round(hd.getBoundingClientRect().bottom + 10)) + 'px'; };
+    const place = () => {
+      raf = 0;
+      const top = Math.max(8, Math.round(hd.getBoundingClientRect().bottom + 10));
+      sw.style.top = top + 'px';
+      // Visible only over the hero banner: once the hero has scrolled up past the switch, it fades away (pages without a hero: after 300px)
+      const hero = document.querySelector('#app-view .lx-slides, #app-view .store-hero, #app-view .lx-hero');
+      const heroBottom = hero ? hero.getBoundingClientRect().bottom : 300 - window.scrollY;
+      sw.classList.toggle('is-away', heroBottom < top + sw.offsetHeight);
+    };
     const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     hd.addEventListener('transitionend', queue);
+    window.addEventListener('popstate', () => setTimeout(queue, 300)); window.addEventListener('hashchange', () => setTimeout(queue, 300));
     if (window.ResizeObserver) new ResizeObserver(queue).observe(hd);
     place();
   })();
