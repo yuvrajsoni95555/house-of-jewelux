@@ -308,6 +308,9 @@
     document.body.dataset.store = activeStore;
     // The Silver/Gold switch shows only on the two store home pages ("/" and "/gold-jewellery/")
     document.body.dataset.storeHome = (route === '' || route === 'home' || (storeRoute && storeRoute.store.finish === 'gold' && !storeRoute.cat)) ? '1' : '';
+    // The Collections menu lists the active store's Latest Collections (data/stores.json home.latest)
+    const navLatest = (((state.stores.stores || []).find((s) => s.finish === (activeStore === 'gold' ? 'gold' : 'silver')) || {}).home || {}).latest;
+    if (navLatest) document.querySelectorAll('[data-latest-nav]').forEach((el) => { el.querySelectorAll('a').forEach((x) => x.remove()); el.insertAdjacentHTML('beforeend', navLatest.items.map(([t, , , , link]) => `<a href="${escHtml(link)}">${escHtml(t)}</a>`).join('')); });
     // Products menus point at the store you are in, so each store lists only its own pieces
     document.querySelectorAll('[data-store-nav] a[href^="/silver-jewellery/"], [data-store-nav] a[href^="/gold-jewellery/"]').forEach((a) => a.setAttribute('href', a.getAttribute('href').replace(/^\/(silver|gold)-jewellery\//, activeStore === 'gold' ? '/gold-jewellery/' : '/silver-jewellery/')));
     // About, contact, FAQ, craft and policy pages take the clean white palette through CSS variables (style.css: body[data-inner])
