@@ -105,7 +105,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261205_fonts3';
+    const cacheBust = 'v=20261206_storefix';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -160,6 +160,9 @@
     if (path === '/' || path === '/index.html') return 'home';
     return path.replace(/^\//, '');
   }
+
+  // "#appointment" links open the booking form on the page you are on; letting them navigate would jump a gold visitor to the silver home
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href="#appointment"]'); if (!a || !window.HJ || !window.HJ.openAppointmentModal) return; e.preventDefault(); window.HJ.openAppointmentModal(); });
 
   function navigate(route) {
     window.location.hash = route;
@@ -232,10 +235,10 @@
     } else if (route.startsWith('thank-you')) {
       renderThankYou(appView, route.split('/')[1]);
     } else if (route === 'appointment') {
-      renderStoreHome(appView);
+      renderStoreHome(appView, rememberedStore()); // stay in the store the visitor was in, not always silver
       setTimeout(() => window.HJ.openAppointmentModal(), 150);
     } else if (route === 'track-order') {
-      renderStoreHome(appView);
+      renderStoreHome(appView, rememberedStore()); // stay in the store the visitor was in, not always silver
       setTimeout(() => window.HJ.openTrackOrderModal(), 150);
     } else if (route === 'search' || route.startsWith('search/')) {
       state.searchQuery = decodeURIComponent(route.slice(7));
@@ -253,7 +256,7 @@
     } else if (route === 'admin') {
       location.href = '/admin.html';
     } else if (route === 'edit' || route === 'editor') {
-      renderStoreHome(appView);
+      renderStoreHome(appView, rememberedStore()); // stay in the store the visitor was in, not always silver
       setTimeout(() => window.HJ.toggleEditorMode(true), 120);
     } else if (/^blog(\/|$)/.test(route)) {
       renderBlog(appView, route.replace(/\/(index\.html)?$/, ''));
@@ -276,7 +279,7 @@
       if (matchedCat) {
         renderCollectionPage(appView, matchedCat.id);
       } else {
-        renderStoreHome(appView);
+        renderStoreHome(appView, rememberedStore()); // stay in the store the visitor was in, not always silver
       }
     }
 
@@ -1042,6 +1045,7 @@
   // Every section is built from real products and data; nothing is a sample number.
   const PILL_ICONS = {"gem":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12l4 6-10 12L2 9z\"/><path d=\"M2 9h20M12 21 8 9l4-6 4 6z\"/></svg>","seal":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"m9.5 9 1.8 1.8L15 7.2M8.5 14 7 21l5-2.5 5 2.5-1.5-7\"/></svg>","craft":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20l4-1 11-11-3-3L5 16z\"/><path d=\"M14 7l3 3M4 20h16\"/></svg>","truck":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 6h12v10H2zM14 10h4l4 3v3h-8\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/></svg>"};
   // The homepage (Silver) and the Gold store landing share this storefront; each store's text lives in data/stores.json (home)
+  const rememberedStore = () => (state.stores.stores || []).find((s) => s.finish === sessionStorage.getItem('hj_store'));
   function renderStoreHome(container, storeArg) {
     const store = storeArg || (state.stores.stores || []).find((s) => s.finish === 'silver');
     // Until data/stores.json has loaded, keep the first-paint placeholder (no flash of the old logo homepage); the old page is only a fallback if loading failed
@@ -1100,7 +1104,7 @@
           ${H.strip ? `<p class="lx-strip">${H.strip.map(([t, d]) => `<span><strong>${escHtml(t)}</strong>${escHtml(d)}</span>`).join('')}</p>` : ''}
         </section>` : ''}
 
-        ${all.length ? `<section class="container lx-section ${(store.slides || []).length ? 'lx-cats-under' : ''}" aria-label="Shop by category">
+        ${all.length && H.categoryRail !== false ? `<section class="container lx-section ${(store.slides || []).length ? 'lx-cats-under' : ''}" aria-label="Shop by category">
           ${(store.slides || []).length ? '' : head('Shop by category', 'Find your piece')}
           ${catRail(circlesHtml(all, base, null), 'Shop by category')}
         </section>` : ''}
@@ -1132,7 +1136,7 @@
 
         ${H.bonds ? `<section class="lx-bonds" aria-label="${escHtml(H.bonds.title)}"><div class="container lx-section">
           ${head(H.bonds.eyebrow, H.bonds.title)}
-          <div class="lx-tiles">${H.bonds.tiles.map(([t, d]) => `<a class="lx-tile" href="${escHtml(H.bonds.link)}"><span class="lx-tile-label">${escHtml(t)}</span><span class="lx-tile-count">${escHtml(d)}</span></a>`).join('')}</div>
+          <div class="lx-tiles">${H.bonds.tiles.map(([t, d, src, alt]) => `<a class="lx-tile${src ? ' lx-bond-photo' : ''}" href="${escHtml(H.bonds.link)}">${src ? `<span class="lx-bond-img">${img(src, alt)}</span>` : ''}<span class="lx-tile-label">${escHtml(t)}</span><span class="lx-tile-count">${escHtml(d)}</span></a>`).join('')}</div>
         </div></section>` : ''}
 
         ${H.milestones ? `<section class="container lx-section" aria-label="${escHtml(H.milestones.title)}"><div class="lx-milestones">

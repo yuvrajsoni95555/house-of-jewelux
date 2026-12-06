@@ -7756,3 +7756,19 @@ main section:is([style*="--color-warm-ivory"], [style*="--color-soft-offwhite"],
 .lx-world .lx-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.8rem, 3.2vw, 2.9rem); letter-spacing: .01em; color: #1A1A1A; }
 .store-gold .lx-world { background: #F8F2EA; box-shadow: 0 0 0 100vmax #F8F2EA; }
 .lx-home .lx-world .lx-title, .lx-home .lx-world .lx-title span { color: #1A1A1A !important; font-family: var(--font-serif) !important; }
+/* Gifts in gold: dark bronze photo cards, portrait on the right, text on the left (user sample) */
+.lx-tiles:has(.lx-bond-photo) { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+body .store-gold .lx-tile.lx-bond-photo { min-height: 260px; padding: 2rem 2.2rem; justify-content: center; gap: .6rem; border: 1.5px solid #C9A46A; border-radius: 22px; background: linear-gradient(120deg, #4A3020 0%, #6E4C33 55%, #7E5A3D 100%); }
+.lx-bond-photo .lx-bond-img { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+.lx-bond-photo .lx-bond-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.lx-bond-photo .lx-tile-label, .lx-bond-photo .lx-tile-count { position: relative; z-index: 1; max-width: 46%; }
+body .store-gold .lx-bond-photo .lx-tile-label { font-size: clamp(1.6rem, 2.4vw, 2.3rem); color: #F6EBDD; }
+body .store-gold .lx-bond-photo .lx-tile-count { font-size: .95rem; line-height: 1.5; color: #EADBC8; }
+.lx-bond-photo .lx-tile-count::after { content: ''; display: block; width: 40px; height: 2px; margin-top: 1.1rem; background: #C9A46A; }
+@media (max-width: 767px) {
+  .lx-tiles:has(.lx-bond-photo) { grid-template-columns: 1fr; gap: 1rem; }
+  body .store-gold .lx-tile.lx-bond-photo { min-height: 190px; padding: 1.4rem; }
+  .lx-bond-photo .lx-bond-img { width: 58%; }
+  body .store-gold .lx-bond-photo .lx-tile-label { font-size: 1.5rem; }
+  body .store-gold .lx-bond-photo .lx-tile-count { font-size: .85rem; }
+}

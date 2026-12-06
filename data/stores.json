@@ -162,16 +162,7 @@
             ["Gold Gifts", "images/authentic_diamond_ring_macro.webp", "A gold ring ready to gift", "/gold-jewellery/gifting/"]
           ]
         },
-        "colours": {
-          "eyebrow": "Find your shade",
-          "title": "Shop by Colour",
-          "tiles": [
-            ["Yellow Gold", "images/authentic_necklace_chain.webp", "A yellow gold pendant on a fine chain", "/gold-jewellery/?tag=yellow-gold", "linear-gradient(135deg, #F7E7A1, #D4A62A 55%, #F3D98B)"],
-            ["Rose Gold", "images/authentic_diamond_ring_macro.webp", "A rose gold ring", "/gold-jewellery/?tag=rose-gold", "linear-gradient(135deg, #FBD3C9, #E79A88 55%, #F8C8BC)"],
-            ["White Gold", "images/authentic_earrings_stone.webp", "White gold stud earrings", "/gold-jewellery/?tag=white-gold", "linear-gradient(135deg, #FFFFFF, #CFCFD4 55%, #F2F2F4)"],
-            ["Dual Tone Gold", "images/authentic_chelsea_ring.webp", "A two-tone gold ring", "/gold-jewellery/?tag=dual-tone-gold", "linear-gradient(135deg, #F2B9AA 0 47%, #FFFFFF 47% 53%, #D4A62A 53% 100%)"]
-          ]
-        },
+        "categoryRail": false,
         "collectionsTitle": "Stories in gold",
         "madeForYou": [
           [
@@ -285,19 +276,27 @@
           "tiles": [
             [
               "Mother",
-              "A piece to say thank you."
+              "A piece to say thank you.",
+              "images/gift_bond_mother.webp",
+              "A mother smiling at her gold bracelet"
             ],
             [
               "Wife",
-              "For anniversaries and new beginnings."
+              "For anniversaries and new beginnings.",
+              "images/gift_bond_wife.webp",
+              "A bride touching her diamond necklace"
             ],
             [
               "Sister",
-              "For rakhi, weddings and milestones."
+              "For rakhi, weddings and milestones.",
+              "images/gift_bond_sister.webp",
+              "A smiling sister wearing drop earrings"
             ],
             [
               "Daughter",
-              "An heirloom to grow with her."
+              "An heirloom to grow with her.",
+              "images/gift_bond_daughter.webp",
+              "A young girl wearing a fine gold pendant"
             ]
           ]
         },
