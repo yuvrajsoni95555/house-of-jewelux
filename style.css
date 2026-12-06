@@ -7908,3 +7908,6 @@ body[data-store="gold"] .pepite-wave-divider path { fill: #1A120E; }
   .lx-latest-thumbs a { width: 27%; border-radius: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .lx-latest-banner img { transition: none; } }
+.store-silver .lx-latest-banner { background: #4A1020; color: #FFF4F6; }
+.store-silver .lx-latest-banner::after { background: linear-gradient(90deg, rgba(58, 10, 26, .85) 0%, rgba(58, 10, 26, .45) 45%, transparent 75%); }
+.store-silver .lx-latest-sub { color: #F6DDE3; } .store-silver .lx-latest-cta { color: #F2C6D0; }
