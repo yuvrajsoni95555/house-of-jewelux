@@ -81,7 +81,7 @@
     if (fitObserver) { fitObserver.disconnect(); fitObserver = null; }
     view.classList.toggle('wide', ['editor', 'page', 'design'].includes(name));
     if (name !== 'page') { cm.key = null; cm.route = null; }
-    const navName = name === 'editor' ? 'products' : ['page', 'group', 'design', 'library'].includes(name) ? 'studio' : name;
+    const navName = name === 'editor' ? 'products' : name === 'collection' ? 'collections' : ['page', 'group', 'design', 'library'].includes(name) ? 'studio' : name;
     document.querySelectorAll('.side nav button').forEach((b) => {
       if (b.dataset.view === navName) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
@@ -150,8 +150,12 @@
 
   VIEWS.dashboard = async () => {
     if (!state.html) await loadHtml();
+    if (!state.collections) await loadCollections();
     const P = state.products;
     const drafts = P.filter((p) => p.status === 'draft').length;
+    const archived = P.filter((p) => p.status === 'archived').length;
+    const lowList = P.filter((p) => L.lowStock(p) && p.stockStatus !== 'Out of Stock');
+    const recent = P.filter((p) => p.updatedAt).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 6);
     const outList = P.filter((p) => p.stockStatus === 'Out of Stock');
     const productIssues = L.auditProducts(P);
     const headIssues = L.auditHead(L.readHeadMeta(state.html));
@@ -172,9 +176,14 @@
       <h3>Catalogue &amp; website</h3>
       <div class="cards">
         ${card(P.length, 'Total products', 'products')}
-        ${card(P.length - drafts, 'Published', 'products')}
+        ${card(P.filter((p) => L.storeOf(p) === 'gold').length, 'Gold products', 'goldstore')}
+        ${card(P.filter((p) => L.storeOf(p) === 'silver').length, 'Silver products', 'silverstore')}
+        ${card(state.collections.length, 'Collections', 'collections')}
+        ${card(P.length - drafts - archived, 'Active (published)', 'products')}
         ${card(drafts, 'Drafts (hidden)', 'products')}
+        ${card(archived, 'Archived', 'products')}
         ${card(outList.length, 'Out of stock', 'products')}
+        ${card(lowList.length, 'Low stock', 'products')}
         ${card(productIssues.length + headIssues.length, 'SEO issues', 'audit')}
       </div>
       <div class="dash">
@@ -191,7 +200,10 @@
             <button class="btn btn-sm" data-go="audit">Open SEO audit</button>
           </div>
           <div class="panel"><h3>Inventory alerts</h3>
-            ${outList.length ? `<ul class="log">${outList.slice(0, 6).map((p) => `<li><a href="#" data-edit="${esc(p.id)}">${esc(p.name)}</a></li>`).join('')}</ul>` : '<p class="muted" style="margin:0">All products are in stock.</p>'}
+            ${outList.length || lowList.length ? `<ul class="log">${outList.slice(0, 6).map((p) => `<li><a href="#" data-edit="${esc(p.id)}">${esc(p.name)}</a> · out of stock</li>`).join('')}${lowList.slice(0, 6).map((p) => `<li><a href="#" data-edit="${esc(p.id)}">${esc(p.name)}</a> · ${esc(p.stockQty)} left</li>`).join('')}</ul>` : '<p class="muted" style="margin:0">All products are in stock.</p>'}
+          </div>
+          <div class="panel"><h3>Recent updates</h3>
+            ${recent.length ? `<ul class="log">${recent.map((p) => `<li><a href="#" data-edit="${esc(p.id)}">${esc(p.name)}</a> · ${esc(new Date(p.updatedAt).toLocaleString('en-IN'))}</li>`).join('')}</ul>` : '<p class="muted" style="margin:0">Changes saved from now on are listed here.</p>'}
           </div>
           <div class="panel"><h3>Quick actions</h3>
             <div class="quick">
@@ -206,74 +218,349 @@
     if (window.HJ_DASH) window.HJ_DASH($('#biz-dash')); // orders, customers and alerts from admin-ops.js
   };
 
-  VIEWS.products = async () => {
+  // ----- collections (data/collections.json) and stores (data/stores.json): same GitHub save path as products -----
+  const loadCollections = async () => {
+    try { const f = await getFile('data/collections.json'); state.collections = JSON.parse(f.text).collections || []; state.collectionsSha = f.sha; }
+    catch (e) { if (e.status !== 404) throw e; state.collections = []; state.collectionsSha = null; }
+  };
+  const saveCollections = async (list, message) => {
+    state.collectionsSha = await putFile('data/collections.json', L.toB64(JSON.stringify({ collections: list }, null, 2) + '\n'), state.collectionsSha, message);
+    state.collections = list;
+  };
+  const loadStores = async () => { const f = await getFile('data/stores.json'); state.storesText = f.text; state.storesSha = f.sha; state.stores = JSON.parse(f.text); };
+  // Each change rewrites only the changed value in stores.json (L.setStoreField), never the whole file
+  const saveStoreFields = async (slug, fields, message) => {
+    await loadStores();
+    let text = state.storesText;
+    Object.entries(fields).forEach(([k, v]) => { text = L.setStoreField(text, slug, k, v); });
+    state.storesSha = await putFile('data/stores.json', L.toB64(text), state.storesSha, message);
+    state.storesText = text; state.stores = JSON.parse(text);
+  };
+  // The media picker needs the page content loaded (it lists where each image is used)
+  const pickImg = (fn) => busy(null, async () => { if (!state.content) await loadContent(); await pickImage(fn); });
+  const STATUS_LABEL = { draft: 'Draft', published: 'Published', archived: 'Archived' };
+  const statusOf = (p) => (p.status === 'draft' || p.status === 'archived' ? p.status : 'published');
+  const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+
+  VIEWS.products = async (presetStore) => {
+    if (!state.collections) await loadCollections();
     const issues = L.auditProducts(state.products);
     const altCount = {};
     issues.forEach((i) => { if (/ALT/.test(i.message)) altCount[i.productId] = (altCount[i.productId] || 0) + 1; });
     const cats = [...new Set(state.products.map((p) => p.category).filter(Boolean))].sort();
-    // Same rules as the website (app.js isSilver / isSolidGold): which store a product shows in
-    const storeOf = (p) => { const m = p.metal || ''; return /silver|925/i.test(m) ? 'silver' : /gold/i.test(m) && !/plated|vermeil/i.test(m) ? 'gold' : ''; };
-    const storeLabel = (p) => { const st = storeOf(p); return st === 'silver' ? 'Silver' + (p.isGold || /gold/i.test(p.metal || '') ? ' · Gold-plated' : '') : st === 'gold' ? 'Gold' : 'No store'; };
-    view.innerHTML = `
-      <div class="page-head"><div><h1>Products</h1><p>${state.products.length} products · click one to edit it with a live preview.</p></div>
-        <button class="btn btn-primary" data-action="new-product">+ Add product</button></div>
+    const storeLabel = (p) => { const st = L.storeOf(p); return st === 'silver' ? 'Silver' + (p.isGold || /gold/i.test(p.metal || '') ? ' · Gold-plated' : '') : st === 'gold' ? 'Gold' : 'No store'; };
+    const selected = new Set();
+    view.innerHTML = `<div id="cx">
+      <div class="page-head"><div><h1>Product management</h1><p>${state.products.length} products · click a row to edit it with a live preview.</p></div>
+        <div class="row-flex"><button class="btn" data-px="export-csv">Export CSV</button><button class="btn" data-px="export-json">Export JSON</button>
+          <button class="btn" data-px="import">Import JSON</button><input id="imp-file" type="file" accept="application/json,.json" class="hidden">
+          <button class="btn btn-primary" data-action="new-product">+ Add product</button></div></div>
       <div class="toolbar">
         <input id="q" type="search" placeholder="Search name, SKU or ID" aria-label="Search products">
         <select id="f-store" aria-label="Store"><option value="">All stores</option><option value="silver">Silver store</option><option value="gold">Gold store</option><option value="none">Not in a store</option></select>
         <select id="f-cat" aria-label="Category"><option value="">All categories</option>${cats.map((c) => `<option>${esc(c)}</option>`).join('')}</select>
+        <select id="f-col" aria-label="Collection"><option value="">All collections</option>${state.collections.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)} (${c.store})</option>`).join('')}</select>
         <select id="f-state" aria-label="Filter">
-          <option value="">All products</option><option value="published">Published</option><option value="draft">Drafts</option>
-          <option value="out">Out of stock</option><option value="alt">Missing ALT text</option>
+          <option value="">All products</option><option value="published">Published</option><option value="draft">Drafts</option><option value="archived">Archived</option>
+          <option value="out">Out of stock</option><option value="low">Low stock</option><option value="alt">Missing ALT text</option>
         </select>
+        <select id="f-sort" aria-label="Sort"><option value="">Sort: file order</option><option value="updated">Recently updated</option><option value="name">Name A–Z</option><option value="price_asc">Price low–high</option><option value="price_desc">Price high–low</option></select>
       </div>
+      <div class="toolbar" id="bulk" hidden><b id="sel-n"></b>
+        <button class="btn btn-sm" data-bulk="published">Publish</button><button class="btn btn-sm" data-bulk="draft">Make draft</button>
+        <button class="btn btn-sm" data-bulk="archived">Archive</button><button class="btn btn-sm btn-danger" data-bulk="delete">Delete</button>
+        <button class="btn btn-sm" data-bulk="none">Clear selection</button></div>
       <div class="table-wrap"><table>
-        <thead><tr><th style="width:72px"></th><th>Name</th><th class="hide-sm">SKU</th><th>Store</th><th class="hide-sm">Category</th><th>Price</th><th>Status</th><th>Quick change</th><th class="hide-sm">ALT</th></tr></thead>
+        <thead><tr><th style="width:32px"><input type="checkbox" id="sel-all" aria-label="Select all shown"></th><th style="width:72px"></th><th>Name</th><th class="hide-sm">SKU</th><th>Store</th><th class="hide-sm">Category</th><th>Price</th><th>Status</th><th>Quick change</th><th class="hide-sm">ALT</th></tr></thead>
         <tbody id="rows"></tbody>
-      </table></div>`;
+      </table></div></div>`;
+    if (presetStore) $('#f-store').value = presetStore;
+    let shown = [];
     const render = () => {
       const q = $('#q').value.trim().toLowerCase();
-      const cat = $('#f-cat').value;
-      const f = $('#f-state').value;
-      const stF = $('#f-store').value;
-      const rows = state.products.filter((p) =>
-        (!stF || (stF === 'none' ? !storeOf(p) : storeOf(p) === stF)) &&
+      const cat = $('#f-cat').value; const col = $('#f-col').value; const f = $('#f-state').value; const stF = $('#f-store').value; const sort = $('#f-sort').value;
+      shown = state.products.filter((p) =>
+        (!stF || (stF === 'none' ? !L.storeOf(p) : L.storeOf(p) === stF)) &&
         (!q || [p.name, p.sku, p.id].some((v) => String(v || '').toLowerCase().includes(q))) &&
-        (!cat || p.category === cat) &&
-        (!f || (f === 'published' && p.status !== 'draft') || (f === 'draft' && p.status === 'draft') ||
-          (f === 'out' && p.stockStatus === 'Out of Stock') || (f === 'alt' && altCount[p.id])));
-      $('#rows').innerHTML = rows.map((p) => `
+        (!cat || p.category === cat) && (!col || (p.collections || []).includes(col)) &&
+        (!f || f === statusOf(p) || (f === 'out' && p.stockStatus === 'Out of Stock') || (f === 'low' && L.lowStock(p)) || (f === 'alt' && altCount[p.id])));
+      if (sort === 'name') shown.sort((a, b) => a.name.localeCompare(b.name));
+      else if (sort === 'price_asc') shown.sort((a, b) => a.price - b.price);
+      else if (sort === 'price_desc') shown.sort((a, b) => b.price - a.price);
+      else if (sort === 'updated') shown.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+      $('#rows').innerHTML = shown.map((p) => `
         <tr class="row" data-edit="${esc(p.id)}" tabindex="0">
+          <td><input type="checkbox" data-sel="${esc(p.id)}" ${selected.has(p.id) ? 'checked' : ''} aria-label="Select ${esc(p.name)}"></td>
           <td><img class="thumb" src="${esc(imgSrc(p.image))}" alt="" loading="lazy"></td>
           <td><b>${esc(p.name)}</b></td>
           <td class="hide-sm">${esc(p.sku || p.id)}</td>
           <td>${esc(storeLabel(p))}</td>
           <td class="hide-sm" style="text-transform:capitalize">${esc(p.category)}</td>
           <td>${money(p.price)}</td>
-          <td><span class="pill ${p.status === 'draft' ? 'draft' : 'published'}">${p.status === 'draft' ? 'Draft' : 'Published'}</span>${p.stockStatus === 'Out of Stock' ? '<span class="pill out">Out of stock</span>' : ''}</td>
-          <td style="white-space:nowrap"><button class="btn btn-sm" data-quick="vis" data-id="${esc(p.id)}">${p.status === 'draft' ? 'Show on site' : 'Hide from site'}</button>
-            <button class="btn btn-sm" data-quick="stock" data-id="${esc(p.id)}">${p.stockStatus === 'Out of Stock' ? 'Mark available' : 'Mark not available'}</button></td>
+          <td><span class="pill ${statusOf(p) === 'published' ? 'published' : 'draft'}">${STATUS_LABEL[statusOf(p)]}</span>${p.stockStatus === 'Out of Stock' ? '<span class="pill out">Out of stock</span>' : L.lowStock(p) ? '<span class="pill medium">Low stock</span>' : ''}</td>
+          <td style="white-space:nowrap">${statusOf(p) === 'archived' ? `<button class="btn btn-sm" data-quick="restore" data-id="${esc(p.id)}">Restore</button>`
+            : `<button class="btn btn-sm" data-quick="vis" data-id="${esc(p.id)}">${statusOf(p) === 'draft' ? 'Show on site' : 'Hide from site'}</button>
+            <button class="btn btn-sm" data-quick="stock" data-id="${esc(p.id)}">${p.stockStatus === 'Out of Stock' ? 'Mark available' : 'Mark not available'}</button>`}
+            <button class="btn btn-sm" data-quick="dup" data-id="${esc(p.id)}">Duplicate</button></td>
           <td class="hide-sm">${altCount[p.id] ? `<span class="pill high">${altCount[p.id]} missing</span>` : '<span class="pill low">OK</span>'}</td>
-        </tr>`).join('') || '<tr><td colspan="9" class="muted">No products match.</td></tr>';
+        </tr>`).join('') || '<tr><td colspan="10" class="muted">No products match.</td></tr>';
+      $('#sel-all').checked = shown.length > 0 && shown.every((p) => selected.has(p.id));
+      $('#bulk').hidden = !selected.size;
+      $('#sel-n').textContent = selected.size + ' selected';
     };
-    // Quick hide/show and available/not available, saved straight to the website (the row click still opens the editor)
-    $('#rows').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-quick]');
+    // Every write reloads products.json first, so a change made elsewhere is never overwritten (putFile also checks the file version)
+    const write = async (fn, message, done) => { await loadProducts(); const list = fn(state.products); await saveProducts(list, message); toast(done + ' Live in about a minute.'); render(); };
+    const now = () => new Date().toISOString();
+    $('#cx').addEventListener('click', (e) => {
+      const sel = e.target.closest('[data-sel]');
+      if (sel) { e.stopPropagation(); if (sel.checked) selected.add(sel.dataset.sel); else selected.delete(sel.dataset.sel); render(); return; }
+      if (e.target.id === 'sel-all') { e.stopPropagation(); shown.forEach((p) => (e.target.checked ? selected.add(p.id) : selected.delete(p.id))); render(); return; }
+      const b = e.target.closest('[data-quick],[data-bulk],[data-px]');
       if (!b) return;
       e.stopPropagation();
+      const d = b.dataset;
+      if (d.px === 'export-csv') return download('products.csv', L.toCSV(state.products), 'text/csv');
+      if (d.px === 'export-json') return download('products.json', JSON.stringify(state.products, null, 2), 'application/json');
+      if (d.px === 'import') return $('#imp-file').click();
+      if (d.bulk === 'none') { selected.clear(); return render(); }
       busy(b, async () => {
-        const old = state.products.find((x) => x.id === b.dataset.id);
+        if (d.bulk) {
+          const ids = new Set(selected);
+          const names = state.products.filter((p) => ids.has(p.id)).map((p) => p.name);
+          if (d.bulk === 'delete') {
+            if (!confirm(`Delete ${ids.size} product(s) for good?\n\n• ${names.slice(0, 12).join('\n• ')}${names.length > 12 ? '\n…' : ''}\n\nArchive hides them and can be undone; delete cannot (only from the repository history).`)) return;
+            await write((l) => l.filter((p) => !ids.has(p.id)), `admin: delete ${ids.size} products`, `${ids.size} deleted.`);
+          } else {
+            if (d.bulk === 'archived' && !confirm(`Archive ${ids.size} product(s)? They leave the website and can be restored from the Archived filter.`)) return;
+            await write((l) => l.map((p) => (ids.has(p.id) ? Object.assign({}, p, { status: d.bulk, updatedAt: now() }) : p)), `admin: ${d.bulk} ${ids.size} products`, `${ids.size} set to ${STATUS_LABEL[d.bulk]}.`);
+          }
+          selected.clear(); render();
+          return;
+        }
+        const old = state.products.find((x) => x.id === d.id);
         if (!old) throw new Error('Product not found. Reload the page.');
-        const vis = b.dataset.quick === 'vis';
-        const next = vis ? { status: old.status === 'draft' ? 'published' : 'draft' } : { stockStatus: old.stockStatus === 'Out of Stock' ? 'In Stock' : 'Out of Stock' };
-        const list = state.products.map((x) => (x === old ? Object.assign({}, x, next) : x));
-        await saveProducts(list, `admin: ${vis ? (next.status === 'draft' ? 'hide' : 'show') : (next.stockStatus === 'In Stock' ? 'mark available' : 'mark not available')} product ${old.id}`);
-        toast((vis ? (next.status === 'draft' ? 'Hidden from the website.' : 'Shown on the website.') : (next.stockStatus === 'In Stock' ? 'Marked available.' : 'Marked not available.')) + ' Live in about a minute.');
+        if (d.quick === 'dup') {
+          const copy = Object.assign(L.duplicateProduct(old, state.products), { updatedAt: now() });
+          await write((l) => l.concat(copy), `admin: duplicate product ${old.id} as ${copy.id}`, 'Copy saved as a draft.');
+          return show('editor', copy.id);
+        }
+        const next = d.quick === 'restore' ? { status: 'draft' } : d.quick === 'vis' ? { status: statusOf(old) === 'draft' ? 'published' : 'draft' } : { stockStatus: old.stockStatus === 'Out of Stock' ? 'In Stock' : 'Out of Stock' };
+        await write((l) => l.map((x) => (x.id === old.id ? Object.assign({}, x, next, { updatedAt: now() }) : x)), `admin: ${d.quick} product ${old.id}`,
+          d.quick === 'restore' ? 'Restored as a draft.' : next.status ? (next.status === 'draft' ? 'Hidden from the website.' : 'Shown on the website.') : 'Availability changed.');
+      });
+    });
+    $('#imp-file').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      busy(null, async () => {
+        if (file.size > 5 * 1024 * 1024) throw new Error('Import file is larger than 5 MB.');
+        let data;
+        try { data = JSON.parse(await file.text()); } catch (err) { throw new Error('This file is not valid JSON.'); }
+        await loadProducts();
+        const r = L.importProducts(state.products, Array.isArray(data) ? data : data.products);
+        const msg = `${r.added.length} new product(s) will be added as drafts or with their own status.\n${r.skipped.length} skipped (ID already exists, never overwritten).\n${r.invalid.length} invalid${r.invalid.length ? ':\n' + r.invalid.slice(0, 8).join('\n') : ''}`;
+        if (!r.added.length) { alert(msg); return; }
+        if (!confirm(msg + '\n\nAdd them now?')) return;
+        await saveProducts(r.list, `admin: import ${r.added.length} products`);
+        toast(`${r.added.length} products imported.`);
         render();
       });
     });
-    ['#q', '#f-store', '#f-cat', '#f-state'].forEach((s) => $(s).addEventListener('input', render));
+    ['#q', '#f-store', '#f-cat', '#f-col', '#f-state', '#f-sort'].forEach((s) => $(s).addEventListener('input', render));
     render();
   };
+
+  // ----- collections: list, create/edit, delete (products are kept: detached or archived) -----
+  const STORE_NAME = { gold: 'Gold', silver: 'Silver' };
+  const STORE_SLUG = { gold: 'gold-jewellery', silver: 'silver-jewellery' };
+  const colUrl = (c) => `${SITE}/${STORE_SLUG[c.store]}/${c.slug}/`;
+  VIEWS.collections = async (storeFilter) => {
+    await loadCollections();
+    const list = state.collections.filter((c) => !storeFilter || c.store === storeFilter).slice().sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    const count = (c) => state.products.filter((p) => (p.collections || []).includes(c.slug)).length;
+    view.innerHTML = `<div id="cx">
+      <div class="page-head"><div><h1>${storeFilter ? STORE_NAME[storeFilter] + ' collections' : 'Collections'}</h1><p>Each active collection gets its own page in its store, e.g. /gold-jewellery/govind-creation/. A collection only lists products of its own store.</p></div>
+        <button class="btn btn-primary" data-cnew="${esc(storeFilter || '')}">+ Create new collection</button></div>
+      <div class="table-wrap"><table><thead><tr><th style="width:72px"></th><th>Name</th><th>Store</th><th>Products</th><th>Status</th><th>Order</th><th>Page</th></tr></thead><tbody>
+      ${list.map((c) => `<tr class="row" data-cedit="${esc(c.slug)}" tabindex="0"><td>${c.thumbnail || c.image ? `<img class="thumb" src="${esc(imgSrc(c.thumbnail || c.image))}" alt="">` : ''}</td>
+        <td><b>${esc(c.name)}</b></td><td>${STORE_NAME[c.store]}</td><td>${count(c)}</td>
+        <td><span class="pill ${c.status === 'active' ? 'published' : 'draft'}">${c.status === 'active' ? 'Active' : 'Inactive'}</span></td><td>${esc(c.order || 0)}</td>
+        <td><a href="${esc(colUrl(c))}" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join('') || '<tr><td colspan="7" class="muted">No collections yet.</td></tr>'}
+      </tbody></table></div></div>`;
+    $('#cx').addEventListener('click', (e) => {
+      const n = e.target.closest('[data-cnew]'); if (n) return show('collection', { store: n.dataset.cnew });
+      const r = e.target.closest('[data-cedit]'); if (r && !e.target.closest('a')) show('collection', { slug: r.dataset.cedit });
+    });
+  };
+
+  // Banner rows (store slides, store banners, collection banners): image, phone image, text, button, active, order, dates
+  const bannerFields = [['image', 'Desktop image'], ['mobileImage', 'Mobile image'], ['alt', 'ALT text'], ['heading', 'Heading'], ['subtitle', 'Subtitle'], ['cta', 'Button text'], ['link', 'Button link'], ['order', 'Order'], ['start', 'Show from'], ['end', 'Show until']];
+  const bannerEditor = (id, banners, keys) => `<div id="${id}" class="banner-list">${(banners || []).map((b, i) => `<div class="panel" data-bi="${i}">
+      <div class="grid2">${(keys || bannerFields).map(([k, l]) => `<div><label>${l}</label>${/image/i.test(k)
+        ? `<div class="row-flex" style="flex-wrap:nowrap"><input data-bk="${k}" value="${esc(b[k] || '')}" placeholder="images/…"><button class="btn btn-sm" type="button" data-bpick="${k}">Choose</button></div>`
+        : `<input data-bk="${k}" ${k === 'order' ? 'type="number"' : /start|end/.test(k) ? 'type="date"' : ''} value="${esc(b[k] == null ? '' : b[k])}">`}</div>`).join('')}
+      <label class="check"><input type="checkbox" data-bk="active" ${b.active === false ? '' : 'checked'}> Active</label>
+      <div><button class="btn btn-sm btn-danger" type="button" data-bdel="${i}">Remove banner</button></div></div></div>`).join('')}
+    <button class="btn btn-sm" type="button" data-badd="${id}">+ Add banner</button></div>`;
+  const readBanners = (id, keepEmpty) => [...document.querySelectorAll(`#${id} [data-bi]`)].map((row) => {
+    const b = {};
+    row.querySelectorAll('[data-bk]').forEach((el) => { const k = el.dataset.bk; if (el.type === 'checkbox') b[k] = el.checked; else if (el.value.trim() !== '') b[k] = k === 'order' ? Number(el.value) : el.value.trim(); });
+    return b;
+  }).filter((b) => keepEmpty || b.image);
+  // Wire add/remove/choose for every banner list inside root; rerender(id, list) redraws one list
+  const wireBanners = (root, lists) => root.addEventListener('click', (e) => {
+    const add = e.target.closest('[data-badd]'); const del = e.target.closest('[data-bdel]'); const pick = e.target.closest('[data-bpick]');
+    if (add) { const id = add.dataset.badd; lists[id] = readBanners(id, true).concat({ image: '', active: true }); $('#' + id).outerHTML = bannerEditor(id, lists[id], lists[id + ':keys']); }
+    else if (del) { const id = del.closest('.banner-list').id; const rows = readBanners(id, true); rows.splice(Number(del.dataset.bdel), 1); lists[id] = rows; $('#' + id).outerHTML = bannerEditor(id, rows, lists[id + ':keys']); }
+    else if (pick) { const input = pick.previousElementSibling; pickImg((path) => { input.value = path; $('#picker') && $('#picker').remove(); }); }
+  });
+
+  VIEWS.collection = async (arg) => {
+    await loadCollections();
+    const orig = arg && arg.slug ? state.collections.find((c) => c.slug === arg.slug) : null;
+    if (arg && arg.slug && !orig) throw new Error('Collection not found.');
+    const c = orig ? JSON.parse(JSON.stringify(orig)) : { name: '', slug: '', store: (arg && arg.store) || 'gold', description: '', status: 'inactive', order: state.collections.length + 1, banners: [] };
+    const assigned = state.products.filter((p) => (p.collections || []).includes(c.slug));
+    const f = (k, l, extra = '') => `<div><label for="c-${k}">${l}</label><input id="c-${k}" data-c="${k}" value="${esc(c[k] == null ? '' : c[k])}" ${extra}></div>`;
+    const img = (k, l) => `<div><label for="c-${k}">${l}</label><div class="row-flex" style="flex-wrap:nowrap"><input id="c-${k}" data-c="${k}" value="${esc(c[k] || '')}" placeholder="images/…"><button class="btn btn-sm" type="button" data-cpick="${k}">Choose</button><button class="btn btn-sm" type="button" data-cup="${k}">Upload</button></div></div>`;
+    view.innerHTML = `<div id="cx">
+      <p><a href="#" data-go="collections">← Collections</a></p>
+      <div class="page-head"><div><h1>${orig ? esc(c.name) : 'Create new collection'}</h1><p>${orig ? `<a href="${esc(colUrl(c))}" target="_blank" rel="noopener">${esc(colUrl(c))} ↗</a>` : 'The page is made from the store template: same product cards, filters and sorting.'}</p></div>
+        <div class="row-flex">${orig ? '<button class="btn btn-danger" data-cx="delete">Delete collection</button>' : ''}<button class="btn btn-primary" data-cx="save">Save</button></div></div>
+      <div id="c-errs" class="errors hidden" role="alert"></div>
+      <div class="panel"><h3>Basics</h3><div class="grid2">
+        ${f('name', 'Name')}
+        <div><label for="c-slug">URL slug</label><div class="row-flex" style="flex-wrap:nowrap"><input id="c-slug" data-c="slug" value="${esc(c.slug)}" ${orig ? 'readonly' : ''}><button class="btn btn-sm" type="button" data-cx="slug" ${orig ? 'disabled' : ''}>From name</button></div><p class="help">${orig ? 'Fixed once created, so shared links keep working.' : 'Lowercase letters, numbers and dashes.'}</p></div>
+        <div><label for="c-store">Store</label><select id="c-store" data-c="store" ${orig && assigned.length ? 'disabled' : ''}><option value="gold" ${c.store === 'gold' ? 'selected' : ''}>Gold store</option><option value="silver" ${c.store === 'silver' ? 'selected' : ''}>Silver store</option></select>${orig && assigned.length ? '<p class="help">Remove its products first to move it to the other store.</p>' : ''}</div>
+        <div><label for="c-status">Status</label><select id="c-status" data-c="status"><option value="active" ${c.status === 'active' ? 'selected' : ''}>Active (page is live)</option><option value="inactive" ${c.status !== 'active' ? 'selected' : ''}>Inactive (page hidden)</option></select></div>
+        ${f('order', 'Display order', 'type="number"')}
+        ${f('tagline', 'Short line under the title')}
+        <div class="full"><label for="c-description">Description</label><textarea id="c-description" data-c="description" rows="4">${esc(c.description || '')}</textarea><p class="help">Shown as the intro on the collection page. A blank line starts "Read more".</p></div>
+      </div></div>
+      <div class="panel"><h3>Images</h3><div class="grid2">${img('image', 'Featured image')}${img('thumbnail', 'Thumbnail')}${img('heroDesktop', 'Hero banner (desktop)')}${img('heroMobile', 'Hero banner (mobile)')}</div>
+        <p class="help">Extra hero banners below replace the single hero when you add any.</p>${bannerEditor('c-banners', c.banners)}</div>
+      <div class="panel"><h3>SEO</h3><div class="grid2">${f('seoTitle', 'SEO title')}${f('canonical', 'Canonical URL (empty = its own page)')}
+        <div class="full"><label for="c-seoDesc">Meta description</label><textarea id="c-seoDesc" data-c="seoDesc" rows="2">${esc(c.seoDesc || '')}</textarea></div>
+        <label class="check"><input type="checkbox" data-c="noindex" ${c.noindex ? 'checked' : ''}> Hide from Google (noindex)</label>
+        <div class="full"><label>Google preview</label><div class="snippet"><div class="u" id="cs-u"></div><div class="t" id="cs-t"></div><div class="d" id="cs-d"></div></div></div></div></div>
+      <div class="panel"><h3>Products (${assigned.length})</h3>
+        <p class="help">Tick products of the ${STORE_NAME[c.store]} store to put them in this collection. Products of the other store are not offered.</p>
+        <input id="c-pq" type="search" placeholder="Search products" style="margin-bottom:var(--s3)">
+        <div id="c-prods" style="max-height:340px;overflow:auto"></div></div>
+      <input id="c-file" type="file" accept="image/*" class="hidden"></div>`;
+    const lists = { 'c-banners': c.banners || [] };
+    const picks = new Set(assigned.map((p) => p.id));
+    const renderProds = () => {
+      const st = $('#c-store').value; const q = $('#c-pq').value.toLowerCase();
+      $('#c-prods').innerHTML = state.products.filter((p) => L.storeOf(p) === st && (!q || p.name.toLowerCase().includes(q)))
+        .map((p) => `<label class="check" style="display:flex;margin:4px 0"><input type="checkbox" data-cp="${esc(p.id)}" ${picks.has(p.id) ? 'checked' : ''}> ${esc(p.name)} <span class="muted small">&nbsp;${STATUS_LABEL[statusOf(p)]}</span></label>`).join('') || '<p class="muted">No products in this store yet.</p>';
+    };
+    const read = () => {
+      const out = Object.assign({}, c);
+      view.querySelectorAll('[data-c]').forEach((el) => { const k = el.dataset.c; out[k] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) || 0 : el.value.trim(); });
+      out.banners = readBanners('c-banners');
+      Object.keys(out).forEach((k) => { if (out[k] === '' || out[k] === false) delete out[k]; });
+      return out;
+    };
+    const preview = () => { const x = read(); $('#cs-u').textContent = x.slug ? colUrl(x) : ''; $('#cs-t').textContent = x.seoTitle || `${x.name || 'Collection'} | House of Jewelux`; $('#cs-d').textContent = (x.seoDesc || x.description || '').slice(0, 160); };
+    let upKey = null;
+    const root = $('#cx');
+    wireBanners(root, lists);
+    root.addEventListener('input', (e) => { if (e.target.id === 'c-pq') renderProds(); else if (e.target.dataset.cp) { if (e.target.checked) picks.add(e.target.dataset.cp); else picks.delete(e.target.dataset.cp); } preview(); });
+    root.addEventListener('change', (e) => { if (e.target.id === 'c-store') { picks.clear(); renderProds(); } });
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cx],[data-cpick],[data-cup]');
+      if (!b) return;
+      const d = b.dataset;
+      if (d.cpick) return pickImg((path) => { $('#c-' + d.cpick).value = path; $('#picker') && $('#picker').remove(); preview(); });
+      if (d.cup) { upKey = d.cup; return $('#c-file').click(); }
+      if (d.cx === 'slug') { $('#c-slug').value = L.slugify($('#c-name').value); return preview(); }
+      if (d.cx === 'save') return busy(b, async () => {
+        const x = read();
+        await loadCollections();
+        const others = state.collections.filter((o) => !orig || o.slug !== orig.slug);
+        const catIds = state.stores ? (state.stores.categories || []).map((k) => k.id) : [];
+        const errs = L.validateCollection(x, others, catIds);
+        $('#c-errs').innerHTML = errs.map(esc).join('<br>'); $('#c-errs').classList.toggle('hidden', !errs.length);
+        if (errs.length) return;
+        x.updatedAt = new Date().toISOString();
+        // products first: who is in the collection (only this store's products can be ticked)
+        await loadProducts();
+        const plist = state.products.map((p) => {
+          const has = (p.collections || []).includes(x.slug); const want = picks.has(p.id) && L.storeOf(p) === x.store;
+          if (has === want) return p;
+          return Object.assign({}, p, { collections: want ? (p.collections || []).concat(x.slug) : p.collections.filter((s) => s !== x.slug), updatedAt: x.updatedAt });
+        });
+        if (plist.some((p, i) => p !== state.products[i])) await saveProducts(plist, `admin: products of collection ${x.slug}`);
+        await saveCollections(orig ? state.collections.map((o) => (o.slug === orig.slug ? x : o)) : state.collections.concat(x), `admin: ${orig ? 'update' : 'create'} collection ${x.slug}`);
+        toast(x.status === 'active' ? 'Saved. The collection page is live in about a minute.' : 'Saved. The collection is inactive, so its page is hidden.');
+        show('collection', { slug: x.slug });
+      });
+      if (d.cx === 'delete') return busy(b, async () => {
+        const n = state.products.filter((p) => (p.collections || []).includes(c.slug)).length;
+        if (!confirm(`Delete the collection "${c.name}"? Its page goes away. ${n} product(s) are in it; they are NOT deleted.`)) return;
+        const archive = n > 0 && confirm(`Also archive those ${n} product(s) (hide them from the website)?\n\nOK = archive them · Cancel = keep them live, only remove them from this collection.`);
+        await loadProducts();
+        await saveProducts(L.detachCollection(state.products, c.slug, archive), `admin: remove products from deleted collection ${c.slug}${archive ? ' and archive them' : ''}`);
+        await loadCollections();
+        await saveCollections(state.collections.filter((o) => o.slug !== c.slug), `admin: delete collection ${c.slug}`);
+        toast('Collection deleted. Products were kept' + (archive ? ' and archived.' : '.'));
+        show('collections');
+      });
+    });
+    $('#c-file').addEventListener('change', (e) => { const file = e.target.files[0]; e.target.value = ''; if (file) busy(null, async () => { $('#c-' + upKey).value = await uploadImageFile(file, $('#c-name').value || 'collection'); preview(); }); });
+    renderProds(); preview();
+  };
+
+  // ----- Gold store / Silver store: only that store's products, collections, banners and SEO -----
+  const storeView = (finish) => async () => {
+    await loadStores(); await loadCollections();
+    const s = state.stores.stores.find((x) => x.finish === finish);
+    if (!s) throw new Error('Store not found in stores.json');
+    const mine = state.products.filter((p) => L.storeOf(p) === finish);
+    const cols = state.collections.filter((c) => c.store === finish);
+    const n = (fn) => mine.filter(fn).length;
+    const slideKeys = [['image', 'Image'], ['mobileImage', 'Mobile image'], ['alt', 'ALT text'], ['title', 'Heading'], ['text', 'Subtitle'], ['link', 'Link'], ['order', 'Order'], ['start', 'Show from'], ['end', 'Show until']];
+    view.innerHTML = `<div id="cx">
+      <div class="page-head"><div><h1>${STORE_NAME[finish]} store management</h1><p><a href="${SITE}/${s.slug === 'silver-jewellery' ? '' : s.slug + '/'}" target="_blank" rel="noopener">${finish === 'silver' ? 'Homepage and /silver-jewellery/' : '/gold-jewellery/'} ↗</a> · Only ${STORE_NAME[finish].toLowerCase()} products and collections are shown here.</p></div>
+        <div class="row-flex"><button class="btn" data-sx="products">Products</button><button class="btn" data-sx="collections">Collections</button><button class="btn btn-primary" data-sx="save">Save store</button></div></div>
+      <div class="cards">
+        <div class="card"><div class="num">${mine.length}</div><div class="lbl">Products</div></div>
+        <div class="card"><div class="num">${n((p) => statusOf(p) === 'published')}</div><div class="lbl">Published</div></div>
+        <div class="card"><div class="num">${n((p) => statusOf(p) === 'draft')}</div><div class="lbl">Drafts</div></div>
+        <div class="card"><div class="num">${n((p) => p.stockStatus === 'Out of Stock')}</div><div class="lbl">Out of stock</div></div>
+        <div class="card"><div class="num">${cols.length}</div><div class="lbl">Collections</div></div>
+      </div>
+      <div class="panel"><h3>Store SEO</h3><div class="grid2">
+        <div class="full"><label for="s-tagline">Tagline</label><input id="s-tagline" value="${esc(s.tagline || '')}"></div>
+        <div class="full"><label for="s-seoTitle">SEO title</label><input id="s-seoTitle" value="${esc(s.seoTitle || '')}"></div>
+        <div class="full"><label for="s-seoDesc">Meta description</label><textarea id="s-seoDesc" rows="2">${esc(s.seoDesc || '')}</textarea></div></div></div>
+      <div class="panel"><h3>Hero banners ${finish === 'silver' ? '(homepage and Silver store)' : '(Gold store)'}</h3><p class="help">The wide slider at the top. Untick Active or set dates to schedule a banner.</p>${bannerEditor('s-slides', s.slides, slideKeys)}</div>
+      <div class="panel"><h3>Promo banners</h3><p class="help">Shown on the store page when there are no hero banners above.</p>${bannerEditor('s-banners', s.banners)}</div>
+      <div class="panel"><h3>Collections</h3>${cols.map((c) => `<p><a href="#" data-sc="${esc(c.slug)}">${esc(c.name)}</a> · ${c.status === 'active' ? 'Active' : 'Inactive'}</p>`).join('') || '<p class="muted">No collections yet.</p>'}<button class="btn btn-sm" data-sx="newcol">+ Create new collection</button></div></div>`;
+    const lists = { 's-slides': s.slides || [], 's-slides:keys': slideKeys, 's-banners': s.banners || [] };
+    const root = $('#cx');
+    wireBanners(root, lists);
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-sx],[data-sc]');
+      if (!b) return;
+      e.preventDefault();
+      if (b.dataset.sc) return show('collection', { slug: b.dataset.sc });
+      const a = b.dataset.sx;
+      if (a === 'products') return show('products', finish);
+      if (a === 'collections') return show('collections', finish);
+      if (a === 'newcol') return show('collection', { store: finish });
+      if (a === 'save') busy(b, async () => {
+        const slides = readBanners('s-slides');
+        if (!slides.length && (s.slides || []).length && !confirm('There are no hero banners left. The store will show its promo banner or its default photo. Save anyway?')) return;
+        await saveStoreFields(s.slug, { tagline: $('#s-tagline').value.trim(), seoTitle: $('#s-seoTitle').value.trim(), seoDesc: $('#s-seoDesc').value.trim(), slides, banners: readBanners('s-banners') }, `admin: ${finish} store settings and banners`);
+        toast('Store saved. Live in about a minute.');
+      });
+    });
+  };
+  VIEWS.goldstore = storeView('gold');
+  VIEWS.silverstore = storeView('silver');
 
   // ----- product workspace: editor (left) + the real product page in an iframe (right) -----
   let draft = null;
@@ -300,6 +587,7 @@
   const productUrl = (p) => `${SITE}/#products/${encodeURIComponent(p.handle || p.id)}`;
 
   VIEWS.editor = async (id) => {
+    if (!state.collections) await loadCollections();
     editingId = id || null;
     baseline = '';
     const orig = id ? state.products.find((p) => p.id === id) : null;
@@ -340,7 +628,7 @@
           <div class="ws-editor">
             <div id="errs" class="errors hidden" role="alert"></div>
             <div class="tabs" role="tablist" aria-label="Product sections">
-              ${tab('basics', 'Basics', true)}${tab('pricing', 'Price &amp; stock', false)}${tab('images', 'Images', false)}${tab('details', 'Details', false)}${tab('seo', 'SEO', false)}
+              ${tab('basics', 'Basics', true)}${tab('pricing', 'Price &amp; stock', false)}${tab('images', 'Images', false)}${tab('details', 'Details', false)}${tab('more', 'Store &amp; more', false)}${tab('seo', 'SEO', false)}
             </div>
 
             <section role="tabpanel" id="panel-basics" aria-labelledby="tab-basics"><div class="grid2">
@@ -378,12 +666,36 @@
               ${orig ? '<div class="full" style="border-top:1px solid var(--line);padding-top:var(--s4)"><button class="btn btn-danger btn-sm" type="button" data-action="delete-product">Delete product</button></div>' : ''}
             </div></section>
 
-            <section role="tabpanel" id="panel-seo" aria-labelledby="tab-seo" class="hidden"><div class="grid2">
+            <section role="tabpanel" id="panel-more" aria-labelledby="tab-more" class="hidden"><div class="grid2">
+              <div><label for="f-store">Store</label><select id="f-store" data-f="store"><option value="" ${!draft.store ? 'selected' : ''}>By metal (now: ${esc(L.storeOf(Object.assign({}, draft, { store: '' })) || 'no store')})</option><option value="gold" ${draft.store === 'gold' ? 'selected' : ''}>Gold store</option><option value="silver" ${draft.store === 'silver' ? 'selected' : ''}>Silver store</option></select><p class="help">Gold and silver never mix: a product shows in one store only.</p></div>
+              ${txt('subcategory', 'Subcategory', { ph: 'e.g. Solitaire' })}
+              <div class="full"><label for="f-tags">Tags</label><input id="f-tags" value="${esc((draft.tags || []).join(', '))}" placeholder="bridal, everyday, gift"><p class="help">Comma separated.</p></div>
+              <div class="full"><label>Collections</label><div id="f-cols">${state.collections.map((c) => `<label class="check" data-colstore="${esc(c.store)}"><input type="checkbox" data-pcol="${esc(c.slug)}" ${(draft.collections || []).includes(c.slug) ? 'checked' : ''}> ${esc(c.name)} <span class="muted small">(${c.store}${c.status === 'active' ? '' : ', inactive'})</span></label>`).join(' ') || '<span class="muted small">No collections yet.</span>'}</div><p class="help">Only collections of this product's store are allowed; saving checks it.</p></div>
+              <div class="full row-flex" style="gap:var(--s5)">${['isFeatured:Featured', 'isBestseller:Best seller'].map((x) => { const [k, l] = x.split(':'); return `<label class="check"><input type="checkbox" data-f="${k}" ${draft[k] ? 'checked' : ''}> ${l}</label>`; }).join('')}</div>
+              <div><label for="f-stockQty">Stock quantity</label><input id="f-stockQty" data-f="stockQty" type="number" min="0" step="1" value="${esc(draft.stockQty == null ? '' : draft.stockQty)}"></div>
+              <div><label for="f-lowStockAt">Low-stock alert at</label><input id="f-lowStockAt" data-f="lowStockAt" type="number" min="0" step="1" value="${esc(draft.lowStockAt == null ? '' : draft.lowStockAt)}"><p class="help">Default 2.</p></div>
+              <div><label for="f-taxRate">GST %</label><input id="f-taxRate" data-f="taxRate" type="number" min="0" step="0.01" value="${esc(draft.taxRate == null ? '' : draft.taxRate)}"></div>
+              <div class="full"><h3 style="margin:var(--s3) 0 0">Jewellery details</h3><p class="help">For gold and silver pieces. Leave empty when not applicable.</p></div>
+              ${txt('grossWeight', 'Gross weight (g)')}${txt('netWeight', 'Net metal weight (g)')}${txt('stoneWeight', 'Stone weight (ct)')}${txt('hallmark', 'Hallmark / HUID')}
+              <div><label for="f-makingCharges">Making charges (₹)</label><input id="f-makingCharges" data-f="makingCharges" type="number" min="0" value="${esc(draft.makingCharges == null ? '' : draft.makingCharges)}"></div>
+              <div><label for="f-stoneCharges">Stone charges (₹)</label><input id="f-stoneCharges" data-f="stoneCharges" type="number" min="0" value="${esc(draft.stoneCharges == null ? '' : draft.stoneCharges)}"></div>
+              <div class="full"><label for="f-variants">Variants (ring size etc.)</label><textarea id="f-variants" rows="4" placeholder="Size 12 | HJ-RNG-001-12 | 15448 | 3">${esc((draft.variants || []).map((v) => [v.label, v.sku || '', v.price == null ? '' : v.price, v.stockQty == null ? '' : v.stockQty].join(' | ')).join('\n'))}</textarea><p class="help">One per line: name | SKU | price | stock. Empty price = product price.</p></div>
+              <div class="full"><label for="f-related">Related products</label><input id="f-related" value="${esc((draft.related || []).join(', '))}" placeholder="HJ-RNG-002, HJ-NCK-006"><p class="help">Product IDs, comma separated.</p></div>
+              <div class="full"><label for="f-faqs">FAQs</label><textarea id="f-faqs" rows="4" placeholder="Is it hallmarked? | Yes, BIS 925.">${esc((draft.faqs || []).map((f) => f.q + ' | ' + f.a).join('\n'))}</textarea><p class="help">One per line: question | answer.</p></div>
+              <div class="full"><label for="f-careText">Care</label><textarea id="f-careText" data-f="careText" rows="2">${esc(draft.careText || '')}</textarea></div>
+              <div class="full"><label for="f-shippingText">Shipping</label><textarea id="f-shippingText" data-f="shippingText" rows="2">${esc(draft.shippingText || '')}</textarea></div>
+              <div class="full"><label for="f-returnsText">Returns</label><textarea id="f-returnsText" data-f="returnsText" rows="2">${esc(draft.returnsText || '')}</textarea></div>
+            </div></section>
+
+            <section role="tabpanel" id="panel-seo\" aria-labelledby="tab-seo" class="hidden"><div class="grid2">
               <div class="full"><label class="req" for="f-handle">URL slug</label>
                 <div class="row-flex" style="flex-wrap:nowrap"><input id="f-handle" data-f="handle" value="${esc(draft.handle)}" required><button class="btn" type="button" data-action="slug">From name</button></div>
                 <p class="help">${orig ? 'Changing the slug of a published product breaks links that were already shared.' : 'Lowercase letters, numbers and dashes.'}</p></div>
               <div class="full"><label for="f-seoTitle">SEO title <span class="count" data-count="seoTitle" data-max="60"></span></label><input id="f-seoTitle" data-f="seoTitle" value="${esc(draft.seoTitle || '')}"><p class="help">Empty = "<span id="seo-title-default"></span>"</p></div>
               <div class="full"><label for="f-seoDescription">Meta description <span class="count" data-count="seoDescription" data-max="160"></span></label><textarea id="f-seoDescription" data-f="seoDescription" rows="3">${esc(draft.seoDescription || '')}</textarea><p class="help">Empty = the product description.</p></div>
+              <div class="full"><label for="f-canonical">Canonical URL</label><input id="f-canonical" data-f="canonical" value="${esc(draft.canonical || '')}" placeholder="Empty = its own /products/ page"></div>
+              <div class="full"><label for="f-ogImage">Social share image (Open Graph)</label><input id="f-ogImage" data-f="ogImage" value="${esc(draft.ogImage || '')}" placeholder="Empty = main photo"></div>
+              <label class="check full"><input type="checkbox" data-f="noindex" ${draft.noindex ? 'checked' : ''}> Hide from Google (noindex)</label>
               <div class="full"><label>Google preview</label><div class="snippet"><div class="u" id="sn-u"></div><div class="t" id="sn-t"></div><div class="d" id="sn-d"></div></div></div>
               <div class="full"><label>Headings on the product page</label><p class="help" style="margin:0">H1 is the product name. Section headings come from the site template.</p></div>
               <div class="full"><label>Product schema (JSON-LD, read from the preview)</label><pre class="code" id="schema">Loading…</pre>
@@ -532,12 +844,13 @@
   }
 
   // Resize to max 1600px and convert to WebP before committing
-  function optimise(file) {
+  // width480: the small copy for cards (images/w480/, read by app.js srcsetAttr)
+  function optimise(file, width480) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
-        const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        const scale = width480 ? Math.min(1, 480 / img.naturalWidth) : Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
         const c = document.createElement('canvas');
         c.width = Math.round(img.naturalWidth * scale);
         c.height = Math.round(img.naturalHeight * scale);
@@ -556,10 +869,13 @@
     if (!IMAGE_TYPES.test(file.type)) throw new Error('Use a JPG, PNG, WebP or AVIF image.');
     if (file.size > 25 * 1024 * 1024) throw new Error('Image is larger than 25 MB. Please use a smaller file.');
     const blob = await optimise(file);
-    const b64 = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
+    const small = await optimise(file, true);
+    const toB64 = (bl) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(bl); });
     const base = L.slugify(file.name.replace(/\.[^.]+$/, '')) || 'image';
-    const path = `images/${L.slugify(prefix) || 'site'}-${base}-${Date.now().toString(36)}.webp`;
-    await putFile(path, b64, null, `admin: upload image ${path}`);
+    const name = `${L.slugify(prefix) || 'site'}-${base}-${Date.now().toString(36)}.webp`;
+    const path = `images/${name}`;
+    await putFile(path, await toB64(blob), null, `admin: upload image ${path}`);
+    await putFile(`images/w480/${name}`, await toB64(small), null, `admin: upload image ${path} (480px copy)`);
     state.previews[path] = URL.createObjectURL(blob);
     state.media = null; // media list is stale now
     toast(`Uploaded (${Math.round(file.size / 1024)} KB → ${Math.round(blob.size / 1024)} KB WebP).`);
@@ -608,6 +924,16 @@
       const i = l.indexOf(':');
       return i > 0 ? { label: l.slice(0, i).trim(), value: l.slice(i + 1).trim() } : { label: l, value: '' };
     });
+    const lines = (sel) => ($(sel) ? $(sel).value.split('\n').map((l) => l.trim()).filter(Boolean) : []);
+    const csv = (sel) => ($(sel) ? $(sel).value.split(',').map((x) => x.trim()).filter(Boolean) : []);
+    p.tags = csv('#f-tags'); p.related = csv('#f-related');
+    p.collections = [...view.querySelectorAll('[data-pcol]')].filter((el) => el.checked).map((el) => el.dataset.pcol)
+      .concat((draft.collections || []).filter((slug) => !state.collections.some((c) => c.slug === slug))); // older tag-style collections stay
+    p.variants = lines('#f-variants').map((l) => { const [label, sku, price, qty] = l.split('|').map((x) => x.trim()); return { label, sku: sku || undefined, price: price ? Number(price) : undefined, stockQty: qty ? Number(qty) : undefined }; });
+    p.faqs = lines('#f-faqs').map((l) => { const i = l.indexOf('|'); return i > 0 ? { q: l.slice(0, i).trim(), a: l.slice(i + 1).trim() } : { q: l, a: '' }; });
+    ['tags', 'related', 'variants', 'faqs'].forEach((k) => { if (!p[k].length) delete p[k]; });
+    ['store', 'subcategory', 'grossWeight', 'netWeight', 'stoneWeight', 'hallmark', 'careText', 'shippingText', 'returnsText', 'canonical', 'ogImage', 'stockQty', 'lowStockAt', 'taxRate', 'makingCharges', 'stoneCharges'].forEach((k) => { if (p[k] === '' || p[k] == null) delete p[k]; });
+    ['isFeatured', 'isBestseller', 'noindex'].forEach((k) => { if (!p[k]) delete p[k]; });
     p.galleryAlt = p.gallery.map((_, i) => p.galleryAlt[i] || '');
     p.galleryCaption = p.gallery.map((_, i) => (p.galleryCaption || [])[i] || '');
     if (!p.galleryCaption.some(Boolean)) delete p.galleryCaption;
@@ -623,7 +949,9 @@
     p.status = status;
     const idx = editingId ? state.products.findIndex((x) => x.id === editingId) : -1;
     const others = state.products.filter((_, i) => i !== idx);
-    const errs = L.validateProduct(p, others);
+    const errs = L.validateProduct(p, others).concat(L.collectionErrors(p, state.collections));
+    if ((p.variants || []).some((v) => !v.label || (v.price != null && !(v.price >= 0)) || (v.stockQty != null && !(v.stockQty >= 0)))) errs.push('Each variant needs a name; price and stock must be numbers of 0 or more.');
+    p.updatedAt = new Date().toISOString();
     const box = $('#errs');
     box.innerHTML = errs.map(esc).join('<br>');
     box.classList.toggle('hidden', !errs.length);
@@ -1990,6 +2318,9 @@
     const code = (await Promise.all(['/app.js', '/index.html', '/style.css'].map((u) => fetch(u, { cache: 'no-cache' }).then((r) => r.text()).catch(() => '')))).join('\n');
     const content = effective();
     const blogPosts = await fetch('/data/blog.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => j.posts || []).catch(() => []);
+    // collections and store banners (read from GitHub, so a fresh save counts at once)
+    const colText = await getFile('data/collections.json').then((f) => f.text).catch(() => '');
+    const storesText = await getFile('data/stores.json').then((f) => f.text).catch(() => '');
     state.media = files.map((f) => {
       const path = 'images/' + f.name;
       const uses = [];
@@ -2004,6 +2335,8 @@
       (content.library || []).forEach((l) => { if (same(l.image)) uses.push('Library: ' + (l.heading || l.type)); });
       blogPosts.forEach((b) => { if (same(b.coverImage)) uses.push('Blog: ' + b.title); });
       if (code.includes(f.name)) uses.push('Website design (code)');
+      if (colText.includes(`"${path}"`)) uses.push('Collection');
+      if (storesText.includes(`"${path}"`)) uses.push('Store banners / homepage');
       return { path, name: f.name, size: f.size, sha: f.sha, uses: [...new Set(uses)] };
     });
   }
@@ -2025,19 +2358,52 @@
         <div class="cm-img lib-item"><img src="${esc(imgSrc(m.path))}" alt="" loading="lazy">
           <span class="small" style="word-break:break-all"><b>${esc(m.name)}</b><br>${Math.round(m.size / 1024)} KB</span>
           <span class="small muted">${m.uses.length ? esc(m.uses.slice(0, 3).join(' · ')) + (m.uses.length > 3 ? ` +${m.uses.length - 3} more` : '') : '<span class="pill medium">Unused</span>'}</span>
-          <div class="row-flex"><button class="btn btn-sm" data-mcopy="${esc(m.path)}">Copy path</button><button class="btn btn-sm btn-danger" data-mdel="${esc(m.path)}">Delete</button></div></div>`).join('') || '<p class="muted">No images match.</p>';
+          <div class="row-flex"><button class="btn btn-sm" data-mcopy="${esc(m.path)}">Copy path</button><button class="btn btn-sm" data-mrep="${esc(m.path)}">Replace</button><button class="btn btn-sm btn-danger" data-mdel="${esc(m.path)}" ${m.uses.length ? 'disabled title="In use: replace it or remove it from those places first"' : ''}>Delete</button></div></div>`).join('') || '<p class="muted">No images match.</p>';
     };
     ['#mq', '#mf'].forEach((s) => $(s).addEventListener('input', render));
+    $('#mgrid').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-mrep]');
+      if (!b) return;
+      e.stopPropagation();
+      const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/jpeg,image/png,image/webp,image/avif';
+      input.addEventListener('change', () => { if (input.files[0]) busy(b, () => replaceMedia(b.dataset.mrep, input.files[0])); });
+      input.click();
+    });
     render();
   };
+
+  // Replace = upload the new photo under a new name and point products, collections and stores at it.
+  // A new name, because /images/ is cached for a year (vercel.json): the same name would keep showing the old photo.
+  async function replaceMedia(oldPath, file) {
+    const m = state.media.find((x) => x.path === oldPath);
+    if (!confirm(`Replace "${m.name}" everywhere it is used?\n\n• ${m.uses.join('\n• ') || 'not used anywhere'}`)) return;
+    const newPath = await uploadImageFile(file, m.name.replace(/\.[^.]+$/, '').slice(0, 30));
+    const swap = (text) => text.split(`"${oldPath}"`).join(`"${newPath}"`).split(`"/${oldPath}"`).join(`"/${newPath}"`);
+    const done = [];
+    for (const f of ['data/products.json', 'data/collections.json', 'data/stores.json']) {
+      let file2;
+      try { file2 = await getFile(f); } catch (e) { if (e.status === 404) continue; throw e; }
+      const next = swap(file2.text);
+      if (next !== file2.text) { JSON.parse(next); await putFile(f, L.toB64(next), file2.sha, `admin: replace image ${oldPath} with ${newPath} in ${f}`); done.push(f); }
+    }
+    await loadProducts(); state.collections = null; state.media = null;
+    const left = m.uses.filter((u) => /^(Page|Library|Blog|Website design)/.test(u));
+    toast(`Replaced in ${done.length ? done.join(', ') : 'no data files'}.${left.length ? ' Still update by hand: ' + left.join(', ') + '.' : ''}`, left.length > 0);
+    show('media');
+  }
 
   async function deleteMedia(path, btn) {
     const m = state.media.find((x) => x.path === path);
     if (!m) return;
-    if (m.uses.length && !confirm(`"${m.name}" is used in:\n\n• ${m.uses.join('\n• ')}\n\nDeleting it will show a broken image there. Delete anyway?`)) return;
+    if (m.uses.length) { alert(`"${m.name}" cannot be deleted while it is used in:\n\n• ${m.uses.join('\n• ')}\n\nReplace it, or remove it from those places first.`); return; }
     if (!m.uses.length && !confirm(`Delete "${m.name}"? It can only be restored from the repository history.`)) return;
     await busy(btn, async () => {
       await gh(`/repos/${REPO}/contents/${path}`, { method: 'DELETE', body: JSON.stringify({ message: `admin: delete image ${path}`, sha: m.sha, branch: BRANCH }) });
+      const small = `images/w480/${m.name.replace(/\.[^.]+$/, '')}.webp`; // its 480px copy, if it has one and no other photo shares the name
+      if (!state.media.some((x) => x !== m && x.name.replace(/\.[^.]+$/, '') === m.name.replace(/\.[^.]+$/, ''))) {
+        try { const w = await gh(`/repos/${REPO}/contents/${small}?ref=${BRANCH}`); await gh(`/repos/${REPO}/contents/${small}`, { method: 'DELETE', body: JSON.stringify({ message: `admin: delete image ${small}`, sha: w.sha, branch: BRANCH }) }); }
+        catch (e) { if (e.status !== 404) throw e; }
+      }
       state.media = state.media.filter((x) => x.path !== path);
       toast('Image deleted.');
       show('media');

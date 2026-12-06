@@ -46,5 +46,37 @@ assert.ok(L.auditHead({ ...m2, robots: 'noindex' }).some((i) => /noindex/.test(i
   assert.strictEqual(await L.decryptToken(blob, ' admin ', 'correct horse'), 'github_pat_example'); // username: case/space-insensitive
   await assert.rejects(L.decryptToken(blob, 'admin', 'wrong password'));
   await assert.rejects(L.decryptToken(blob, 'someone', 'correct horse'));
+  // catalogue: store rules, collections never mix gold and silver, delete keeps products
+  assert.strictEqual(L.storeOf({ metal: '925 Sterling Silver' }), 'silver');
+  assert.strictEqual(L.storeOf({ metal: '18K Yellow Gold' }), 'gold');
+  assert.strictEqual(L.storeOf({ metal: 'Gold-plated brass' }), '');
+  assert.strictEqual(L.storeOf({ metal: '925 Silver', store: 'gold' }), 'gold');
+  const cols = [{ slug: 'govind-creation', name: 'Govind Creation', store: 'gold', status: 'active' }, { slug: 'pearl-edition', name: 'Pearl Edition', store: 'silver', status: 'active' }];
+  assert.deepStrictEqual(L.validateCollection(cols[0], [cols[1]], []), []);
+  assert.ok(L.validateCollection({ ...cols[0], slug: 'rings' }, [], []).length);
+  assert.ok(L.validateCollection({ ...cols[0], store: 'platinum' }, [], []).length);
+  assert.ok(L.validateCollection(cols[0], [cols[0]], []).some((e) => /already/.test(e)));
+  assert.deepStrictEqual(L.collectionErrors({ store: 'gold', collections: ['govind-creation'] }, cols), []);
+  assert.strictEqual(L.collectionErrors({ metal: '925 Silver', collections: ['govind-creation', 'pearl-edition'] }, cols).length, 1);
+  const prods = [{ id: 'A', collections: ['govind-creation', 'x'], status: 'published' }, { id: 'B', collections: [] }];
+  const kept = L.detachCollection(prods, 'govind-creation', false);
+  assert.strictEqual(kept.length, 2); assert.deepStrictEqual(kept[0].collections, ['x']); assert.strictEqual(kept[0].status, 'published');
+  assert.strictEqual(L.detachCollection(prods, 'govind-creation', true)[0].status, 'archived');
+  assert.strictEqual(L.detachCollection(prods, 'govind-creation', true)[1], prods[1]);
+  const dup = L.duplicateProduct({ id: 'HJ-1', handle: 'ring', name: 'Ring', sku: 'S1', price: 5, status: 'published' }, [{ handle: 'ring' }, { handle: 'ring-copy' }]);
+  assert.strictEqual(dup.handle, 'ring-copy-3'); assert.strictEqual(dup.status, 'draft');
+  assert.ok(L.lowStock({ stockQty: 1 })); assert.ok(!L.lowStock({ stockQty: 9, lowStockAt: 3 })); assert.ok(!L.lowStock({}));
+  assert.ok(L.toCSV([{ id: 'A', name: 'Say "hi", ok', collections: ['a', 'b'], metal: '925 silver' }]).includes('"Say ""hi"", ok"'));
+  const imp = L.importProducts([{ id: 'A', handle: 'a', name: 'A', price: 1 }], [{ id: 'a', handle: 'z', name: 'Z', price: 1 }, { id: 'N', handle: 'n', name: 'N', price: '9' }, { id: 'Bad', handle: 'Bad slug', name: 'B', price: 1 }]);
+  assert.deepStrictEqual([imp.added.length, imp.skipped, imp.invalid.length, imp.list.length, imp.added[0].status], [1, ['a'], 1, 2, 'draft']);
+  // stores.json: one store's value changes as text, the other store stays byte-identical
+  const storesText = fs.readFileSync(path.join(__dirname, '..', 'data', 'stores.json'), 'utf8');
+  const banners = [{ image: 'images/a.webp', heading: 'Say "hi" ] {', active: true, order: 1 }];
+  const st2 = JSON.parse(L.setStoreField(storesText, 'gold-jewellery', 'banners', banners));
+  const st0 = JSON.parse(storesText);
+  assert.deepStrictEqual(st2.stores[1].banners, banners);
+  assert.deepStrictEqual(st2.stores[0], st0.stores[0]);
+  assert.deepStrictEqual(st2.stores[1].slides, st0.stores[1].slides);
+  assert.throws(() => L.setStoreField(storesText, 'no-store', 'banners', []));
   console.log('admin-lib: all checks passed');
 })().catch((e) => { console.error(e); process.exit(1); });

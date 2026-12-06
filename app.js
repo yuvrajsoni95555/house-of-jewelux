@@ -8,6 +8,7 @@
   'use strict';
 
   // State Management
+  const HIDDEN_STATUS = ['draft', 'archived']; // products the shop never shows (admin statuses)
   const state = {
     products: [],
     categories: [
@@ -105,14 +106,14 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261206_gfeq2';
+    const cacheBust = 'v=20261206_catalog1';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
     // Start all three downloads at once (one network wait, not three in a row); each is still read and checked below
     const early = (f) => { const pre = window.__hjPre && window.__hjPre[f]; if (pre) { delete window.__hjPre[f]; return pre; } return fetch(`/data/${f}.json?` + cacheBust, { cache: 'no-cache' }); }; // no-cache: admin saves show up without waiting out the CDN cache
-    const catReq = early('categories'), storesReq = early('stores');
-    catReq.catch(() => {}); storesReq.catch(() => {}); // both are awaited below; this only stops an "unhandled rejection" warning while products load
+    const catReq = early('categories'), storesReq = early('stores'), colReq = fetch('/data/collections.json?' + cacheBust, { cache: 'no-cache' });
+    catReq.catch(() => {}); storesReq.catch(() => {}); colReq.catch(() => {}); // both are awaited below; this only stops an "unhandled rejection" warning while products load
     if (!state.products || state.products.length === 0) {
       try {
         let staticRes = await early('products');
@@ -121,7 +122,7 @@
         }
         if (staticRes.ok) {
           const staticData = await staticRes.json();
-          state.products = (Array.isArray(staticData) ? staticData : (staticData.products || [])).filter(p => p.status !== 'draft');
+          state.products = (Array.isArray(staticData) ? staticData : (staticData.products || [])).filter(p => !HIDDEN_STATUS.includes(p.status));
         }
       } catch (e) {
         console.warn('Static products fetch failed', e);
@@ -143,6 +144,8 @@
 
     // Silver and Gold storefronts (names, SEO, banners, categories) from data/stores.json
     try { const r = await storesReq; if (r.ok) state.stores = await r.json(); } catch (err) { console.warn('Stores fetch failed', err); }
+    // Admin-made collections (data/collections.json): each belongs to one store and gets /<store>/<slug>/
+    try { const r = await colReq; if (r.ok) state.collections = (await r.json()).collections || []; } catch (err) { state.collections = []; }
     state.storesTried = true;
 
     handleRoute();
@@ -367,6 +370,14 @@
   }
 
   // ==================== COMPONENT: PRODUCT CARD (1:1 PALMONAS) ====================
+  // Cards and tiles show photos at 150-400 CSS px: offer the 480px copy (images/w480/, scripts/make_image_variants.py) so phones skip the full file.
+  // A missing copy fails over to the full photo (imgFallback drops the srcset).
+  function srcsetAttr(src, sizes) {
+    const m = /^\/?images\/([^/?#]+)\.(webp|jpe?g|png)$/i.exec(String(src || ''));
+    return m ? `srcset="/images/w480/${m[1]}.webp 480w, /${String(src).replace(/^\//, '')} 1200w" sizes="${sizes || '(max-width: 768px) 50vw, 25vw'}"` : '';
+  }
+  const imgFallback = "if(this.srcset){this.removeAttribute('srcset')}";
+
   function renderProductCard(p) {
     const isWished = state.wishlist.includes(p.id);
     let mainImg = p.images && p.images[0] ? p.images[0] : (p.image || 'images/authentic_solitaire_ring.jpg');
@@ -384,8 +395,8 @@
       <div class="product-card" data-product-id="${p.id}">
         <div class="product-card-media" style="position: relative; width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #FFF3F5;">
           <a href="/products/${p.handle || p.id}/" class="card-img-wrap" aria-label="${p.name}" style="display: block; position: relative; width: 100%; height: 100%; aspect-ratio: 1/1; overflow: hidden;">
-            <img class="product-card-img main-img" src="${mainImg}" alt="${p.imageAlt || p.name}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/images/authentic_solitaire_ring.jpg';" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;" />
-            <img class="product-card-img hover-img card-img-hover" src="${hoverImg}" alt="${p.hoverImageAlt || p.name + ' - Atelier Detail'}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/images/authentic_diamond_ring_macro.jpg';" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;" />
+            <img class="product-card-img main-img" src="${mainImg}" ${srcsetAttr(mainImg, '(max-width: 768px) 50vw, 300px')} alt="${p.imageAlt || p.name}" loading="lazy" decoding="async" onerror="if(this.srcset){this.removeAttribute('srcset')}else{this.onerror=null; this.src='/images/authentic_solitaire_ring.jpg';}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;" />
+            <img class="product-card-img hover-img card-img-hover" src="${hoverImg}" ${srcsetAttr(hoverImg, '(max-width: 768px) 50vw, 300px')} alt="${p.hoverImageAlt || p.name + ' - Atelier Detail'}" loading="lazy" decoding="async" onerror="if(this.srcset){this.removeAttribute('srcset')}else{this.onerror=null; this.src='/images/authentic_diamond_ring_macro.jpg';}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;" />
           </a>
           <span class="card-badge" style="border-radius: 9999px; font-size: 0.72rem; padding: 0.25rem 0.7rem; background: #F3C3CF; color: #6A1E33; font-weight: 700; border: 1px solid #F3C3CF;">${badgeText}</span>
           <button class="card-wishlist-btn ${isWished ? 'active' : ''}" 
@@ -883,13 +894,14 @@
   // ==================== VIEW 2: COLLECTION PAGE (1:1 WITH PALMONAS /collections/earrings) ====================
   // ==================== SILVER & GOLD STOREFRONTS (/silver-jewellery/<category>/, /gold-jewellery/<category>/) ====================
   // Silver = every 925 silver piece (rhodium or gold-plated); Gold = solid gold only. Gold-plated silver is a finish inside Silver.
-  const isSilver = (p) => /silver|925/i.test(p.metal || '');
-  const isSolidGold = (p) => /gold/i.test(p.metal || '') && !isSilver(p) && !/plated|vermeil/i.test(p.metal || '');
+  // An explicit product.store (set in the admin) wins; older products are placed by their metal. Same rules in scripts/build_blog.js and admin-lib.js storeOf.
+  const isSilver = (p) => (p.store ? p.store === 'silver' : /silver|925/i.test(p.metal || ''));
+  const isSolidGold = (p) => (p.store ? p.store === 'gold' : /gold/i.test(p.metal || '') && !isSilver(p) && !/plated|vermeil/i.test(p.metal || ''));
   const isGoldPlated = (p) => isSilver(p) && Boolean(p.isGold || /gold/i.test(p.metal || ''));
-  const storeItems = (store) => state.products.filter((p) => p.status !== 'draft' && (store.finish === 'gold' ? isSolidGold(p) : isSilver(p)));
+  const storeItems = (store) => state.products.filter((p) => !HIDDEN_STATUS.includes(p.status) && (store.finish === 'gold' ? isSolidGold(p) : isSilver(p)));
   const FINISHES = { rhodium: (p) => !isGoldPlated(p), 'gold-plated': isGoldPlated };
   // A store category (data/stores.json) matches by product type, by price (Everyday Essentials) or takes every piece (Gifting)
-  const inCategory = (c, p) => (c.all ? true : c.maxPrice ? p.price < c.maxPrice : (c.types || [c.id]).includes(p.category));
+  const inCategory = (c, p) => (c.collection ? (p.collections || []).includes(c.id) : c.all ? true : c.maxPrice ? p.price < c.maxPrice : (c.types || [c.id]).includes(p.category));
   // Old links (#collections/gold, #silver …) open the matching store; /gold-plated-jewellery/ became Silver › Gold-plated
   const STORE_ALIASES = { gold: 'gold-jewellery', 'gold-category': 'gold-jewellery', 'collections/gold': 'gold-jewellery', 'collections/gold-category': 'gold-jewellery',
     silver: 'silver-jewellery', 'silver-category': 'silver-jewellery', 'collections/silver': 'silver-jewellery', 'collections/silver-category': 'silver-jewellery', 'gold-plated-jewellery': 'silver-jewellery' };
@@ -898,8 +910,21 @@
     const [first, cat] = (STORE_ALIASES[r] || r).split('/');
     const store = (state.stores.stores || []).find((s) => s.slug === (STORE_ALIASES[first] || first));
     if (!store) return null;
-    if (cat && !state.stores.categories.some((c) => c.id === cat)) return null;
+    if (cat && !state.stores.categories.some((c) => c.id === cat) && !storeCollection(store, cat)) return null;
     return { store, cat: cat || '' };
+  }
+  // An active collection of this store, as a category the store page can list (inCategory: c.collection)
+  function storeCollection(store, slug) {
+    const c = (state.collections || []).find((x) => x.slug === slug && x.status === 'active' && x.store === store.finish);
+    return c ? { id: c.slug, name: c.name, collection: c } : null;
+  }
+  // Banners an admin switched on, inside their dates, in their order; phones get the mobile image when there is one
+  function liveBanners(list) {
+    const today = new Date().toISOString().slice(0, 10);
+    const phone = window.matchMedia('(max-width: 768px)').matches;
+    return (list || []).filter((b) => b.image && b.active !== false && (!b.start || b.start <= today) && (!b.end || b.end >= today))
+      .map((b, i) => ({ b, i })).sort((x, y) => (Number(x.b.order) || 0) - (Number(y.b.order) || 0) || x.i - y.i)
+      .map(({ b }) => (phone && b.mobileImage ? Object.assign({}, b, { image: b.mobileImage }) : b));
   }
   const STONES = [['moissanite', 'Moissanite', /moissanite/i], ['diamond', 'Diamond', /diamond/i], ['pearl', 'Pearl', /pearl/i], ['colour', 'Emerald, sapphire & ruby', /emerald|sapphire|ruby/i]];
   const PRICES = [['under-15000', 'Under ₹15,000', 0, 15000], ['15000-25000', '₹15,000 – ₹25,000', 15000, 25000], ['25000-50000', '₹25,000 – ₹50,000', 25000, 50000], ['over-50000', '₹50,000+', 50000, Infinity]];
@@ -909,7 +934,8 @@
     const f = state.storeFilters;
     const cats = state.stores.categories;
     const all = storeItems(store);
-    const cat = state.stores.categories.find((c) => c.id === catId);
+    const cat = state.stores.categories.find((c) => c.id === catId) || (catId ? storeCollection(store, catId) : null);
+    const col = cat && cat.collection;
     const inCat = cat ? all.filter((p) => inCategory(cat, p)) : all;
     const band = PRICES.find((b) => b[0] === f.price);
     const stone = STONES.find((s) => s[0] === f.stone);
@@ -921,27 +947,27 @@
     else if (f.sort === 'bestselling') items = [...items].sort((a, b) => Number(b.badge === 'Bestseller') - Number(a.badge === 'Bestseller'));
     const other = state.stores.stores.find((s) => s !== store);
     const base = `/${store.slug}/`;
-    const title = cat ? `${store.menu} ${cat.name}` : store.name;
+    const title = col ? cat.name : cat ? `${store.menu} ${cat.name}` : store.name;
     const tagCounts = {};
     inCat.forEach((p) => (p.collections || []).forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
     const tagName = (t) => (state.categories.find((c) => c.id === t) || {}).name || (t.charAt(0).toUpperCase() + t.slice(1)).replace(/-/g, ' ');
     const pill = (on, label, js) => `<button type="button" class="filter-pill ${on ? 'active' : ''}" onclick="${js}">${escHtml(label)}</button>`;
     const set = (k, v) => `window.HJ.setStoreFilter('${k}','${v}')`;
-    setPageSeo(cat ? `${title} | House of Jewelux` : store.seoTitle, cat ? `${title}: ${store.tagline}` : store.seoDesc, {
+    setPageSeo(col ? (col.seoTitle || `${title} | House of Jewelux`) : cat ? `${title} | House of Jewelux` : store.seoTitle, col ? (col.seoDesc || col.description || store.tagline) : cat ? `${title}: ${store.tagline}` : store.seoDesc, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', url: '/' }, { name: store.name, url: base }].concat(cat ? [{ name: cat.name, url: `${base}${cat.id}/` }] : [])
         .map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: 'https://houseofjewelux.com' + b.url }))
     });
 
     // Helpful intro text per store and category (data/stores.json: intro, intros[categoryId]); blank paragraphs split it
-    const intro = cat ? (store.intros || {})[cat.id] : store.intro;
+    const intro = col ? col.description : cat ? (store.intros || {})[cat.id] : store.intro;
     if (catId === 'gifting' && f.sort === 'featured') items = [...items].sort((a, b) => a.price - b.price); // gifts read best by budget
     // Store landing pages show the store's banners as a fading slider; category pages keep one banner
-    const banners = !cat && all.length ? (store.banners || []) : [];
+    const banners = col ? liveBanners((col.banners || []).length ? col.banners : col.heroDesktop ? [{ image: col.heroDesktop, mobileImage: col.heroMobile, alt: col.name }] : []) : !cat && all.length ? liveBanners(store.banners) : [];
     // A banner marked "full" (artwork with its own text, e.g. a sale banner) shows as one clickable image with no overlay text
     const fullBanner = banners.length === 1 && banners[0].full ? banners[0] : null;
     const shellTop = `
       <div class="store store-${escHtml(store.finish)}">
-      ${!cat && all.length && (store.slides || []).length ? slidesHtml(store, title) : fullBanner ? `<section class="store-hero-full">
+      ${!cat && all.length && liveBanners(store.slides).length ? slidesHtml(store, title) : fullBanner ? `<section class="store-hero-full">
         ${((img) => fullBanner.link ? `<a href="${escHtml(fullBanner.link)}">${img}</a>` : img)(`<img src="${escHtml(fullBanner.image)}" alt="${escHtml(fullBanner.alt || '')}" width="${Number(fullBanner.width) || 2000}" height="${Number(fullBanner.height) || 669}" fetchpriority="high" decoding="async" />`)}
         <div class="sr-only"><h1>${escHtml(title)}</h1><p>${escHtml(store.tagline)}</p></div>
       </section>` : `<section class="collection-hero-wide store-hero ${banners.length ? 'store-slider' : ''} ${cat ? 'store-hero-slim' : ''}"${banners.length ? `aria-roledescription="carousel" aria-label="${escHtml(store.name)} highlights"` : ''}>
@@ -952,8 +978,8 @@
           <div class="collection-hero-text">
             <nav class="store-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> ${cat ? `<a href="${base}">${escHtml(store.name)}</a> <span aria-hidden="true">/</span> <span aria-current="page">${escHtml(cat.name)}</span>` : `<span aria-current="page">${escHtml(store.name)}</span>`}</nav>
             <h1 class="collection-hero-title">${escHtml(title)}</h1>
-            <p class="collection-hero-sub">${escHtml(store.tagline)}</p>
-            ${banners.map((b, i) => `<p class="store-slide-cap" ${i ? 'hidden' : ''}>${escHtml(b.caption || '')} <a href="${escHtml(b.link || base)}">${escHtml(b.cta || 'Shop now')} →</a></p>`).join('')}
+            <p class="collection-hero-sub">${escHtml(col ? col.tagline || store.tagline : store.tagline)}</p>
+            ${banners.map((b, i) => `<p class="store-slide-cap" ${i ? 'hidden' : ''}>${b.heading ? `<strong>${escHtml(b.heading)}</strong> ` : ''}${escHtml(b.subtitle || b.caption || '')} <a href="${escHtml(b.link || base)}">${escHtml(b.cta || 'Shop now')} →</a></p>`).join('')}
           </div>
         </div>
         ${banners.length > 1 ? `<button type="button" class="store-slide-arrow prev" aria-label="Previous banner">‹</button><button type="button" class="store-slide-arrow next" aria-label="Next banner">›</button>
@@ -1039,7 +1065,7 @@
     if (activeId !== null) circles.unshift({ c: { id: '', name: 'All' }, list: all, image: (all.find((p) => p.image && !used.has(p.image)) || all[0] || {}).image });
     return circles.map(({ c, list, image }) => {
       const on = activeId !== null && c.id === activeId;
-      return `<a class="lx-circle ${on ? 'is-active' : ''}" href="${base}${c.id ? c.id + '/' : ''}" ${on ? 'aria-current="page"' : ''}><span class="lx-circle-img"><img src="${escHtml(image || '')}" alt="" loading="lazy" decoding="async"></span><span class="lx-circle-name">${escHtml(c.name)}${activeId !== null ? ` <span class="lx-circle-count">${list.length}</span>` : ''}</span></a>`;
+      return `<a class="lx-circle ${on ? 'is-active' : ''}" href="${base}${c.id ? c.id + '/' : ''}" ${on ? 'aria-current="page"' : ''}><span class="lx-circle-img"><img src="${escHtml(image || '')}" ${srcsetAttr(image, '160px')} onerror="${imgFallback}" alt="" loading="lazy" decoding="async"></span><span class="lx-circle-name">${escHtml(c.name)}${activeId !== null ? ` <span class="lx-circle-count">${list.length}</span>` : ''}</span></a>`;
     }).join('');
   }
 
@@ -1056,7 +1082,7 @@
     const all = storeItems(store);
     const base = `/${store.slug}/`;
     const firstImg = (list) => (list.find((p) => p.image) || {}).image;
-    const img = (src, alt, extra = '') => `<img src="${escHtml(src || '')}" alt="${escHtml(alt)}" loading="lazy" decoding="async" ${extra}>`;
+    const img = (src, alt, extra = '', sizes) => `<img src="${escHtml(src || '')}" ${srcsetAttr(src, sizes)} onerror="${imgFallback}" alt="${escHtml(alt)}" loading="lazy" decoding="async" ${extra}>`;
     const head = (eyebrow, title, link) => `<div class="lx-head"><p class="lx-eyebrow">${escHtml(eyebrow)}</p><h2 class="lx-title"><span>${escHtml(title)}</span></h2>${link ? `<a class="lx-more" href="${link}">View all <span aria-hidden="true">→</span></a>` : ''}</div>`;
     const rail = (list, label) => `<div class="lx-rail" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous ${escHtml(label)}">‹</button><div class="lx-rail-track" tabindex="0" aria-label="${escHtml(label)}">${list.map(renderProductCard).join('')}</div><button type="button" class="lx-rail-btn next" aria-label="More ${escHtml(label)}">›</button></div>`;
 
@@ -1068,13 +1094,13 @@
     const plated = all.filter(FINISHES['gold-plated']);
     const COLLECTIONS = ['bridal-jewellery', 'nature-inspired', 'everyday-luxury', 'modern-art'];
     const cols = COLLECTIONS.map((id) => ({ id, name: (state.categories.find((c) => c.id === id) || {}).name || id, list: all.filter((p) => (p.collections || []).includes(id)) })).filter((x) => x.list.length).slice(0, 3);
-    const banners = store.banners || [];
+    const banners = liveBanners(store.banners);
     const pieces = (n) => n + (n === 1 ? ' piece' : ' pieces');
 
     if (storeArg) setPageSeo(store.seoTitle, store.seoDesc); else setPageSeo(); // the homepage keeps the site's own title, description and organisation data
     container.innerHTML = `
       <div class="store store-${escHtml(store.finish)} lx-home">
-        ${(store.slides || []).length ? slidesHtml(store, (H.heroTitle || [store.name]).join(' ')) : `<section class="collection-hero-wide store-hero store-slider lx-hero" aria-roledescription="carousel" aria-label="Highlights">
+        ${liveBanners(store.slides).length ? slidesHtml(store, (H.heroTitle || [store.name]).join(' ')) : `<section class="collection-hero-wide store-hero store-slider lx-hero" aria-roledescription="carousel" aria-label="Highlights">
           ${banners.map((b, i) => `<img class="collection-hero-bg store-slide ${i ? '' : 'is-active'}" src="${escHtml(b.image)}" alt="${escHtml(b.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />`).join('')}
           <div class="collection-hero-overlay"></div>
           <div class="container" style="position: relative; z-index: 3;">
@@ -1107,8 +1133,8 @@
             : H.strip ? `<p class="lx-strip">${H.strip.map(([t, d]) => `<span><strong>${escHtml(t)}</strong>${escHtml(d)}</span>`).join('')}</p>` : ''}
         </section>` : ''}
 
-        ${all.length && H.categoryRail !== false ? `<section class="container lx-section ${(store.slides || []).length ? 'lx-cats-under' : ''}" aria-label="Shop by category">
-          ${(store.slides || []).length ? '' : head('Shop by category', 'Find your piece')}
+        ${all.length && H.categoryRail !== false ? `<section class="container lx-section ${liveBanners(store.slides).length ? 'lx-cats-under' : ''}" aria-label="Shop by category">
+          ${liveBanners(store.slides).length ? '' : head('Shop by category', 'Find your piece')}
           ${catRail(circlesHtml(all, base, null), 'Shop by category')}
         </section>` : ''}
 
@@ -1143,7 +1169,7 @@
         </div></section>` : ''}
 
         ${H.milestones ? `<section class="container lx-section" aria-label="${escHtml(H.milestones.title)}"><div class="lx-milestones">
-          <a class="lx-ms-hero" href="${escHtml(H.milestones.link)}">${img(H.milestones.image, H.milestones.alt)}${H.milestones.badge ? `<span class="lx-ms-badge">${escHtml(H.milestones.badge)}</span>` : ''}<span class="lx-ms-hero-text"><span class="lx-ms-title">${escHtml(H.milestones.title)}</span><span class="lx-ms-sub">${escHtml(H.milestones.text)}</span><span class="lx-ms-btn">${escHtml(H.milestones.cta)} <span aria-hidden="true">›</span></span></span></a>
+          <a class="lx-ms-hero" href="${escHtml(H.milestones.link)}">${img(H.milestones.image, H.milestones.alt, '', '(max-width: 768px) 100vw, 50vw')}${H.milestones.badge ? `<span class="lx-ms-badge">${escHtml(H.milestones.badge)}</span>` : ''}<span class="lx-ms-hero-text"><span class="lx-ms-title">${escHtml(H.milestones.title)}</span><span class="lx-ms-sub">${escHtml(H.milestones.text)}</span><span class="lx-ms-btn">${escHtml(H.milestones.cta)} <span aria-hidden="true">›</span></span></span></a>
           <p class="lx-ms-brand"><span>House of Jewelux</span><small>${escHtml(H.milestones.brandLine)}</small></p>
           <div class="lx-ms-grid">${H.milestones.tiles.map(([t, src, alt, link]) => `<a class="lx-ms-tile" href="${escHtml(link)}"><span class="lx-ms-img">${img(src, alt)}</span><span class="lx-ms-name">${escHtml(t)}</span></a>`).join('')}</div>
         </div></section>` : ''}
@@ -1161,7 +1187,7 @@
 
         ${H.collectionCards ? `<section class="container lx-section lx-world" aria-label="${escHtml(H.collectionCards.title)}">
           ${head(H.collectionCards.eyebrow, H.collectionCards.title)}
-          <div class="lx-colcards">${H.collectionCards.tiles.map(([t, sub, src, alt, link]) => `<a class="lx-colcard" href="${escHtml(link)}">${img(src, alt)}<span class="lx-colcard-text"><span class="lx-colcard-name">${escHtml(t)}</span><span class="lx-colcard-sub">${escHtml(sub)}</span></span></a>`).join('')}</div>
+          <div class="lx-colcards">${H.collectionCards.tiles.map(([t, sub, src, alt, link]) => `<a class="lx-colcard" href="${escHtml(link)}">${img(src, alt, '', '(max-width: 768px) 100vw, 50vw')}<span class="lx-colcard-text"><span class="lx-colcard-name">${escHtml(t)}</span><span class="lx-colcard-sub">${escHtml(sub)}</span></span></a>`).join('')}</div>
         </section>` : ''}
 
         ${fresh.length ? `<section class="container lx-section" aria-label="New arrivals">${head('Just in', 'New arrivals', base + '?sort=new')}${rail(fresh, 'new arrivals')}</section>` : ''}
@@ -1246,10 +1272,11 @@
 
   // Wide hero slider (data/stores.json "slides"): velvet panel with a title on the left and a product photo on the right; swipes, dots, autoplay
   function slidesHtml(store, title) {
+    const slides = liveBanners(store.slides); // admin: active, dates, order, phone image
     return `<section class="lx-slides" aria-roledescription="carousel" aria-label="${escHtml(store.name)} highlights">
       <h1 class="sr-only">${escHtml(title)}</h1>
-      <div class="lx-slides-track">${store.slides.map((s, i) => `<a class="lx-slide" href="${escHtml(s.link)}" aria-label="${escHtml(s.title)}: ${escHtml(s.text)}"><span class="lx-slide-text"><span class="lx-slide-title">${escHtml(s.title)}</span><span class="lx-slide-sub">${escHtml(s.text)}</span></span><img src="${escHtml(s.image)}" alt="${escHtml(s.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>`).join('')}</div>
-      ${store.slides.length > 1 ? `<div class="lx-slides-dots">${store.slides.map((s, i) => `<button type="button" aria-label="Show ${escHtml(s.title)}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
+      <div class="lx-slides-track">${slides.map((s, i) => `<a class="lx-slide" href="${escHtml(s.link)}" aria-label="${escHtml(s.title)}: ${escHtml(s.text)}"><span class="lx-slide-text"><span class="lx-slide-title">${escHtml(s.title)}</span><span class="lx-slide-sub">${escHtml(s.text)}</span></span><img src="${escHtml(s.image)}" alt="${escHtml(s.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>`).join('')}</div>
+      ${slides.length > 1 ? `<div class="lx-slides-dots">${slides.map((s, i) => `<button type="button" aria-label="Show ${escHtml(s.title)}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
     </section>`;
   }
   let slidesTimer = null;

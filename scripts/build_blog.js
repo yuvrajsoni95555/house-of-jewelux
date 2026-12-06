@@ -142,10 +142,11 @@ fs.writeFileSync(path.join(ROOT, 'data', 'blog.json'), JSON.stringify({ generate
 const shell = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const abs = (u) => (/^https:\/\//.test(u) ? u : SITE + '/' + String(u).replace(/^\//, ''));
 const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-function page({ title, desc, url, image, type, ld, body }) {
+function page({ title, desc, url, image, type, ld, body, noindex, canonical }) {
   const head = [
     '<base href="/">',
-    `<link rel="canonical" href="${url}">`,
+    `<link rel="canonical" href="${esc(canonical || url)}">`,
+    ...(noindex ? ['<meta name="robots" content="noindex, follow">'] : []),
     `<meta property="og:type" content="${type}">`, `<meta property="og:site_name" content="House of Jewelux">`,
     `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${url}">`, `<meta property="og:image" content="${esc(abs(image))}">`,
@@ -190,10 +191,13 @@ for (const p of posts) {
 
 // ---------- storefront pages: /silver-jewellery/, /gold-jewellery/, one page per category, one page per product (data/stores.json) ----------
 const storeCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'stores.json'), 'utf8'));
-const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'products.json'), 'utf8')).filter((p) => p.status !== 'draft');
-// same rules as app.js: Silver = every 925 silver piece (rhodium or gold-plated), Gold = solid gold only
-const isSilver = (p) => /silver|925/i.test(p.metal || '');
-const isSolidGold = (p) => /gold/i.test(p.metal || '') && !isSilver(p) && !/plated|vermeil/i.test(p.metal || '');
+const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'products.json'), 'utf8')).filter((p) => !['draft', 'archived'].includes(p.status));
+// same rules as app.js: an explicit product.store wins; else Silver = every 925 silver piece (rhodium or gold-plated), Gold = solid gold only
+const isSilver = (p) => (p.store ? p.store === 'silver' : /silver|925/i.test(p.metal || ''));
+const isSolidGold = (p) => (p.store ? p.store === 'gold' : /gold/i.test(p.metal || '') && !isSilver(p) && !/plated|vermeil/i.test(p.metal || ''));
+// Admin collections (data/collections.json): active ones get /<store>/<slug>/ like a category; they list only their own store's pieces
+const colFile = path.join(ROOT, 'data', 'collections.json');
+const collections = fs.existsSync(colFile) ? (JSON.parse(fs.readFileSync(colFile, 'utf8')).collections || []) : [];
 // same rule as app.js inCategory: by product type, by price (Everyday Essentials) or every piece (Gifting)
 const inCategory = (c, p) => (c.all ? true : c.maxPrice ? p.price < c.maxPrice : (c.types || [c.id]).includes(p.category));
 const productUrl = (p) => `${SITE}/products/${p.handle || p.id}/`;
@@ -202,20 +206,24 @@ const storeUrls = [];
 const money = (n) => '₹' + Number(n).toLocaleString('en-IN');
 for (const s of storeCfg.stores) {
   const items = products.filter((p) => (s.finish === 'gold' ? isSolidGold(p) : isSilver(p)));
-  const pages = [{ cat: null, list: items }].concat(storeCfg.categories.map((c) => ({ cat: c, list: items.filter((p) => inCategory(c, p)) })).filter((x) => x.list.length));
+  const pages = [{ cat: null, list: items }].concat(storeCfg.categories.map((c) => ({ cat: c, list: items.filter((p) => inCategory(c, p)) })).filter((x) => x.list.length),
+    collections.filter((c) => c.status === 'active' && c.store === s.finish && !storeCfg.categories.some((x) => x.id === c.slug))
+      .map((c) => ({ cat: { id: c.slug, name: c.name, col: c }, list: items.filter((p) => (p.collections || []).includes(c.slug)) })));
   for (const { cat, list } of pages) {
     const rel = `${s.slug}/${cat ? cat.id + '/' : ''}`;
     const url = `${SITE}/${rel}`;
-    const name = cat ? `${s.menu} ${cat.name}` : s.name;
+    const col = cat && cat.col;
+    const name = col ? cat.name : cat ? `${s.menu} ${cat.name}` : s.name;
     const crumbs = [['Home', SITE + '/'], [s.name, `${SITE}/${s.slug}/`]].concat(cat ? [[cat.name, url]] : []);
     write(`${rel}index.html`, page({
-      title: cat ? `${name} | House of Jewelux` : s.seoTitle, desc: cat ? `${name}: ${s.tagline}` : s.seoDesc, url, image: s.hero, type: 'website',
+      title: col ? col.seoTitle || `${name} | House of Jewelux` : cat ? `${name} | House of Jewelux` : s.seoTitle, desc: col ? col.seoDesc || col.description || s.tagline : cat ? `${name}: ${s.tagline}` : s.seoDesc,
+      url, image: (col && (col.image || col.heroDesktop)) || s.hero, type: 'website', noindex: col && col.noindex, canonical: col && col.canonical,
       ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name, url, description: s.tagline,
         mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: productUrl(p) })) } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) }],
-      body: `<section class="container blog-pre"><p>${crumbs.map(([n, u]) => `<a href="${u.replace(SITE, '')}">${esc(n)}</a>`).join(' / ')}</p><h1>${esc(name)}</h1><p>${esc(s.tagline)}</p>${paras(cat ? (s.intros || {})[cat.id] : s.intro)}${list.length ? '' : `<p>${esc(s.comingSoon || '')}</p>`}<ul>${list.map((p) => `<li><a href="/products/${esc(p.handle || p.id)}/">${esc(p.name)}</a> ${money(p.price)} · ${esc(p.metal)}</li>`).join('')}</ul></section>`
+      body: `<section class="container blog-pre"><p>${crumbs.map(([n, u]) => `<a href="${u.replace(SITE, '')}">${esc(n)}</a>`).join(' / ')}</p><h1>${esc(name)}</h1><p>${esc(s.tagline)}</p>${paras(col ? col.description : cat ? (s.intros || {})[cat.id] : s.intro)}${list.length ? '' : `<p>${esc(s.comingSoon || '')}</p>`}<ul>${list.map((p) => `<li><a href="/products/${esc(p.handle || p.id)}/">${esc(p.name)}</a> ${money(p.price)} · ${esc(p.metal)}</li>`).join('')}</ul></section>`
     }));
-    storeUrls.push({ loc: url, pri: cat ? '0.7' : '0.8' });
+    if (!(col && col.noindex)) storeUrls.push({ loc: url, pri: cat ? '0.7' : '0.8' });
   }
 }
 // Product pages /products/<handle>/: one canonical address per product, in the one store its metal belongs to
@@ -232,7 +240,7 @@ for (const p of products) {
   const images = [p.image].concat(p.gallery || []).filter(Boolean).slice(0, 6).map(abs);
   productDirs.add(handle);
   write(`products/${handle}/index.html`, page({
-    title: p.seoTitle || `${p.name} | House of Jewelux`, desc: p.seoDescription || shortDesc || `${p.name} in ${p.metal}.`, url, image: p.image, type: 'product', // the admin's SEO fields win, as in app.js
+    title: p.seoTitle || `${p.name} | House of Jewelux`, desc: p.seoDescription || shortDesc || `${p.name} in ${p.metal}.`, url, image: p.ogImage || p.image, type: 'product', noindex: p.noindex, canonical: p.canonical, // the admin's SEO fields win, as in app.js
     ld: [{ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: desc, sku: p.sku || undefined, image: images, material: p.metal || undefined,
       brand: { '@type': 'Brand', name: 'House of Jewelux' },
       offers: { '@type': 'Offer', url, priceCurrency: 'INR', price: p.price, itemCondition: 'https://schema.org/NewCondition',
@@ -240,7 +248,7 @@ for (const p of products) {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) }],
     body: `<article class="container blog-pre"><p>${crumbs.map(([n, u]) => `<a href="${u.replace(SITE, '')}">${esc(n)}</a>`).join(' / ')}</p><h1>${esc(p.name)}</h1><img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name)}"><p>${money(p.price)} · ${esc(p.metal)}${p.stone ? ' · ' + esc(p.stone) : ''}</p><p>${esc(desc)}</p></article>`
   }));
-  storeUrls.push({ loc: url, pri: '0.6' });
+  if (!p.noindex) storeUrls.push({ loc: url, pri: '0.6' });
 }
 // remove pages of products that were deleted or became drafts (only inside the generated products/ folder)
 const prodRoot = path.join(ROOT, 'products');
