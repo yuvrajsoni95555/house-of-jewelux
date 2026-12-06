@@ -1098,6 +1098,14 @@
     const cols = COLLECTIONS.map((id) => ({ id, name: (state.categories.find((c) => c.id === id) || {}).name || id, list: all.filter((p) => (p.collections || []).includes(id)) })).filter((x) => x.list.length).slice(0, 3);
     const banners = liveBanners(store.banners);
     const pieces = (n) => n + (n === 1 ? ' piece' : ' pieces');
+    // "Latest Collections" sits above the bond cards by default, or in the Collections slot when a store asks (latestSlot)
+    const latestHtml = H.latest ? `<section class="container lx-section lx-latest" aria-label="${escHtml(H.latest.title)}">
+      ${head(H.latest.eyebrow, H.latest.title)}
+      <div class="lx-rail" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous collections">‹</button><div class="lx-rail-track" tabindex="0" aria-label="${escHtml(H.latest.title)}">${H.latest.items.map(([t, sub, src, alt, link, ids]) => `<article class="lx-latest-card">
+        <a class="lx-latest-banner" href="${escHtml(link)}">${img(src, alt, '', '(max-width: 768px) 90vw, 46vw')}<span class="lx-latest-text"><span class="lx-latest-name">${escHtml(t)}</span><span class="lx-latest-sub">${escHtml(sub)}</span><span class="lx-latest-cta">Explore <span aria-hidden="true">→</span></span></span></a>
+        <div class="lx-latest-thumbs">${(ids || []).map((id) => all.find((p) => p.id === id)).filter(Boolean).slice(0, 3).map((p) => `<a href="/products/${escHtml(p.handle || p.id)}/" aria-label="${escHtml(p.name)}">${img(p.image, '', '', '160px')}</a>`).join('')}</div>
+      </article>`).join('')}</div><button type="button" class="lx-rail-btn next" aria-label="More collections">›</button></div>
+    </section>` : '';
 
     if (storeArg) setPageSeo(store.seoTitle, store.seoDesc); else setPageSeo(); // the homepage keeps the site's own title, description and organisation data
     container.innerHTML = `
@@ -1155,13 +1163,7 @@
           </div>
         </section>` : ''}
 
-        ${H.latest ? `<section class="container lx-section lx-latest" aria-label="${escHtml(H.latest.title)}">
-          ${head(H.latest.eyebrow, H.latest.title)}
-          <div class="lx-rail" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous collections">‹</button><div class="lx-rail-track" tabindex="0" aria-label="${escHtml(H.latest.title)}">${H.latest.items.map(([t, sub, src, alt, link, ids]) => `<article class="lx-latest-card">
-            <a class="lx-latest-banner" href="${escHtml(link)}">${img(src, alt, '', '(max-width: 768px) 90vw, 46vw')}<span class="lx-latest-text"><span class="lx-latest-name">${escHtml(t)}</span><span class="lx-latest-sub">${escHtml(sub)}</span><span class="lx-latest-cta">Explore <span aria-hidden="true">→</span></span></span></a>
-            <div class="lx-latest-thumbs">${(ids || []).map((id) => all.find((p) => p.id === id)).filter(Boolean).slice(0, 3).map((p) => `<a href="/products/${escHtml(p.handle || p.id)}/" aria-label="${escHtml(p.name)}">${img(p.image, '', '', '160px')}</a>`).join('')}</div>
-          </article>`).join('')}</div><button type="button" class="lx-rail-btn next" aria-label="More collections">›</button></div>
-        </section>` : ''}
+        ${H.latestSlot === 'collections' ? '' : latestHtml}
 
         ${H.occasions ? `<section class="container lx-section" aria-label="${escHtml(H.occasions.title)}">
           ${head(H.occasions.eyebrow, H.occasions.title)}
@@ -1210,6 +1212,7 @@
           </div>
         </section>` : ''}
 
+        ${H.latestSlot === 'collections' ? latestHtml : ''}
         ${cols.length && H.collectionsTitle ? `<section class="container lx-section" aria-label="Collections">
           ${head('Collections', H.collectionsTitle || 'Collections')}
           <div class="lx-collections">${cols.map(({ id, name, list }) => `<a class="lx-feature lx-wipe" href="#collections/${id}">${img(firstImg(list), name)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(name)}</span><span class="lx-feature-cta">Explore ${pieces(list.length)} →</span></span></a>`).join('')}</div>
