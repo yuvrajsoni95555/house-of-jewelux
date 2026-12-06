@@ -34,9 +34,9 @@
           ["Gifts for Her", "images/gifts_for_her_model_v4.webp", "A woman in a wine satin gown with gold earrings and a fine necklace", "/silver-jewellery/gifting/"]
         ],
         "latest": { "eyebrow": "Just in", "title": "Latest Collections", "items": [
-            ["Bridal Glow", "Silver sparkle for the wedding and every day after", "images/authentic_rings_couple_hands.webp", "A couple's hands wearing silver wedding rings", "/silver-jewellery/?tag=bridal-jewellery", ["HJ-RNG-002", "HJ-EAR-010", "HJ-BRC-004"]],
-            ["Nature's Charm", "Leaves, petals and dew drops in 925 silver", "images/authentic_atelier_craft.webp", "A silver bracelet being finished at the atelier bench", "/silver-jewellery/?tag=nature-inspired", ["HJ-RNG-001", "HJ-EAR-001", "HJ-NCK-001"]],
-            ["Bold and Beautiful", "Statement silver made to be noticed", "images/authentic_necklace_chain.webp", "Fine layered silver necklaces worn with a white shirt", "/silver-jewellery/?tag=statement-jewellery", ["HJ-RNG-003", "HJ-NCK-002", "HJ-EAR-003"]]
+            ["Bridal Glow", "Silver sparkle for the wedding and every day after", "images/authentic_rings_couple_hands.webp", "A couple's hands wearing silver wedding rings", "/silver-jewellery/bridal-glow/", ["HJ-RNG-002", "HJ-EAR-010", "HJ-BRC-004"]],
+            ["Nature's Charm", "Leaves, petals and dew drops in 925 silver", "images/authentic_atelier_craft.webp", "A silver bracelet being finished at the atelier bench", "/silver-jewellery/natures-charm/", ["HJ-RNG-001", "HJ-EAR-001", "HJ-NCK-001"]],
+            ["Bold and Beautiful", "Statement silver made to be noticed", "images/authentic_necklace_chain.webp", "Fine layered silver necklaces worn with a white shirt", "/silver-jewellery/bold-and-beautiful/", ["HJ-RNG-003", "HJ-NCK-002", "HJ-EAR-003"]]
         ]},
         "collectionCards": { "eyebrow": "Our collections", "title": "The World of House of Jewelux", "tiles": [
             ["Bridal Glow", "Bridal & Occasion Collection", "images/authentic_rings_couple_hands.webp", "A couple's hands wearing silver wedding rings", "/silver-jewellery/?tag=bridal-jewellery"],
@@ -233,7 +233,7 @@
               "Nakshi and temple gold, handcrafted in Jaipur",
               "images/user_temple_nakshi_mandir.webp",
               "A carved golden temple lit by oil lamps",
-              "/gold-jewellery/?tag=temple-jewellery",
+              "/gold-jewellery/temple-heritage/",
               [
                 "HJ-GLD-002",
                 "HJ-GLD-005",
@@ -245,7 +245,7 @@
               "Solid gold for the wedding and every day after",
               "images/pillar_heritage_craft_temple.webp",
               "Bride in a gold silk saree wearing a long temple necklace",
-              "/gold-jewellery/?tag=bridal-jewellery",
+              "/gold-jewellery/bridal-gold/",
               [
                 "HJ-GLD-001",
                 "HJ-GLD-002",
@@ -257,7 +257,7 @@
               "Light 18K pieces made to be worn daily",
               "images/user_flagship_hero_model.webp",
               "Fine gold chains and rings worn with a white shirt",
-              "/gold-jewellery/?tag=everyday-luxury",
+              "/gold-jewellery/everyday-gold/",
               [
                 "HJ-GLD-003",
                 "HJ-GLD-001",

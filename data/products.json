@@ -68,6 +68,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "natures-charm",
       "architectural-jewellery",
       "contemporary-jewellery",
       "everyday-luxury",
@@ -154,6 +155,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "bridal-glow",
       "bridal-jewellery",
       "contemporary-jewellery",
       "fine-jewellery"
@@ -238,6 +240,8 @@
     ],
     "primaryMaterial": "gemstone",
     "collections": [
+      "bridal-glow",
+      "bold-and-beautiful",
       "bridal-jewellery",
       "contemporary-jewellery",
       "fine-jewellery",
@@ -490,6 +494,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "bridal-glow",
       "bridal-jewellery",
       "everyday-luxury",
       "fine-jewellery"
@@ -573,6 +578,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "bridal-glow",
       "bridal-jewellery",
       "contemporary-jewellery",
       "everyday-luxury",
@@ -660,6 +666,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "natures-charm",
       "fine-jewellery",
       "floral-botanical",
       "nature-inspired"
@@ -743,6 +750,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "bridal-glow",
       "architectural-jewellery",
       "bridal-jewellery",
       "contemporary-jewellery",
@@ -829,6 +837,9 @@
     ],
     "primaryMaterial": "silver",
     "collections": [
+      "bridal-glow",
+      "natures-charm",
+      "bold-and-beautiful",
       "bridal-jewellery",
       "fine-jewellery",
       "nature-inspired",
@@ -912,6 +923,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "natures-charm",
       "everyday-luxury",
       "fine-jewellery",
       "floral-botanical",
@@ -1076,6 +1088,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "bold-and-beautiful",
       "animal-wildlife",
       "bird-inspired",
       "statement-jewellery"
@@ -1242,6 +1255,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "natures-charm",
       "architectural-jewellery",
       "contemporary-jewellery",
       "everyday-luxury",
@@ -1491,6 +1505,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "natures-charm",
       "everyday-luxury",
       "nature-inspired"
     ],
@@ -1654,6 +1669,7 @@
     ],
     "primaryMaterial": "gemstone",
     "collections": [
+      "bridal-glow",
       "bridal-jewellery",
       "fine-jewellery",
       "heritage-jewellery",
@@ -1976,6 +1992,7 @@
     ],
     "primaryMaterial": "silver",
     "collections": [
+      "bridal-glow",
       "architectural-jewellery",
       "bridal-jewellery"
     ],
@@ -2297,6 +2314,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "bridal-glow",
       "architectural-jewellery",
       "bridal-jewellery",
       "contemporary-jewellery",
@@ -2460,6 +2478,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "natures-charm",
       "contemporary-jewellery",
       "everyday-luxury",
       "modern-art",
@@ -2542,6 +2561,8 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "bridal-glow",
+      "natures-charm",
       "architectural-jewellery",
       "bridal-jewellery",
       "contemporary-jewellery",
@@ -2627,6 +2648,8 @@
     ],
     "primaryMaterial": "gemstone",
     "collections": [
+      "bridal-glow",
+      "bold-and-beautiful",
       "animal-wildlife",
       "architectural-jewellery",
       "bridal-jewellery",
@@ -2796,6 +2819,7 @@
     ],
     "primaryMaterial": "gemstone",
     "collections": [
+      "bridal-glow",
       "bridal-jewellery",
       "heritage-jewellery",
       "south-indian-temple",
@@ -2879,6 +2903,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "bold-and-beautiful",
       "everyday-luxury",
       "fine-jewellery",
       "statement-jewellery"
@@ -2960,6 +2985,8 @@
     ],
     "primaryMaterial": "silver",
     "collections": [
+      "bridal-glow",
+      "bold-and-beautiful",
       "bridal-jewellery",
       "everyday-luxury",
       "fine-jewellery",
@@ -3043,6 +3070,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "natures-charm",
       "contemporary-jewellery",
       "fine-jewellery",
       "nature-inspired"
@@ -3126,6 +3154,8 @@
     ],
     "primaryMaterial": "gemstone",
     "collections": [
+      "bridal-glow",
+      "bold-and-beautiful",
       "bridal-jewellery",
       "fine-jewellery",
       "statement-jewellery"
@@ -3207,6 +3237,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "bridal-glow",
       "architectural-jewellery",
       "bridal-jewellery",
       "contemporary-jewellery",
@@ -3292,6 +3323,7 @@
     ],
     "primaryMaterial": "gemstone",
     "collections": [
+      "bold-and-beautiful",
       "contemporary-jewellery",
       "fine-jewellery",
       "statement-jewellery"
@@ -3374,6 +3406,8 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "natures-charm",
+      "bold-and-beautiful",
       "animal-wildlife",
       "bird-inspired",
       "contemporary-jewellery",
@@ -3462,6 +3496,9 @@
     ],
     "primaryMaterial": "silver",
     "collections": [
+      "bridal-glow",
+      "natures-charm",
+      "bold-and-beautiful",
       "architectural-jewellery",
       "bridal-jewellery",
       "fine-jewellery",
@@ -3546,6 +3583,7 @@
     ],
     "primaryMaterial": "diamond",
     "collections": [
+      "natures-charm",
       "architectural-jewellery",
       "contemporary-jewellery",
       "modern-art",
@@ -3628,6 +3666,7 @@
     ],
     "primaryMaterial": "gemstone",
     "collections": [
+      "natures-charm",
       "animal-wildlife",
       "bird-inspired",
       "heritage-jewellery",
@@ -3795,6 +3834,8 @@
     ],
     "primaryMaterial": "gemstone",
     "collections": [
+      "bridal-glow",
+      "natures-charm",
       "animal-wildlife",
       "architectural-jewellery",
       "bridal-jewellery",
@@ -3880,6 +3921,8 @@
     ],
     "primaryMaterial": "silver",
     "collections": [
+      "natures-charm",
+      "bold-and-beautiful",
       "floral-botanical",
       "nature-inspired",
       "statement-jewellery"
@@ -3961,6 +4004,7 @@
     ],
     "primaryMaterial": "gemstone",
     "collections": [
+      "natures-charm",
       "animal-wildlife",
       "butterfly-collection",
       "nature-inspired"
@@ -4042,6 +4086,7 @@
     ],
     "primaryMaterial": "gemstone",
     "collections": [
+      "natures-charm",
       "animal-wildlife",
       "architectural-jewellery",
       "butterfly-collection",
@@ -4192,6 +4237,9 @@
     ],
     "primaryMaterial": "gold",
     "collections": [
+      "temple-heritage",
+      "bridal-gold",
+      "everyday-gold",
       "yellow-gold",
       "everyday-luxury",
       "bridal-jewellery"
@@ -4246,6 +4294,8 @@
     ],
     "primaryMaterial": "gold",
     "collections": [
+      "temple-heritage",
+      "bridal-gold",
       "yellow-gold",
       "temple-jewellery",
       "bridal-jewellery"
@@ -4300,6 +4350,7 @@
     ],
     "primaryMaterial": "gold",
     "collections": [
+      "everyday-gold",
       "rose-gold",
       "everyday-luxury"
     ],
@@ -4353,6 +4404,8 @@
     ],
     "primaryMaterial": "gold",
     "collections": [
+      "bridal-gold",
+      "everyday-gold",
       "white-gold",
       "fine-jewellery"
     ],
@@ -4406,6 +4459,7 @@
     ],
     "primaryMaterial": "gold",
     "collections": [
+      "temple-heritage",
       "dual-tone-gold",
       "statement-jewellery"
     ],

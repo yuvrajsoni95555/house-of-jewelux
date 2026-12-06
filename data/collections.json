@@ -1,3 +1,82 @@
 {
-  "collections": []
+  "collections": [
+    {
+      "name": "Bridal Glow",
+      "slug": "bridal-glow",
+      "store": "silver",
+      "description": "Silver sparkle for the wedding and every day after. Rings, earrings and bracelets in BIS hallmarked 925 sterling silver, finished in bright rhodium and set with moissanite and lab-grown stones.",
+      "status": "active",
+      "order": 1,
+      "banners": [],
+      "heroDesktop": "images/authentic_rings_couple_hands.webp",
+      "seoTitle": "Bridal Glow | Silver Collection | House of Jewelux",
+      "seoDesc": "Silver sparkle for the wedding and every day after.",
+      "updatedAt": "2026-12-06T21:38:22.899Z"
+    },
+    {
+      "name": "Nature's Charm",
+      "slug": "natures-charm",
+      "store": "silver",
+      "description": "Leaves, petals and dew drops in 925 sterling silver. Pieces shaped by nature and finished by hand at our Jaipur atelier.",
+      "status": "active",
+      "order": 2,
+      "banners": [],
+      "heroDesktop": "images/authentic_atelier_craft.webp",
+      "seoTitle": "Nature's Charm | Silver Collection | House of Jewelux",
+      "seoDesc": "Leaves, petals and dew drops in 925 sterling silver.",
+      "updatedAt": "2026-12-06T21:38:22.899Z"
+    },
+    {
+      "name": "Bold and Beautiful",
+      "slug": "bold-and-beautiful",
+      "store": "silver",
+      "description": "Statement silver made to be noticed. Necklaces, rings and earrings with presence, in BIS hallmarked 925 sterling silver.",
+      "status": "active",
+      "order": 3,
+      "banners": [],
+      "heroDesktop": "images/authentic_necklace_chain.webp",
+      "seoTitle": "Bold and Beautiful | Silver Collection | House of Jewelux",
+      "seoDesc": "Statement silver made to be noticed.",
+      "updatedAt": "2026-12-06T21:38:22.899Z"
+    },
+    {
+      "name": "Temple Heritage",
+      "slug": "temple-heritage",
+      "store": "gold",
+      "description": "Nakshi and temple gold, handcrafted in Jaipur. Pieces inspired by temple carving, in BIS hallmarked solid gold.",
+      "status": "active",
+      "order": 1,
+      "banners": [],
+      "heroDesktop": "images/user_temple_nakshi_mandir.webp",
+      "seoTitle": "Temple Heritage | Gold Collection | House of Jewelux",
+      "seoDesc": "Nakshi and temple gold, handcrafted in Jaipur.",
+      "updatedAt": "2026-12-06T21:38:22.899Z"
+    },
+    {
+      "name": "Bridal Gold",
+      "slug": "bridal-gold",
+      "store": "gold",
+      "description": "Solid gold for the wedding and every day after. BIS hallmarked pieces made to be worn and handed down.",
+      "status": "active",
+      "order": 2,
+      "banners": [],
+      "heroDesktop": "images/pillar_heritage_craft_temple.webp",
+      "seoTitle": "Bridal Gold | Gold Collection | House of Jewelux",
+      "seoDesc": "Solid gold for the wedding and every day after.",
+      "updatedAt": "2026-12-06T21:38:22.899Z"
+    },
+    {
+      "name": "Everyday Gold",
+      "slug": "everyday-gold",
+      "store": "gold",
+      "description": "Light 18K pieces made to be worn daily. BIS hallmarked solid gold that suits the office, weekends and small celebrations.",
+      "status": "active",
+      "order": 3,
+      "banners": [],
+      "heroDesktop": "images/user_flagship_hero_model.webp",
+      "seoTitle": "Everyday Gold | Gold Collection | House of Jewelux",
+      "seoDesc": "Light 18K pieces made to be worn daily.",
+      "updatedAt": "2026-12-06T21:38:22.899Z"
+    }
+  ]
 }
