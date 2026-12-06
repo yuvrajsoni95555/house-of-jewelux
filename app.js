@@ -1200,7 +1200,7 @@
           </div>
         </section>` : ''}
 
-        ${cols.length ? `<section class="container lx-section" aria-label="Collections">
+        ${cols.length && H.collectionsTitle ? `<section class="container lx-section" aria-label="Collections">
           ${head('Collections', H.collectionsTitle || 'Collections')}
           <div class="lx-collections">${cols.map(({ id, name, list }) => `<a class="lx-feature lx-wipe" href="#collections/${id}">${img(firstImg(list), name)}<span class="lx-feature-text"><span class="lx-feature-name">${escHtml(name)}</span><span class="lx-feature-cta">Explore ${pieces(list.length)} →</span></span></a>`).join('')}</div>
         </section>` : ''}
