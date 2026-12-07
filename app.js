@@ -106,7 +106,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261207_founderv3';
+    const cacheBust = 'v=20261207_speed1';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -158,10 +158,24 @@
     const hash = window.location.hash;
 
     if (hash && hash.length > 1) {
-      return hash.replace('#', '');
+      const h = hash.slice(1);
+      // old '#about'-style links load the page's real address, which carries its own title and canonical
+      const to = infoPath(h) || (h === 'craftsmanship' && path !== '/about/' ? '/about/#craftsmanship' : '');
+      if (to) location.replace(to.replace(/(#.*)?$/, location.search + '$1')); // keeps ?utm_ tags
+      return h;
     }
     if (path === '/' || path === '/index.html') return 'home';
+    const m = path.replace(/^\/|\/$/g, '');
+    const info = m.replace(/^policies\//, '');
+    if (infoPath(info) === '/' + m + '/') return info;
     return path.replace(/^\//, '');
+  }
+
+  // Info pages with their own address (pages built by scripts/build_blog.js); takes old hash names too
+  function infoPath(route) {
+    const r = route.replace(/-policy$|-conditions$/, '').replace(/^jewellery-care$/, 'care-guide');
+    if (['about', 'contact', 'faq', 'size-guide', 'care-guide'].includes(r)) return '/' + r + '/';
+    return ['shipping', 'returns', 'exchange', 'cancellation', 'privacy', 'terms', 'cookies', 'warranty'].includes(r) ? '/policies/' + r + '/' : '';
   }
 
   // "#appointment" links open the booking form on the page you are on; letting them navigate would jump a gold visitor to the silver home
@@ -311,7 +325,7 @@
     const navLatest = (((state.stores.stores || []).find((s) => s.finish === (activeStore === 'gold' ? 'gold' : 'silver')) || {}).home || {}).latest;
     if (navLatest) document.querySelectorAll('[data-latest-nav]').forEach((el) => { el.querySelectorAll('a').forEach((x) => x.remove()); el.insertAdjacentHTML('beforeend', navLatest.items.map(([t, , , , link]) => `<a href="${escHtml(link)}">${escHtml(t)}</a>`).join('')); });
     // Products menus point at the store you are in, so each store lists only its own pieces
-    document.querySelectorAll('[data-store-nav] a[href^="/silver-jewellery/"], [data-store-nav] a[href^="/gold-jewellery/"]').forEach((a) => a.setAttribute('href', a.getAttribute('href').replace(/^\/(silver|gold)-jewellery\//, activeStore === 'gold' ? '/gold-jewellery/' : '/silver-jewellery/')));
+    document.querySelectorAll('[data-store-nav] a[href^="/silver-jewellery/"], [data-store-nav] a[href^="/gold-jewellery/"]').forEach((a) => a.setAttribute('href', a.getAttribute('href').replace(/^\/(silver|gold)-jewellery\//, activeStore === 'gold' ? '/gold-jewellery/' : '/silver-jewellery/').replace(activeStore === 'gold' ? /^\/gold-jewellery\/everyday-essentials\// : /^\/silver-jewellery\/everyday-gold\//, activeStore === 'gold' ? '/gold-jewellery/everyday-gold/' : '/silver-jewellery/everyday-essentials/'))); // gold has no everyday-essentials page
     // About, contact, FAQ, craft and policy pages take the clean white palette through CSS variables (style.css: body[data-inner])
     document.body.dataset.inner = /^(about|craftsmanship|thank-you|contact|faq|shipping|returns|exchange|cancellation|privacy|terms|cookie|care-guide|jewellery-care|size-guide|warranty)/.test(route) ? '1' : '';
     document.querySelectorAll('.store-switch a').forEach((a) => { if (a.dataset.store === activeStore) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -379,6 +393,7 @@
     return m ? `srcset="/images/w480/${m[1]}.webp 480w, /${String(src).replace(/^\//, '')} 1200w" sizes="${sizes || '(max-width: 768px) 50vw, 25vw'}"` : '';
   }
   const imgFallback = "if(this.srcset){this.removeAttribute('srcset')}";
+  const SLIDE_SIZES = '(max-width: 640px) 64vw, 58vw'; // .lx-slide img width in style.css; index.html preloads with the same sizes
 
   function renderProductCard(p) {
     const isWished = state.wishlist.includes(p.id);
@@ -417,7 +432,7 @@
           </h3>
           <div class="card-price-row" style="display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.85rem;">
             <span class="card-price-current" style="font-size: 1.1rem; font-weight: 700; color: var(--color-espresso);">${formatPrice(p.price)}</span>
-            ${(p.compareAtPrice || p.originalPrice) ? `<span class="card-price-original" style="font-size: 0.82rem; color: var(--color-stone-subtle); text-decoration: line-through;">${formatPrice(p.compareAtPrice || p.originalPrice)}</span>` : ''}
+            ${(p.compareAtPrice || p.originalPrice) > p.price ? `<span class="card-price-original" style="font-size: 0.82rem; color: var(--color-stone-subtle); text-decoration: line-through;">${formatPrice(p.compareAtPrice || p.originalPrice)}</span>` : ''}
             ${(p.compareAtPrice || p.originalPrice) > p.price ? `<span class="card-off">${Math.round((1 - p.price / (p.compareAtPrice || p.originalPrice)) * 100)}% off</span>` : ''}
           </div>
           <button class="card-add-btn" onclick="window.HJ.addToCart('${p.id}', 1, event)">
@@ -534,7 +549,7 @@
 
           <div class="material-pillars-grid">
             <!-- PILLAR 1: HERITAGE CRAFTSMANSHIP -->
-            <a href="#craftsmanship" class="material-pillar-card" aria-label="Heritage Craftsmanship — Rooted in tradition, refined through artistry.">
+            <a href="/about/#craftsmanship" class="material-pillar-card" aria-label="Heritage Craftsmanship — Rooted in tradition, refined through artistry.">
               <div class="material-pillar-img-wrap">
                 <img class="material-pillar-img" src="images/pillar_heritage_craft_temple.webp" alt="Heritage Craftsmanship — Rooted in tradition, refined through artistry." loading="lazy" decoding="async" />
                 <span class="material-pillar-badge">✦ Pillar 01</span>
@@ -838,7 +853,7 @@
                 <div class="form-row-2col" style="margin-bottom: 1rem;">
                   <div>
                     <label class="form-label">Full Name *</label>
-                    <input type="text" class="form-input" id="apt-inline-name" required placeholder="Noble name" />
+                    <input type="text" class="form-input" id="apt-inline-name" required placeholder="Your name" />
                   </div>
                   <div>
                     <label class="form-label">Phone *</label>
@@ -1291,7 +1306,7 @@
     const slides = liveBanners(store.slides); // admin: active, dates, order, phone image
     return `<section class="lx-slides" aria-roledescription="carousel" aria-label="${escHtml(store.name)} highlights">
       <h1 class="sr-only">${escHtml(title)}</h1>
-      <div class="lx-slides-track">${slides.map((s, i) => `<a class="lx-slide" href="${escHtml(s.link)}" aria-label="${escHtml(s.title)}: ${escHtml(s.text)}"><span class="lx-slide-text"><span class="lx-slide-title">${escHtml(s.title)}</span><span class="lx-slide-sub">${escHtml(s.text)}</span></span><img src="${escHtml(s.image)}" alt="${escHtml(s.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>`).join('')}</div>
+      <div class="lx-slides-track">${slides.map((s, i) => `<a class="lx-slide" href="${escHtml(s.link)}" aria-label="${escHtml(s.title)}: ${escHtml(s.text)}"><span class="lx-slide-text"><span class="lx-slide-title">${escHtml(s.title)}</span><span class="lx-slide-sub">${escHtml(s.text)}</span></span><img src="${escHtml(s.image)}" ${srcsetAttr(s.image, SLIDE_SIZES)} onerror="${imgFallback}" alt="${escHtml(s.alt || '')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>`).join('')}</div>
       ${slides.length > 1 ? `<div class="lx-slides-dots">${slides.map((s, i) => `<button type="button" aria-label="Show ${escHtml(s.title)}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>` : ''}
     </section>`;
   }
@@ -1592,7 +1607,7 @@
           <div class="pdp-rs-body">
             <video class="pdp-rs-video" src="/videos/ring-size-guide.mp4" poster="/videos/ring-size-guide.jpg" controls muted playsinline preload="none"></video>
             <div class="pdp-rs-grid-card">
-              <div class="pdp-rs-grid-head"><p><b>Ring Size</b> <span class="pdp-rs-chosen"></span></p><a href="#contact">Need Help?</a></div>
+              <div class="pdp-rs-grid-head"><p><b>Ring Size</b> <span class="pdp-rs-chosen"></span></p><a href="/contact/">Need Help?</a></div>
               <div class="pdp-rs-grid" role="radiogroup" aria-label="Ring size">${RING_SIZES.map(([n, mm]) => `<button type="button" role="radio" aria-checked="false" data-size="${n}" data-mm="${mm}"><b>${n}</b><span>(${mm})</span></button>`).join('')}</div>
             </div>
           </div>
@@ -1771,7 +1786,7 @@
 
     // Only claims backed by this product's own data (no blanket "hallmarked / hypoallergenic" badges)
     const short = (v) => String(v || '').split(' (')[0].trim();
-    const chips = [...new Set([p.purity, p.stone, p.cut].map(short).filter(Boolean))].slice(0, 3);
+    const chips = [...new Set([p.purity, p.isGold && p.weight ? 'Gold weight ' + p.weight : '', p.stone, p.cut].map(short).filter(Boolean))].slice(0, 3);
     const catName = (state.categories.find((c) => c.id === p.category) || {}).name || p.category || '';
     // Breadcrumb Home › Store › Category › Product, in the one store this metal belongs to
     const pdpStore = (state.stores.stores || []).find((st) => (st.finish === 'gold' ? isSolidGold(p) : isSilver(p)));
@@ -1843,7 +1858,7 @@
                 <input type="text" id="pdp-pincode-input" placeholder="Enter pincode" value="${state.deliveryPincode}" maxlength="6" inputmode="numeric" />
                 <button onclick="window.HJ.checkPincode()">Check</button>
               </div>
-              <div id="pincode-status" class="pdp-delivery-status">Insured delivery to ${escHtml(state.deliveryCity)} (${escHtml(state.deliveryPincode)}) in 2–4 business days.</div>
+              <div id="pincode-status" class="pdp-delivery-status"${p.stockStatus === 'Made to Order' ? ' data-mto="1"' : ''}>${p.stockStatus === 'Made to Order' ? `Made to order: ready in 15–21 days, then insured delivery to ${escHtml(state.deliveryCity)} (${escHtml(state.deliveryPincode)}) in 2–4 business days.` : `Insured delivery to ${escHtml(state.deliveryCity)} (${escHtml(state.deliveryPincode)}) in 2–4 business days.`}</div>
             </div>
 
             <div class="pdp-offer" data-hj-id="pdp-offer"><span><b>FIRSTLUX</b> · 10% off your first order</span><button type="button" onclick="window.HJ.applyCoupon('FIRSTLUX')">Apply</button></div>
@@ -1860,10 +1875,10 @@
           <div class="pdp-more-side">
             <h2 class="pdp-more-h">Good to know</h2>
             <div class="pdp-accs" data-hj-id="pdp-accs">
-              ${acc('size', 'Size & Fit', `<p>${p.dimensions ? escHtml(p.dimensions) + '. ' : ''}See our <a href="#size-guide">size guide</a> or <a href="#contact">ask our concierge</a> for help choosing.</p>`)}
-              ${acc('care', 'Jewellery Care', '<p>Store each piece separately in its pouch, keep it away from perfume, water and chemicals, and wipe gently with a soft dry cloth. More in our <a href="#care-guide">care guide</a>.</p>')}
-              ${acc('shipping', 'Shipping & Delivery', '<p>Insured, tracked delivery across India. Delivery times depend on your pincode; check above.</p>')}
-              ${acc('returns', 'Returns & Exchange', '<p>Complimentary 14-day return and exchange window with free insured pickup across verified Indian pincodes. See the <a href="#returns">returns policy</a>.</p>')}
+              ${acc('size', 'Size & Fit', `<p>${p.dimensions ? escHtml(p.dimensions) + '. ' : ''}See our <a href="/size-guide/">size guide</a> or <a href="/contact/">ask our concierge</a> for help choosing.</p>`)}
+              ${acc('care', 'Jewellery Care', '<p>Store each piece separately in its pouch, keep it away from perfume, water and chemicals, and wipe gently with a soft dry cloth. More in our <a href="/care-guide/">care guide</a>.</p>')}
+              ${acc('shipping', 'Shipping & Delivery', `<p>${p.stockStatus === 'Made to Order' ? 'This piece is made to order and is ready in 15–21 days. ' : ''}Insured, tracked delivery across India. Delivery times depend on your pincode; check above.</p>`)}
+              ${acc('returns', 'Returns & Exchange', '<p>Complimentary 14-day return and exchange window with free insured pickup across verified Indian pincodes. See the <a href="/policies/returns/">returns policy</a>.</p>')}
             </div>
           </div>
         </section>
@@ -2126,7 +2141,7 @@
             <div class="pepite-story-card" style="padding: 1.5rem;">
               <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-muted-gold); font-weight: 700;">Atelier Status</div>
               <div style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin: 0.25rem 0 0.5rem;">Sovereign Member</div>
-              <p style="font-size: 0.82rem; color: var(--color-stone-muted); margin: 0;">Complimentary insured armored transit on all acquisitions. 10% privilege active (code: FIRSTLUX).</p>
+              <p style="font-size: 0.82rem; color: var(--color-stone-muted); margin: 0;">Free insured delivery on orders above ₹2,500. 10% off your first order with code FIRSTLUX.</p>
             </div>
             <div class="pepite-story-card" style="padding: 1.5rem;">
               <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-muted-gold); font-weight: 700;">Acquisitions</div>
@@ -2286,7 +2301,7 @@
             <div class="pepite-story-card about-story-reveal" style="border: 1px solid rgba(184,151,88,0.15);">
               <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(184,151,88,0.12); border: 1px solid var(--color-muted-gold-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--color-muted-gold); font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700;">C</div>
               <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Diamond Jewellery</h3>
-              <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">Natural diamonds, lab-grown diamonds and moissanite, set with care in clean, modern settings for lasting sparkle.</p>
+              <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">Lab-grown diamonds and moissanite, set with care in clean, modern settings for lasting sparkle.</p>
               <a href="#collections/diamond-category" class="btn-gold" style="padding: 0.65rem 1.4rem; font-size: 0.75rem;">Explore Diamond Collection ↗</a>
             </div>
           </div>
@@ -2627,15 +2642,15 @@
         <div class="container">
           <!-- Policy Tab Pills -->
           <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3rem;">
-            <a href="#shipping-policy" class="filter-pill ${key === 'shipping' ? 'active' : ''}">Shipping Policy</a>
-            <a href="#returns-policy" class="filter-pill ${key === 'returns' ? 'active' : ''}">14-Day Returns</a>
-            <a href="#exchange-policy" class="filter-pill ${key === 'exchange' ? 'active' : ''}">Exchange Privilege</a>
-            <a href="#cancellation-policy" class="filter-pill ${key === 'cancellation' ? 'active' : ''}">Cancellation Policy</a>
-            <a href="#jewellery-care" class="filter-pill ${key === 'care' ? 'active' : ''}">Jewellery Care Guide</a>
-            <a href="#size-guide" class="filter-pill ${key === 'size' ? 'active' : ''}">Size Guide</a>
-            <a href="#privacy-policy" class="filter-pill ${key === 'privacy' ? 'active' : ''}">Privacy Covenant</a>
-            <a href="#terms-conditions" class="filter-pill ${key === 'terms' ? 'active' : ''}">Terms & Conditions</a>
-            <a href="#warranty" class="filter-pill ${key === 'warranty' ? 'active' : ''}">Atelier Warranty</a>
+            <a href="/policies/shipping/" class="filter-pill ${key === 'shipping' ? 'active' : ''}">Shipping Policy</a>
+            <a href="/policies/returns/" class="filter-pill ${key === 'returns' ? 'active' : ''}">14-Day Returns</a>
+            <a href="/policies/exchange/" class="filter-pill ${key === 'exchange' ? 'active' : ''}">Exchange Privilege</a>
+            <a href="/policies/cancellation/" class="filter-pill ${key === 'cancellation' ? 'active' : ''}">Cancellation Policy</a>
+            <a href="/care-guide/" class="filter-pill ${key === 'care' ? 'active' : ''}">Jewellery Care Guide</a>
+            <a href="/size-guide/" class="filter-pill ${key === 'size' ? 'active' : ''}">Size Guide</a>
+            <a href="/policies/privacy/" class="filter-pill ${key === 'privacy' ? 'active' : ''}">Privacy Covenant</a>
+            <a href="/policies/terms/" class="filter-pill ${key === 'terms' ? 'active' : ''}">Terms & Conditions</a>
+            <a href="/policies/warranty/" class="filter-pill ${key === 'warranty' ? 'active' : ''}">Atelier Warranty</a>
           </div>
 
           <div style="max-width: 860px; margin: 0 auto;">
@@ -2649,7 +2664,7 @@
               </p>
               <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
                 <a href="https://wa.me/916377061020" target="_blank" class="btn-primary" style="padding: 0.75rem 1.5rem; font-size: 0.8rem;">Chat on WhatsApp</a>
-                <a href="#contact" class="btn-gold" style="padding: 0.75rem 1.5rem; font-size: 0.8rem;">Contact Atelier</a>
+                <a href="/contact/" class="btn-gold" style="padding: 0.75rem 1.5rem; font-size: 0.8rem;">Contact Atelier</a>
               </div>
             </div>
           </div>
@@ -2758,7 +2773,7 @@
                     <div>
                       <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--color-stone-muted); font-weight: 600;">Direct Concierge Telephone</div>
                       <div style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; color: var(--color-deep-heritage-brown); margin-top: 0.2rem;">+91 63770 61020</div>
-                      <div style="font-size: 0.82rem; color: var(--color-stone-muted); margin-top: 0.15rem;">Available Monday – Saturday, 10:00 – 19:30 IST.</div>
+                      <div style="font-size: 0.82rem; color: var(--color-stone-muted); margin-top: 0.15rem;">Available Monday – Saturday, 10:30 AM – 8:00 PM IST.</div>
                     </div>
                   </div>
 
@@ -2811,7 +2826,7 @@
                       <option value="bespoke">Bespoke Goldsmithing Commission</option>
                       <option value="appointment">Jaipur Atelier Appointment</option>
                       <option value="consign">Armored Consignment Telemetry</option>
-                      <option value="press">Press & Editorial Editorial</option>
+                      <option value="press">Press & Editorial</option>
                     </select>
                   </div>
                 </div>
@@ -2822,7 +2837,7 @@
                 </div>
 
                 <button type="submit" class="btn-primary" style="padding: 1rem 2rem; font-size: 0.82rem; letter-spacing: 0.12em; align-self: flex-start;">
-                  Transmit Dispatch ✦
+                  Send Message ✦
                 </button>
                 <div id="contact-form-message" style="margin-top: 0.5rem; font-size: 0.82rem; min-height: 1.2rem;"></div>
               </form>
@@ -2882,11 +2897,11 @@
         <div class="container" style="max-width: 720px; margin: 0 auto;">
           <div class="pdp-accordion-item active about-story-reveal">
             <div class="pdp-accordion-title" onclick="this.parentElement.classList.toggle('active')">
-              <span>Is every piece BIS 925 hallmarked?</span>
+              <span>Is every piece BIS hallmarked?</span>
               <span>▾</span>
             </div>
             <div class="pdp-accordion-pane">
-              Yes. Every House of Jewelux creation is stamped with the official Bureau of Indian Standards (BIS) 925 Hallmark certifying 92.5% pure silver content.
+              Yes. Every silver piece carries the Bureau of Indian Standards (BIS) 925 hallmark for 92.5% pure sterling silver, and every gold piece carries the BIS gold hallmark for its purity (for example 18K or 22K).
             </div>
           </div>
           <div class="pdp-accordion-item about-story-reveal">
@@ -2913,7 +2928,7 @@
               <span>▾</span>
             </div>
             <div class="pdp-accordion-pane">
-              Each piece passes through nine stages of bench craftsmanship in our Jaipur atelier. Standard pieces typically ship within 5-7 business days; bespoke commissions require 4-6 weeks.
+              Each piece passes through nine stages of bench craftsmanship in our Jaipur atelier. Ready silver pieces typically ship within 5-7 business days. Gold pieces are made to order and are ready in 15-21 days. Bespoke commissions require 4-6 weeks.
             </div>
           </div>
           <div class="pdp-accordion-item about-story-reveal">
@@ -3479,7 +3494,7 @@
         state.deliveryPincode = code;
         localStorage.setItem('hj_pincode', code);
         updateBadges();
-        status.innerHTML = `✓ Armored Courier transit available to PIN <strong>${code}</strong> in 2 - 4 business days.`;
+        status.innerHTML = status.dataset.mto ? `✓ Made to order: ready in 15–21 days, then insured delivery to PIN <strong>${code}</strong> in 2–4 business days.` : `✓ Armored Courier transit available to PIN <strong>${code}</strong> in 2 - 4 business days.`;
         status.style.color = '#2E7D32';
       } else {
         status.textContent = 'Please enter a valid 6-digit PIN code.';
@@ -4019,7 +4034,7 @@
     closeClientLoginPopup: function () {
       const modal = document.getElementById('patron-login-modal');
       if (modal) modal.style.display = 'none';
-      sessionStorage.setItem('hj_login_dismissed', '1');
+      sessionStorage.setItem('hj_login_dismissed', '1'); localStorage.setItem('hj_login_dismissed_at', String(Date.now()));
     },
 
     clientGoogleLogin: function () {
@@ -4033,7 +4048,7 @@
         phone: '+91 98765 43210'
       };
       localStorage.setItem('hj_customer', JSON.stringify(state.customer));
-      sessionStorage.setItem('hj_login_dismissed', '1');
+      sessionStorage.setItem('hj_login_dismissed', '1'); localStorage.setItem('hj_login_dismissed_at', String(Date.now()));
       window.HJ.closeClientLoginPopup();
       window.HJ.showToast(`Welcome to The Atelier Circle, ${clientName} ✦`);
       handleRoute();
@@ -4069,7 +4084,7 @@
         authProvider: 'Mobile OTP Verification'
       };
       localStorage.setItem('hj_customer', JSON.stringify(state.customer));
-      sessionStorage.setItem('hj_login_dismissed', '1');
+      sessionStorage.setItem('hj_login_dismissed', '1'); localStorage.setItem('hj_login_dismissed_at', String(Date.now()));
       window.HJ.closeClientLoginPopup();
       window.HJ.showToast(`Welcome back, ${clientName} ✦`);
       handleRoute();
@@ -4234,16 +4249,17 @@
     } catch(e) {}
   }
 
-  // 5-Second Dismissible Patron Login Popup Trigger
+  // Login popup: after 40 seconds on the site, once per visit, and not again for 7 days after it was closed
   function initPatronLoginTrigger() {
     if (new URLSearchParams(window.location.search).get('nomodal') === '1') return;
     if (state.customer) return;
-    if (sessionStorage.getItem('hj_login_dismissed')) return;
+    const closedAt = Number(localStorage.getItem('hj_login_dismissed_at') || 0);
+    if (sessionStorage.getItem('hj_login_dismissed') || Date.now() - closedAt < 7 * 864e5) return;
     setTimeout(() => {
       if (!state.customer && !sessionStorage.getItem('hj_login_dismissed')) {
         window.HJ.openPatronLoginPopup();
       }
-    }, 5000);
+    }, 40000);
   }
 
   // ===== Blog: posts are built from content/blog/*.md by scripts/build_blog.js into data/blog.json =====
@@ -4380,7 +4396,9 @@
     const meta = document.querySelector('meta[name="description"]');
     document.title = title || DEFAULT_SEO.title;
     if (meta) meta.content = desc || DEFAULT_SEO.desc;
-    let tag = document.getElementById('hj-product-ld');
+    // a static product page already ships its Product JSON-LD: take that one over so the page never has two
+    let tag = document.getElementById('hj-product-ld') || [...document.querySelectorAll('script[type="application/ld+json"]')].find((t) => /"@type":\s*"Product"/.test(t.textContent));
+    if (tag) tag.id = 'hj-product-ld';
     if (!ld) { if (tag) tag.remove(); return; }
     if (!tag) { tag = document.createElement('script'); tag.type = 'application/ld+json'; tag.id = 'hj-product-ld'; document.head.appendChild(tag); }
     tag.textContent = JSON.stringify(ld);

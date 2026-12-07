@@ -2,11 +2,8 @@
 <html lang="en">
 <head>
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-KKPS9XJN');</script>
+  <!-- GTM (it loads GA and Clarity) starts 1.5s after the page has loaded: loading it first blocked phones for ~0.9s. gtm.start keeps the real visit time -->
+  <script>window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});addEventListener('load',function(){setTimeout(function(){var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-KKPS9XJN';document.head.appendChild(j)},1500)});</script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <base href="/">
@@ -25,7 +22,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"House of Jewelux Blog","url":"https://houseofjewelux.com/blog/","blogPost":[{"@type":"BlogPosting","headline":"How to Care for Sterling Silver Jewellery at Home","url":"https://houseofjewelux.com/blog/sterling-silver-care-at-home/","datePublished":"2026-11-20"},{"@type":"BlogPosting","headline":"How to Find Your Ring Size at Home","url":"https://houseofjewelux.com/blog/find-your-ring-size-at-home/","datePublished":"2026-11-12"},{"@type":"BlogPosting","headline":"Temple Jewellery: The Story Behind South India's Sacred Ornaments","url":"https://houseofjewelux.com/blog/temple-jewellery-story/","datePublished":"2026-11-05"},{"@type":"BlogPosting","headline":"Layering Necklaces: A Simple Guide for Every Neckline","url":"https://houseofjewelux.com/blog/layering-necklaces-guide/","datePublished":"2026-10-29"},{"@type":"BlogPosting","headline":"Polki, Kundan and Meenakari: Three Indian Techniques Explained","url":"https://houseofjewelux.com/blog/polki-kundan-meenakari-explained/","datePublished":"2026-10-21"},{"@type":"BlogPosting","headline":"Gemstone Care: Keeping Emeralds, Rubies, Sapphires and Pearls at Their Best","url":"https://houseofjewelux.com/blog/gemstone-care-guide/","datePublished":"2026-10-14"}]}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- shortcut: starts the first homepage slide image download before app.js runs; names the current first slide, update it when the Silver slides in data/stores.json change -->
-  <script>if (location.pathname === '/') document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="/images/authentic_chelsea_ring.webp" fetchpriority="high">');</script>
+  <script>if (location.pathname === '/') document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="/images/authentic_chelsea_ring.webp" imagesrcset="/images/w480/authentic_chelsea_ring.webp 480w, /images/authentic_chelsea_ring.webp 1200w" imagesizes="(max-width: 640px) 64vw, 58vw" fetchpriority="high">');</script>
   <meta name="hj-api" content="https://houseofjewelux.vercel.app">
   <title>Blog | House of Jewelux</title>
   <meta name="description" content="Jewellery care, style guides and stories of Indian craft from the House of Jewelux atelier in Jaipur.">
@@ -114,11 +111,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Jost:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
 
   <link rel="icon" type="image/png" sizes="32x32" href="/brand-identity/favicon-32x32.png">
-  <link rel="icon" type="image/svg+xml" href="/brand-identity/svg/jewelux-logo-monogram-emblem.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/brand-identity/apple-touch-icon.png">
   <base href="/">
-  <script>/* start the store data downloads now, not after app.js arrives; app.js picks these up */window.__hjPre={};["products","categories","stores"].forEach(function(f){var p=window.__hjPre[f]=fetch("/data/"+f+".json?v=20261207_founderv3",{cache:"no-cache"});p.catch(function(){})});(window.__hjPre.content=fetch("/data/content.json",{cache:"no-cache"})).catch(function(){});</script>
-  <link rel="stylesheet" href="/style.css?v=20261207_founderv3">
+  <script>/* start the store data downloads now, not after app.js arrives; app.js picks these up */window.__hjPre={};["products","categories","stores"].forEach(function(f){var p=window.__hjPre[f]=fetch("/data/"+f+".json?v=20261207_speed1",{cache:"no-cache"});p.catch(function(){})});(window.__hjPre.content=fetch("/data/content.json",{cache:"no-cache"})).catch(function(){});</script>
+  <link rel="stylesheet" href="/style.css?v=20261207_speed1">
   <style id="bulletproof-luxury-footer-styles">
     /* High-Priority Ultra-Luxurious Footer Styles - Mapped to Brand Swatches */
     #app-view {
@@ -475,21 +471,33 @@
   <!-- ==================== 1. ANNOUNCEMENT BAR (MATCHING PALMONAS) ==================== -->
   <aside class="announcement-bar" aria-label="Store Announcements">
     <div class="announcement-ticker">
-      <div class="announcement-item">
+      <div class="announcement-item ann-silver">
         <span class="announcement-sparkle">✦</span>
-        <span>Certified 925 Sterling Silver • Free Insured Delivery Across India • Easy 30-Day Returns</span>
+        <span>Certified 925 Sterling Silver • Free Insured Delivery Above ₹2,500 • Easy 14-Day Returns</span>
       </div>
-      <div class="announcement-item">
+      <div class="announcement-item ann-silver">
         <span class="announcement-sparkle">✦</span>
-        <span>Use Code <strong>GIVA10</strong> for 10% Off Your First Silver Order</span>
+        <span>Use Code <strong>FIRSTLUX</strong> for 10% Off Your First Order</span>
       </div>
-      <div class="announcement-item">
+      <div class="announcement-item ann-silver">
         <span class="announcement-sparkle">✦</span>
         <span>BIS Hallmarked Pure 925 Silver • 6-Month Plating Warranty Included</span>
       </div>
-      <div class="announcement-item">
+      <div class="announcement-item ann-silver">
         <span class="announcement-sparkle">✦</span>
         <span>Armored Express Delivery With Real-Time Tracking</span>
+      </div>
+      <div class="announcement-item ann-gold">
+        <span class="announcement-sparkle">✦</span>
+        <span>BIS Hallmarked Solid Gold • Made to Order in 15–21 Days</span>
+      </div>
+      <div class="announcement-item ann-gold">
+        <span class="announcement-sparkle">✦</span>
+        <span>Free Insured Delivery Above ₹2,500 • Real-Time Tracking</span>
+      </div>
+      <div class="announcement-item ann-gold">
+        <span class="announcement-sparkle">✦</span>
+        <span>Book a Private Gold Consultation With Our Jaipur Studio</span>
       </div>
     </div>
   </aside>
@@ -534,9 +542,9 @@
               <div class="mega-col"><p class="mega-head">Shop By Occasion</p>
                 <a href="/silver-jewellery/?tag=bridal-jewellery">Wedding</a><a href="/silver-jewellery/gifting/">Birthday</a><a href="/silver-jewellery/?tag=statement-jewellery">Party</a><a href="/silver-jewellery/everyday-essentials/">Say Thanks</a></div>
             </div></li>
-          <li class="has-mega mega-small"><a href="#about" class="floating-nav-link" aria-haspopup="true">Our Story</a>
+          <li class="has-mega mega-small"><a href="/about/" class="floating-nav-link" aria-haspopup="true">Our Story</a>
             <div class="mega-panel" aria-label="Our story menu">
-              <div class="mega-col"><a href="#about">About House of Jewelux</a><a href="#appointment">Book an appointment</a><a href="#contact">Contact us</a></div>
+              <div class="mega-col"><a href="/about/">About House of Jewelux</a><a href="#appointment">Book an appointment</a><a href="/contact/">Contact us</a></div>
             </div></li>
           <li><a href="/blog/" class="floating-nav-link">Journal</a></li>
         </ul>
@@ -668,7 +676,7 @@
     </div>
     <div class="drawer-body" style="padding: 1.5rem 1rem;">
       <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem;">
-        <li><a href="#collections/all" onclick="window.HJ.closeCart()" style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--color-antique-gold);">✦ All Fine Jewellery (50 Pieces)</a></li>
+        <li><a href="#collections/all" onclick="window.HJ.closeCart()" style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--color-antique-gold);">✦ All Fine Jewellery</a></li>
         
         <!-- Shop: expandable Gold, Silver and Collections groups -->
         <li style="border-top: 1px solid var(--color-border-light); padding-top: 0.5rem;">
@@ -700,10 +708,9 @@
         </li>
         <li><a href="/blog/">Journal</a></li>
 
-        <li style="border-top: 1px solid var(--color-border-light); padding-top: 1rem;"><a href="#about" onclick="window.HJ.closeCart()">About The Maison</a></li>
-        <li><a href="#contact" onclick="window.HJ.closeCart()">Atelier Appointments & Concierge</a></li>
-        <li><a href="#faq" onclick="window.HJ.closeCart()">Frequently Asked Questions</a></li>
-        <li><a href="/admin.html" style="color: var(--color-taupe); font-size: 0.8rem;">Atelier Admin Portal</a></li>
+        <li style="border-top: 1px solid var(--color-border-light); padding-top: 1rem;"><a href="/about/" onclick="window.HJ.closeCart()">About The Maison</a></li>
+        <li><a href="/contact/" onclick="window.HJ.closeCart()">Atelier Appointments & Concierge</a></li>
+        <li><a href="/faq/" onclick="window.HJ.closeCart()">Frequently Asked Questions</a></li>
       </ul>
     </div>
   </div>
@@ -780,8 +787,7 @@
             <li><a href="/silver-jewellery/necklaces/" style="color: rgba(250, 247, 242, 0.75);">Necklaces &amp; Pendants</a></li>
             <li><a href="/silver-jewellery/earrings/" style="color: rgba(250, 247, 242, 0.75);">Earrings</a></li>
             <li><a href="/silver-jewellery/bracelets/" style="color: rgba(250, 247, 242, 0.75);">Bracelets</a></li>
-            <li><a href="/silver-jewellery/brooches/" style="color: rgba(250, 247, 242, 0.75);">Men's Jewellery</a></li>
-            <li class="store-silver-only"><a href="/silver-jewellery/?finish=gold-plated" style="color: rgba(250, 247, 242, 0.75);">Gold Plated</a></li>
+            <li><a href="/silver-jewellery/brooches/" style="color: rgba(250, 247, 242, 0.75);">Brooches</a></li>
             <li><a href="/silver-jewellery/" style="color: var(--color-muted-gold); font-weight: 600;">View All Jewellery</a></li>
           </ul>
         </div>
@@ -790,12 +796,12 @@
         <div>
           <h4 class="footer-col-title" style="color: #FFF; border-bottom: 1px solid rgba(197, 107, 130, 0.3); padding-bottom: 0.5rem; margin-bottom: 1rem;">Client Care</h4>
           <ul class="footer-links-list" style="display: flex; flex-direction: column; gap: 0.65rem;">
-            <li><a href="#contact" style="color: rgba(250, 247, 242, 0.75);">Contact Concierge</a></li>
+            <li><a href="/contact/" style="color: rgba(250, 247, 242, 0.75);">Contact Concierge</a></li>
             <li><a href="javascript:void(0)" onclick="window.HJ.openAppointmentModal()" style="color: var(--color-muted-gold); font-weight: 600;">Book Atelier Consultation</a></li>
             <li><a href="javascript:void(0)" onclick="window.HJ.openTrackOrderModal()" style="color: var(--color-muted-gold); font-weight: 600;">Track Consignment</a></li>
-            <li><a href="#size-guide" style="color: rgba(250, 247, 242, 0.75);">Size Guide</a></li>
-            <li><a href="#jewellery-care" style="color: rgba(250, 247, 242, 0.75);">Jewellery Care Guide</a></li>
-            <li><a href="#faq" style="color: rgba(250, 247, 242, 0.75);">Frequently Asked Questions</a></li>
+            <li><a href="/size-guide/" style="color: rgba(250, 247, 242, 0.75);">Size Guide</a></li>
+            <li><a href="/care-guide/" style="color: rgba(250, 247, 242, 0.75);">Jewellery Care Guide</a></li>
+            <li><a href="/faq/" style="color: rgba(250, 247, 242, 0.75);">Frequently Asked Questions</a></li>
             <li><a href="/blog/" style="color: rgba(250, 247, 242, 0.75);">Blog</a></li>
           </ul>
         </div>
@@ -804,11 +810,11 @@
         <div>
           <h4 class="footer-col-title" style="color: #FFF; border-bottom: 1px solid rgba(197, 107, 130, 0.3); padding-bottom: 0.5rem; margin-bottom: 1rem;">Policies</h4>
           <ul class="footer-links-list" style="display: flex; flex-direction: column; gap: 0.65rem;">
-            <li><a href="#shipping-policy" style="color: rgba(250, 247, 242, 0.75);">Shipping Policy</a></li>
-            <li><a href="#returns-policy" style="color: rgba(250, 247, 242, 0.75);">Returns & Exchanges</a></li>
-            <li><a href="#cancellation-policy" style="color: rgba(250, 247, 242, 0.75);">Cancellation Policy</a></li>
-            <li><a href="#privacy-policy" style="color: rgba(250, 247, 242, 0.75);">Privacy Policy</a></li>
-            <li><a href="#terms-conditions" style="color: rgba(250, 247, 242, 0.75);">Terms & Conditions</a></li>
+            <li><a href="/policies/shipping/" style="color: rgba(250, 247, 242, 0.75);">Shipping Policy</a></li>
+            <li><a href="/policies/returns/" style="color: rgba(250, 247, 242, 0.75);">Returns & Exchanges</a></li>
+            <li><a href="/policies/cancellation/" style="color: rgba(250, 247, 242, 0.75);">Cancellation Policy</a></li>
+            <li><a href="/policies/privacy/" style="color: rgba(250, 247, 242, 0.75);">Privacy Policy</a></li>
+            <li><a href="/policies/terms/" style="color: rgba(250, 247, 242, 0.75);">Terms & Conditions</a></li>
           </ul>
         </div>
       </div>
@@ -820,13 +826,13 @@
             © <span id="copyright-year">2026</span> HOUSE OF JEWELUX. All rights reserved. Where Elegance Becomes Eternal.
           </div>
           <div style="font-size: 0.75rem; color: rgba(250, 247, 242, 0.5); display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="#privacy-policy" style="color: rgba(250, 247, 242, 0.6);">Privacy Policy</a>
+            <a href="/policies/privacy/" style="color: rgba(250, 247, 242, 0.6);">Privacy Policy</a>
             <span>•</span>
-            <a href="#terms-conditions" style="color: rgba(250, 247, 242, 0.6);">Terms & Conditions</a>
+            <a href="/policies/terms/" style="color: rgba(250, 247, 242, 0.6);">Terms & Conditions</a>
             <span>•</span>
-            <a href="#shipping-policy" style="color: rgba(250, 247, 242, 0.6);">Shipping</a>
+            <a href="/policies/shipping/" style="color: rgba(250, 247, 242, 0.6);">Shipping</a>
             <span>•</span>
-            <a href="#returns-policy" style="color: rgba(250, 247, 242, 0.6);">Returns</a>
+            <a href="/policies/returns/" style="color: rgba(250, 247, 242, 0.6);">Returns</a>
           </div>
         </div>
 
@@ -879,8 +885,8 @@
 
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/motion-engine.js?v=20261207_founderv3" defer></script>
-  <script src="/app.js?v=20261207_founderv3" defer></script>
+  <script src="/motion-engine.js?v=20261207_speed1" defer></script>
+  <script src="/app.js?v=20261207_speed1" defer></script>
   <script src="/visual-editor.js?v=20261123_hero_mobile_v34" defer></script>
 
   <!-- ==================== APPOINTMENT BOOKING MODAL (JAIPUR JEWELS) ==================== -->
@@ -898,7 +904,7 @@
         <div class="form-row-2col" style="margin-bottom: 1rem;">
           <div>
             <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">Full Name *</label>
-            <input type="text" id="apt-name" class="form-input" required placeholder="Your noble name" />
+            <input type="text" id="apt-name" class="form-input" required placeholder="Your name" />
           </div>
           <div>
             <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">Phone Number *</label>

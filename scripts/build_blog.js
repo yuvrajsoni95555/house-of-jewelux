@@ -159,6 +159,7 @@ function page({ title, desc, url, image, type, ld, body, noindex, canonical }) {
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/\s*<link rel="canonical" href="[^"]*">/, '')
+    .replace(/\s*<meta (?:property="og:|name="twitter:)[^>]*>/g, '') // the homepage's own share tags; this page adds its own below
     .replace('<meta charset="UTF-8">', `<meta charset="UTF-8">\n  ${head}`)
     .replace(/(<main id="app-view">)[\s\S]*?(<\/main>)/, (_, open, close) => `${open}\n${body}\n  ${close}`); // a function, so "$" in posts stays literal
   if (!out.includes('<base href="/">') || !out.includes(body.slice(0, 40))) throw new Error('index.html changed shape: could not build the blog shell');
@@ -253,6 +254,30 @@ for (const p of products) {
 // remove pages of products that were deleted or became drafts (only inside the generated products/ folder)
 const prodRoot = path.join(ROOT, 'products');
 fs.readdirSync(prodRoot, { withFileTypes: true }).filter((d) => d.isDirectory() && !productDirs.has(d.name)).forEach((d) => fs.rmSync(path.join(prodRoot, d.name), { recursive: true, force: true }));
+
+// Info pages /about/, /contact/, /faq/, /size-guide/, /care-guide/, /policies/<name>/: app.js (infoPath) renders them, these give each its own SEO
+const INFO = [
+  ['about/', 'About House of Jewelux | Jaipur Silver & Gold Atelier', 'The story of House of Jewelux: certified 925 sterling silver and BIS hallmarked gold jewellery, handcrafted in our Jaipur atelier by founder Yuvraj Soni.', 'About House of Jewelux'],
+  ['contact/', 'Contact Us | House of Jewelux', 'Reach the House of Jewelux atelier in Jaipur by phone, WhatsApp or email. Open Monday to Saturday, 10:30 AM to 8:00 PM IST.', 'Contact Us'],
+  ['faq/', 'FAQ | House of Jewelux', 'Answers on hallmarking, 925 silver and gold purity, made-to-order timelines, shipping, 14-day returns and care for House of Jewelux pieces.', 'Frequently Asked Questions'],
+  ['size-guide/', 'Ring & Bracelet Size Guide | House of Jewelux', 'Find your ring and bracelet size at home with the House of Jewelux size chart and simple measuring steps.', 'Size Guide'],
+  ['care-guide/', 'Jewellery Care Guide | House of Jewelux', 'How to clean, store and care for sterling silver, gold and gemstone jewellery so it keeps its shine for years.', 'Jewellery Care Guide'],
+  ['policies/shipping/', 'Shipping Policy | House of Jewelux', 'Free insured delivery across India on orders above ₹2,500, real-time tracking, and made-to-order timelines for gold pieces.', 'Shipping Policy'],
+  ['policies/returns/', 'Returns Policy | House of Jewelux', 'Easy 14-day returns on House of Jewelux jewellery: what qualifies, how to start a return and when your refund arrives.', 'Returns Policy'],
+  ['policies/exchange/', 'Exchange Policy | House of Jewelux', 'How to exchange a House of Jewelux piece for another size or design.', 'Exchange Policy'],
+  ['policies/cancellation/', 'Cancellation Policy | House of Jewelux', 'When and how you can cancel a House of Jewelux order, including made-to-order gold pieces.', 'Cancellation Policy'],
+  ['policies/privacy/', 'Privacy Policy | House of Jewelux', 'How House of Jewelux collects, uses and protects your personal information.', 'Privacy Policy'],
+  ['policies/terms/', 'Terms & Conditions | House of Jewelux', 'The terms that apply when you shop with House of Jewelux.', 'Terms & Conditions'],
+  ['policies/cookies/', 'Cookie Policy | House of Jewelux', 'How House of Jewelux uses cookies and how you can control them.', 'Cookie Policy'],
+  ['policies/warranty/', 'Warranty | House of Jewelux', 'The House of Jewelux warranty on silver, plating and gold jewellery.', 'Warranty']
+];
+for (const [rel, title, desc, h1] of INFO) {
+  const url = `${SITE}/${rel}`;
+  write(`${rel}index.html`, page({ title, desc, url, image: 'images/authentic_chelsea_ring.webp', type: 'website',
+    ld: [{ '@context': 'https://schema.org', '@type': rel === 'about/' ? 'AboutPage' : rel === 'contact/' ? 'ContactPage' : 'WebPage', name: h1, url, description: desc }],
+    body: `<section class="container blog-pre"><p><a href="/">Home</a> / ${esc(h1)}</p><h1>${esc(h1)}</h1><p>${esc(desc)}</p></section>` }));
+  storeUrls.push({ loc: url, pri: rel.startsWith('policies/') ? '0.3' : '0.5' });
+}
 
 // /gold-plated-jewellery/ (an earlier address) now opens Silver with the gold-plated finish selected
 write('gold-plated-jewellery/index.html', `<!DOCTYPE html><html lang="en"><head>${(shell.match(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/) || [''])[0]}<meta charset="UTF-8"><title>Gold-plated silver | House of Jewelux</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}/silver-jewellery/"><meta http-equiv="refresh" content="0; url=/silver-jewellery/?finish=gold-plated"></head><body>${(shell.match(/<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->/) || [''])[0]}<a href="/silver-jewellery/?finish=gold-plated">Gold-plated silver</a></body></html>

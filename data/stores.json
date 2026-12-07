@@ -164,7 +164,7 @@
             ["Gold Bracelets", "images/authentic_bracelet_bangles.webp", "Gold bangles and bracelets", "/gold-jewellery/bracelets/"],
             ["Gold Necklaces", "images/user_royal_nakshi_necklace.webp", "A gold nakshi necklace", "/gold-jewellery/necklaces/"],
             ["Men's Gold", "images/user_falcon_brooch_royal_gold.webp", "A gold falcon brooch", "/gold-jewellery/brooches/"],
-            ["Everyday Gold", "images/authentic_hero_editorial.webp", "Layered everyday gold chains", "/gold-jewellery/everyday-essentials/"],
+            ["Everyday Gold", "images/authentic_hero_editorial.webp", "Layered everyday gold chains", "/gold-jewellery/everyday-gold/"],
             ["Gold Gifts", "images/authentic_diamond_ring_macro.webp", "A gold ring ready to gift", "/gold-jewellery/gifting/"]
           ]
         },
@@ -178,7 +178,7 @@
           [
             "Talk to our concierge",
             "Ask about purity, weight, sizes and timelines.",
-            "#contact"
+            "/contact/"
           ]
         ],
         "promise": [
