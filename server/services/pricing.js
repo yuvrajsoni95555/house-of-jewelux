@@ -29,10 +29,13 @@ function priceCart(items, couponCode, isGiftBox) {
   let discount = 0;
   let appliedCoupon = null;
   const coupon = couponCode ? coupons[String(couponCode).toUpperCase()] : null;
-  if (coupon) {
+  // A code that some products carry in "offers" (set per product in the admin) discounts only those products; a code no product carries discounts the whole cart
+  const inOffer = (id) => ((products.find((p) => p.id === id) || {}).offers || []).includes(coupon.code);
+  const base = !coupon ? 0 : products.some((p) => (p.offers || []).includes(coupon.code)) ? lines.filter((l) => inOffer(l.id)).reduce((s, l) => s + l.itemTotal, 0) : subtotal;
+  if (coupon && base > 0) {
     appliedCoupon = coupon.code;
-    if (coupon.discountPercent) discount = Math.round((subtotal * coupon.discountPercent) / 100);
-    else if (coupon.flatDiscountINR) discount = Math.min(subtotal, coupon.flatDiscountINR);
+    if (coupon.discountPercent) discount = Math.round((base * coupon.discountPercent) / 100);
+    else if (coupon.flatDiscountINR) discount = Math.min(base, coupon.flatDiscountINR);
   }
   const shipping = subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE;
   const giftBoxCost = isGiftBox ? GIFT_BOX_FEE : 0;

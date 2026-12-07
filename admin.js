@@ -590,6 +590,7 @@
 
   VIEWS.editor = async (id) => {
     if (!state.collections) await loadCollections();
+    if (!state.coupons) state.coupons = await getFile('data/coupons.json').then((f) => Object.keys(JSON.parse(f.text || '{}'))).catch(() => []);
     editingId = id || null;
     baseline = '';
     const orig = id ? state.products.find((p) => p.id === id) : null;
@@ -630,7 +631,7 @@
           <div class="ws-editor">
             <div id="errs" class="errors hidden" role="alert"></div>
             <div class="tabs" role="tablist" aria-label="Product sections">
-              ${tab('basics', 'Basics', true)}${tab('pricing', 'Price &amp; stock', false)}${tab('images', 'Images', false)}${tab('details', 'Details', false)}${tab('more', 'Store &amp; more', false)}${tab('seo', 'SEO', false)}
+              ${tab('basics', 'Basics', true)}${tab('pricing', 'Price &amp; stock', false)}${tab('images', 'Images', false)}${tab('details', 'Details', false)}${tab('more', 'Store, collections &amp; offers', false)}${tab('seo', 'SEO', false)}
             </div>
 
             <section role="tabpanel" id="panel-basics" aria-labelledby="tab-basics"><div class="grid2">
@@ -673,6 +674,7 @@
               ${txt('subcategory', 'Subcategory', { ph: 'e.g. Solitaire' })}
               <div class="full"><label for="f-tags">Tags</label><input id="f-tags" value="${esc((draft.tags || []).join(', '))}" placeholder="bridal, everyday, gift"><p class="help">Comma separated.</p></div>
               <div class="full"><label>Collections</label><div id="f-cols">${state.collections.map((c) => `<label class="check" data-colstore="${esc(c.store)}"><input type="checkbox" data-pcol="${esc(c.slug)}" ${(draft.collections || []).includes(c.slug) ? 'checked' : ''}> ${esc(c.name)} <span class="muted small">(${c.store}${c.status === 'active' ? '' : ', inactive'})</span></label>`).join(' ') || '<span class="muted small">No collections yet.</span>'}</div><p class="help">Only collections of this product's store are allowed; saving checks it.</p></div>
+              <div class="full"><label>Offers</label><div id="f-offers">${state.coupons.map((code) => `<label class="check"><input type="checkbox" data-poffer="${esc(code)}" ${(draft.offers || []).includes(code) ? 'checked' : ''}> ${esc(code)}</label>`).join(' ') || '<span class="muted">No discount codes yet (Offers in the menu).</span>'}</div><p class="help">Tick a code to put this product in that offer. A code with at least one ticked product works only on its ticked products; a code with none works on the whole cart.</p></div>
               <div class="full row-flex" style="gap:var(--s5)">${['isFeatured:Featured', 'isBestseller:Best seller'].map((x) => { const [k, l] = x.split(':'); return `<label class="check"><input type="checkbox" data-f="${k}" ${draft[k] ? 'checked' : ''}> ${l}</label>`; }).join('')}</div>
               <div><label for="f-stockQty">Stock quantity</label><input id="f-stockQty" data-f="stockQty" type="number" min="0" step="1" value="${esc(draft.stockQty == null ? '' : draft.stockQty)}"></div>
               <div><label for="f-lowStockAt">Low-stock alert at</label><input id="f-lowStockAt" data-f="lowStockAt" type="number" min="0" step="1" value="${esc(draft.lowStockAt == null ? '' : draft.lowStockAt)}"><p class="help">Default 2.</p></div>
@@ -929,6 +931,8 @@
     const lines = (sel) => ($(sel) ? $(sel).value.split('\n').map((l) => l.trim()).filter(Boolean) : []);
     const csv = (sel) => ($(sel) ? $(sel).value.split(',').map((x) => x.trim()).filter(Boolean) : []);
     p.tags = csv('#f-tags'); p.related = csv('#f-related');
+    p.offers = [...view.querySelectorAll('[data-poffer]')].filter((el) => el.checked).map((el) => el.dataset.poffer);
+    if (!p.offers.length) delete p.offers;
     p.collections = [...view.querySelectorAll('[data-pcol]')].filter((el) => el.checked).map((el) => el.dataset.pcol)
       .concat((draft.collections || []).filter((slug) => !state.collections.some((c) => c.slug === slug))); // older tag-style collections stay
     p.variants = lines('#f-variants').map((l) => { const [label, sku, price, qty] = l.split('|').map((x) => x.trim()); return { label, sku: sku || undefined, price: price ? Number(price) : undefined, stockQty: qty ? Number(qty) : undefined }; });
@@ -1013,14 +1017,15 @@
         <td><select data-cp="${i}:type" aria-label="Discount type"><option value="percent" ${r.type === 'percent' ? 'selected' : ''}>% off</option><option value="flat" ${r.type === 'flat' ? 'selected' : ''}>₹ off</option></select></td>
         <td><input data-cp="${i}:value" type="number" min="1" value="${esc(r.value)}" aria-label="Discount" style="max-width:100px"></td>
         <td><input data-cp="${i}:description" value="${esc(r.description)}" aria-label="Description"></td>
-        <td><button class="btn btn-sm btn-danger" data-cp-del="${i}">Delete</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No discount codes. Add one below.</td></tr>';
+        <td class="muted small">${(() => { const n = (state.products || []).filter((p) => (p.offers || []).includes(r.code)).length; return n ? n + ' product(s)' : 'Whole cart'; })()}</td>
+        <td><button class="btn btn-sm btn-danger" data-cp-del="${i}">Delete</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">No discount codes. Add one below.</td></tr>';
     };
     view.innerHTML = `
       <div class="page-head"><div><h1>Offers</h1><p>Discount codes customers type at checkout. Saving updates the website; the checkout uses the new codes in a few minutes.</p></div>
         <button class="btn btn-primary" id="cp-save">Save offers</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Code</th><th>Type</th><th>Discount</th><th>Description</th><th></th></tr></thead><tbody id="cp-rows"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Code</th><th>Type</th><th>Discount</th><th>Description</th><th>Works on</th><th></th></tr></thead><tbody id="cp-rows"></tbody></table></div>
       <p style="margin-top:12px"><button class="btn" id="cp-add">+ Add discount code</button></p>
-      <p class="help">To show an offer on the website, edit the announcement bar or add a banner in Design Studio.</p>`;
+      <p class="help">To put products in a code, open the product: Store, collections &amp; offers tab, Offers. A code with no products works on the whole cart. To show an offer on the website, edit the announcement bar or add a banner in Design Studio.</p>`;
     draw();
     $('#cp-rows').addEventListener('input', (e) => {
       const k = e.target.dataset.cp; if (!k) return;
@@ -1037,6 +1042,7 @@
       const out = {};
       rows.forEach((r) => { out[r.code] = Object.assign({ code: r.code }, r.type === 'percent' ? { discountPercent: r.value } : { flatDiscountINR: r.value }, { description: r.description }); });
       sha = await putFile('data/coupons.json', L.toB64(JSON.stringify(out, null, 2) + '\n'), sha, `admin: update offers (${rows.length} codes)`);
+      state.coupons = null;
       toast('Offers saved.');
     }));
   };
