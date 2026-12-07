@@ -106,7 +106,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261207_personld';
+    const cacheBust = 'v=20261207_founderv3';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -263,10 +263,9 @@
       setTimeout(() => window.HJ.toggleEditorMode(true), 120);
     } else if (/^blog(\/|$)/.test(route)) {
       renderBlog(appView, route.replace(/\/(index\.html)?$/, ''));
-    } else if (route === 'about') {
-      renderAboutPage(appView);
-    } else if (route === 'craftsmanship') {
-      renderCraftsmanshipPage(appView);
+    } else if (route === 'about' || route === 'craftsmanship') {
+      renderAboutPage(appView); // one About page; #craftsmanship opens its making section
+      if (route === 'craftsmanship') setTimeout(() => { const c = document.getElementById('craftsmanship'); if (c) c.scrollIntoView(); }, 120);
     } else if (route === 'contact') {
       renderContactPage(appView);
     } else if (route === 'faq') {
@@ -2331,11 +2330,13 @@
         </div>
       </section>
 
+      ${(() => { const t = document.createElement('div'); renderCraftsmanshipPage(t); const h = t.querySelector('h1'); if (h) h.outerHTML = h.outerHTML.replace(/^<h1/, '<h2').replace(/h1>$/, 'h2>'); if (t.firstElementChild) t.firstElementChild.id = 'craftsmanship'; return t.innerHTML; })()}
+
       <!-- D. FOUNDER'S LETTER (PÉPITE LUXURY QUOTE BOX) -->
       <section style="padding: 5rem 0; background: var(--color-warm-ivory);">
         <div class="container" style="max-width: 920px;">
           <div class="pepite-quote-box about-story-reveal">
-            <img src="images/founder_yuvraj_soni.webp" alt="Yuvraj Soni, founder of House of Jewelux" width="96" height="96" loading="lazy" decoding="async" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto; border: 2px solid var(--color-muted-gold); box-shadow: 0 6px 18px rgba(58, 36, 24, .15);">
+            <img src="images/founder_yuvraj_soni_v3.webp" alt="Yuvraj Soni, founder of House of Jewelux" width="150" height="150" loading="lazy" decoding="async" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto; border: 2px solid var(--color-muted-gold); box-shadow: 0 6px 18px rgba(58, 36, 24, .15);">
             <p style="font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.7; color: var(--color-deep-heritage-brown); margin: 0.5rem 0 1.75rem; font-style: italic;">
               Luxury today is not about looking old or loud. It is about a piece so well made and so easy to wear that it becomes part of your everyday, and part of your story.
             </p>
