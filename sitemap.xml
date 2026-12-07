@@ -545,9 +545,15 @@
   <!-- blog:start -->
   <url>
     <loc>https://houseofjewelux.com/blog/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://houseofjewelux.com/blog/measure-ring-size-at-home-guide/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://houseofjewelux.com/blog/sterling-silver-care-at-home/</loc>
