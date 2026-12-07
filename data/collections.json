@@ -11,7 +11,9 @@
       "heroDesktop": "images/authentic_rings_couple_hands.webp",
       "seoTitle": "Bridal Glow | Silver Collection | House of Jewelux",
       "seoDesc": "Silver sparkle for the wedding and every day after.",
-      "updatedAt": "2026-12-06T21:38:22.899Z"
+      "updatedAt": "2026-12-06T21:38:22.899Z",
+      "tagline": "Silver sparkle for the wedding and every day after",
+      "imageAlt": "A couple's hands wearing silver wedding rings"
     },
     {
       "name": "Nature's Charm",
@@ -24,7 +26,9 @@
       "heroDesktop": "images/authentic_atelier_craft.webp",
       "seoTitle": "Nature's Charm | Silver Collection | House of Jewelux",
       "seoDesc": "Leaves, petals and dew drops in 925 sterling silver.",
-      "updatedAt": "2026-12-06T21:38:22.899Z"
+      "updatedAt": "2026-12-06T21:38:22.899Z",
+      "tagline": "Leaves, petals and dew drops in 925 silver",
+      "imageAlt": "A silver bracelet being finished at the atelier bench"
     },
     {
       "name": "Bold and Beautiful",
@@ -37,7 +41,9 @@
       "heroDesktop": "images/authentic_necklace_chain.webp",
       "seoTitle": "Bold and Beautiful | Silver Collection | House of Jewelux",
       "seoDesc": "Statement silver made to be noticed.",
-      "updatedAt": "2026-12-06T21:38:22.899Z"
+      "updatedAt": "2026-12-06T21:38:22.899Z",
+      "tagline": "Statement silver made to be noticed",
+      "imageAlt": "Fine layered silver necklaces worn with a white shirt"
     },
     {
       "name": "Temple Heritage",
@@ -50,7 +56,9 @@
       "heroDesktop": "images/user_temple_nakshi_mandir.webp",
       "seoTitle": "Temple Heritage | Gold Collection | House of Jewelux",
       "seoDesc": "Nakshi and temple gold, handcrafted in Jaipur.",
-      "updatedAt": "2026-12-06T21:38:22.899Z"
+      "updatedAt": "2026-12-06T21:38:22.899Z",
+      "tagline": "Nakshi and temple gold, handcrafted in Jaipur",
+      "imageAlt": "A carved golden temple lit by oil lamps"
     },
     {
       "name": "Bridal Gold",
@@ -63,7 +71,9 @@
       "heroDesktop": "images/pillar_heritage_craft_temple.webp",
       "seoTitle": "Bridal Gold | Gold Collection | House of Jewelux",
       "seoDesc": "Solid gold for the wedding and every day after.",
-      "updatedAt": "2026-12-06T21:38:22.899Z"
+      "updatedAt": "2026-12-06T21:38:22.899Z",
+      "tagline": "Solid gold for the wedding and every day after",
+      "imageAlt": "Bride in a gold silk saree wearing a long temple necklace"
     },
     {
       "name": "Everyday Gold",
@@ -76,7 +86,9 @@
       "heroDesktop": "images/user_flagship_hero_model.webp",
       "seoTitle": "Everyday Gold | Gold Collection | House of Jewelux",
       "seoDesc": "Light 18K pieces made to be worn daily.",
-      "updatedAt": "2026-12-06T21:38:22.899Z"
+      "updatedAt": "2026-12-06T21:38:22.899Z",
+      "tagline": "Light 18K pieces made to be worn daily",
+      "imageAlt": "Fine gold chains and rings worn with a white shirt"
     }
   ]
 }

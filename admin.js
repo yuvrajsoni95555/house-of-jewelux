@@ -81,7 +81,7 @@
     if (fitObserver) { fitObserver.disconnect(); fitObserver = null; }
     view.classList.toggle('wide', ['editor', 'page', 'design'].includes(name));
     if (name !== 'page') { cm.key = null; cm.route = null; }
-    const navName = name === 'editor' ? 'products' : name === 'collection' ? 'collections' : ['page', 'group', 'design', 'library'].includes(name) ? 'studio' : name;
+    const navName = name === 'editor' ? 'products' : name === 'collection' ? 'collections' : name === 'post' ? 'blog' : ['page', 'group', 'design', 'library'].includes(name) ? 'studio' : name;
     document.querySelectorAll('.side nav button').forEach((b) => {
       if (b.dataset.view === navName) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
@@ -436,9 +436,11 @@
         <div><label for="c-status">Status</label><select id="c-status" data-c="status"><option value="active" ${c.status === 'active' ? 'selected' : ''}>Active (page is live)</option><option value="inactive" ${c.status !== 'active' ? 'selected' : ''}>Inactive (page hidden)</option></select></div>
         ${f('order', 'Display order', 'type="number"')}
         ${f('tagline', 'Short line under the title')}
+        ${f('imageAlt', 'Banner ALT text (what the photo shows)')}
         <div class="full"><label for="c-description">Description</label><textarea id="c-description" data-c="description" rows="4">${esc(c.description || '')}</textarea><p class="help">Shown as the intro on the collection page. A blank line starts "Read more".</p></div>
       </div></div>
-      <div class="panel"><h3>Images</h3><div class="grid2">${img('image', 'Featured image')}${img('thumbnail', 'Thumbnail')}${img('heroDesktop', 'Hero banner (desktop)')}${img('heroMobile', 'Hero banner (mobile)')}</div>
+      <div class="panel"><h3>Images</h3><div class="grid2">${img('image', 'Featured image (Latest Collections card banner)')}${img('thumbnail', 'Thumbnail')}${img('heroDesktop', 'Hero banner (desktop)')}${img('heroMobile', 'Hero banner (mobile)')}${img('cardPhoto1', 'Card small photo 1')}${img('cardPhoto2', 'Card small photo 2')}${img('cardPhoto3', 'Card small photo 3')}</div>
+        <p class="help">Every active collection shows on its store's homepage under Latest Collections, in display order. The card uses the featured image (or the desktop hero), the short line, and the 3 small photos; with no small photos it shows the first 3 products of the collection.</p>
         <p class="help">Extra hero banners below replace the single hero when you add any.</p>${bannerEditor('c-banners', c.banners)}</div>
       <div class="panel"><h3>SEO</h3><div class="grid2">${f('seoTitle', 'SEO title')}${f('canonical', 'Canonical URL (empty = its own page)')}
         <div class="full"><label for="c-seoDesc">Meta description</label><textarea id="c-seoDesc" data-c="seoDesc" rows="2">${esc(c.seoDesc || '')}</textarea></div>
@@ -1039,6 +1041,132 @@
     }));
   };
 
+  // ----- blog: articles are Markdown files in content/blog/ (read by scripts/build_blog.js, which GitHub Actions runs after every save) -----
+  const BLOG_DIR = 'content/blog';
+  const BLOG_REQUIRED = { title: 'Title', slug: 'URL slug', excerpt: 'Short summary', date: 'Date', author: 'Author', category: 'Category', coverImage: 'Cover image' };
+  // same rules as parseFrontmatter in scripts/build_blog.js
+  const parsePost = (text) => {
+    const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text);
+    const data = {};
+    if (!m) return { data, body: text };
+    m[1].split(/\r?\n/).forEach((line) => {
+      const kv = /^([A-Za-z][\w]*):\s*(.*)$/.exec(line.trim()); if (!kv) return;
+      let v = kv[2].trim();
+      if (/^\[.*\]$/.test(v)) v = v.slice(1, -1).split(',').map((x) => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+      else if (v === 'true' || v === 'false') v = v === 'true';
+      else v = v.replace(/^["']|["']$/g, '');
+      data[kv[1]] = v;
+    });
+    return { data, body: m[2] };
+  };
+  const oneLine = (v) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  const writePost = (d, body) => '---\n' + ['title', 'slug', 'excerpt', 'date', 'author', 'authorAvatar', 'authorBio', 'category', 'tags', 'coverImage', 'coverAlt', 'featured', 'draft']
+    .filter((k) => d[k] !== undefined && d[k] !== '')
+    .map((k) => `${k}: ${Array.isArray(d[k]) ? '[' + d[k].map((t) => oneLine(t).replace(/,/g, ' ')).join(', ') + ']' : typeof d[k] === 'boolean' ? d[k] : oneLine(d[k])}`).join('\n') + '\n---\n\n' + String(body || '').trim() + '\n';
+  async function loadPosts() {
+    const list = await gh(`/repos/${REPO}/contents/${BLOG_DIR}?ref=${BRANCH}`).catch((e) => { if (e.status === 404) return []; throw e; });
+    const files = list.filter((f) => f.type === 'file' && /\.md$/i.test(f.name) && !/^readme/i.test(f.name));
+    state.posts = await Promise.all(files.map(async (f) => { const x = await getFile(f.path); return Object.assign({ path: f.path, sha: x.sha }, parsePost(x.text)); }));
+    state.posts.sort((a, b) => String(b.data.date || '').localeCompare(String(a.data.date || '')));
+  }
+  const postState = (d) => (d.draft === true ? 'Draft' : String(d.date || '') > new Date().toISOString().slice(0, 10) ? 'Scheduled' : 'Published');
+
+  VIEWS.blog = async () => {
+    await loadPosts();
+    view.innerHTML = `<div id="bx">
+      <div class="page-head"><div><h1>Blog</h1><p>Write, edit and publish articles. A saved article is live on <a href="${SITE}/blog/" target="_blank" rel="noopener">/blog/</a> in about 2 minutes.</p></div>
+        <button class="btn btn-primary" data-pnew>+ New article</button></div>
+      <div class="table-wrap"><table><thead><tr><th style="width:72px"></th><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th>Page</th></tr></thead><tbody>
+      ${state.posts.map((p) => `<tr class="row" data-pedit="${esc(p.path)}" tabindex="0"><td>${p.data.coverImage ? `<img class="thumb" src="${esc(imgSrc(p.data.coverImage))}" alt="">` : ''}</td>
+        <td><b>${esc(p.data.title || p.path)}</b></td><td>${esc(p.data.category || '')}</td><td>${esc(p.data.date || '')}</td>
+        <td><span class="pill ${postState(p.data) === 'Published' ? 'published' : 'draft'}">${postState(p.data)}</span></td>
+        <td>${p.data.slug ? `<a href="${SITE}/blog/${esc(p.data.slug)}/" target="_blank" rel="noopener">Open ↗</a>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No articles yet.</td></tr>'}
+      </tbody></table></div></div>`;
+    $('#bx').addEventListener('click', (e) => {
+      if (e.target.closest('[data-pnew]')) return show('post', null);
+      const r = e.target.closest('[data-pedit]'); if (r && !e.target.closest('a')) show('post', r.dataset.pedit);
+    });
+  };
+
+  VIEWS.post = async (path) => {
+    if (!state.posts) await loadPosts();
+    const orig = path ? state.posts.find((p) => p.path === path) : null;
+    if (path && !orig) throw new Error('Article not found.');
+    const d = orig ? Object.assign({}, orig.data) : { date: new Date().toISOString().slice(0, 10), author: 'House of Jewelux Atelier', draft: true };
+    const f = (k, l, extra = '') => `<div><label for="p-${k}">${l}</label><input id="p-${k}" data-p="${k}" value="${esc(Array.isArray(d[k]) ? d[k].join(', ') : d[k] == null ? '' : d[k])}" ${extra}></div>`;
+    const cats = [...new Set(state.posts.map((p) => p.data.category).filter(Boolean))];
+    view.innerHTML = `<div id="px">
+      <p><a href="#" data-go="blog">← Blog</a></p>
+      <div class="page-head"><div><h1>${orig ? esc(d.title) : 'New article'}</h1>${orig && d.slug ? `<p><a href="${SITE}/blog/${esc(d.slug)}/" target="_blank" rel="noopener">${SITE}/blog/${esc(d.slug)}/ ↗</a></p>` : ''}</div>
+        <div class="row-flex">${orig ? '<button class="btn btn-danger" data-px="delete">Delete article</button>' : ''}<button class="btn btn-primary" data-px="save">Save</button></div></div>
+      <div id="p-errs" class="errors hidden" role="alert"></div>
+      <div class="panel"><h3>Article</h3><div class="grid2">
+        <div class="full">${f('title', 'Title')}</div>
+        <div><label for="p-slug">URL slug</label><div class="row-flex" style="flex-wrap:nowrap"><input id="p-slug" data-p="slug" value="${esc(d.slug || '')}" ${orig ? 'readonly' : ''}><button class="btn btn-sm" type="button" data-px="slug" ${orig ? 'disabled' : ''}>From title</button></div><p class="help">${orig ? 'Fixed once created, so shared links keep working.' : 'Lowercase letters, numbers and dashes.'}</p></div>
+        <div><label for="p-status">Status</label><select id="p-status"><option value="published" ${d.draft === true ? '' : 'selected'}>Published</option><option value="draft" ${d.draft === true ? 'selected' : ''}>Draft (hidden)</option></select><p class="help">A published article with a future date goes live on that day.</p></div>
+        ${f('date', 'Date', 'type="date"')}
+        <div><label for="p-category">Category</label><input id="p-category" data-p="category" list="p-cats" value="${esc(d.category || '')}"><datalist id="p-cats">${cats.map((c) => `<option value="${esc(c)}">`).join('')}</datalist></div>
+        ${f('tags', 'Tags (comma separated)')}
+        ${f('author', 'Author')}
+        <div class="full"><label for="p-excerpt">Short summary (shown on the blog list and in Google)</label><textarea id="p-excerpt" data-p="excerpt" rows="2">${esc(d.excerpt || '')}</textarea></div>
+        <div><label for="p-coverImage">Cover image</label><div class="row-flex" style="flex-wrap:nowrap"><input id="p-coverImage" data-p="coverImage" value="${esc(d.coverImage || '')}" placeholder="images/…"><button class="btn btn-sm" type="button" data-px="pick">Choose</button><button class="btn btn-sm" type="button" data-px="upcover">Upload</button></div></div>
+        ${f('coverAlt', 'Cover ALT text (what the photo shows)')}
+        <label class="check"><input type="checkbox" data-p="featured" ${d.featured === true ? 'checked' : ''}> Featured (top of the blog page)</label>
+      </div></div>
+      <div class="panel"><h3>Text</h3>
+        <p class="help">Write in Markdown: <code>## Heading</code>, <code>**bold**</code>, <code>*italic*</code>, <code>- list item</code>, <code>[link text](/silver-jewellery/)</code>. A blank line starts a new paragraph.</p>
+        <div class="row-flex" style="margin-bottom:var(--s3)"><button class="btn btn-sm" type="button" data-px="upbody">+ Insert photo</button></div>
+        <textarea id="p-body" rows="22" style="width:100%;font-family:ui-monospace,monospace">${esc(orig ? orig.body.trim() : '')}</textarea></div>
+      <input id="p-file" type="file" accept="image/*" class="hidden"></div>`;
+    let upTarget = null;
+    const read = () => {
+      const x = Object.assign({}, d);
+      view.querySelectorAll('[data-p]').forEach((el) => { const k = el.dataset.p; x[k] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
+      x.tags = x.tags ? x.tags.split(',').map((t) => t.trim()).filter(Boolean) : [];
+      if (!x.tags.length) delete x.tags;
+      x.draft = $('#p-status').value === 'draft';
+      x.slug = L.slugify(x.slug || '');
+      return x;
+    };
+    const root = $('#px');
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-px]'); if (!b) return;
+      const a = b.dataset.px;
+      if (a === 'slug') { $('#p-slug').value = L.slugify($('#p-title').value); return; }
+      if (a === 'pick') return pickImg((p) => { $('#p-coverImage').value = p; $('#picker') && $('#picker').remove(); });
+      if (a === 'upcover' || a === 'upbody') { upTarget = a; return $('#p-file').click(); }
+      if (a === 'save') return busy(b, async () => {
+        const x = read(); const body = $('#p-body').value;
+        const errs = Object.keys(BLOG_REQUIRED).filter((k) => !x[k]).map((k) => BLOG_REQUIRED[k] + ' is required.');
+        if (x.date && !/^\d{4}-\d{2}-\d{2}$/.test(x.date)) errs.push('Date must be a full date.');
+        if (!body.trim()) errs.push('The article text is empty.');
+        await loadPosts();
+        if (state.posts.some((p) => p.data.slug && L.slugify(p.data.slug) === x.slug && (!orig || p.path !== orig.path))) errs.push('Another article already uses the slug ' + x.slug + '.');
+        $('#p-errs').innerHTML = errs.map(esc).join('<br>'); $('#p-errs').classList.toggle('hidden', !errs.length);
+        if (errs.length) return;
+        if (orig) x.updated = new Date().toISOString().slice(0, 10);
+        const file = orig ? orig.path : `${BLOG_DIR}/${x.date}-${x.slug}.md`;
+        const cur = state.posts.find((p) => p.path === file);
+        await putFile(file, L.toB64(writePost(x, body)), cur ? cur.sha : null, `admin: ${orig ? 'update' : 'add'} blog article ${x.slug}`);
+        state.posts = null;
+        toast(x.draft ? 'Saved as a draft (not on the website).' : 'Saved. The article is live in about 2 minutes.');
+        show('post', file);
+      });
+      if (a === 'delete') return busy(b, async () => {
+        if (!confirm(`Delete the article "${d.title}"? Its page goes away. This cannot be undone here.`)) return;
+        await gh(`/repos/${REPO}/contents/${orig.path}`, { method: 'DELETE', body: JSON.stringify({ message: `admin: delete blog article ${d.slug}`, sha: orig.sha, branch: BRANCH }) });
+        state.posts = null;
+        toast('Article deleted. Its page goes away in about 2 minutes.');
+        show('blog');
+      });
+    });
+    $('#p-file').addEventListener('change', (e) => { const file = e.target.files[0]; e.target.value = ''; if (file) busy(null, async () => {
+      const p = await uploadImageFile(file, 'blog');
+      if (upTarget === 'upcover') $('#p-coverImage').value = p;
+      else { const t = $('#p-body'); const at = t.selectionStart || t.value.length; t.value = t.value.slice(0, at) + `\n\n![Describe the photo](/${p})\n\n` + t.value.slice(at); }
+    }); });
+  };
+
   VIEWS.seo = async () => {
     await loadHtml();
     const m = L.readHeadMeta(state.html);
@@ -1214,7 +1342,7 @@
       { id: 'contact', icon: 'mail', name: 'Contact Us', desc: 'Contact details, form, buttons', pages: pages([['contact', 'Contact us']]) },
       { id: 'blog', icon: 'news', name: 'Blog Pages', desc: 'Blog list and article design', pages: [...pages([['blog', 'Blog (all articles)']]),
         ...(firstPost ? [{ key: 'tpl:blog', route: 'blog/' + firstPost, name: 'Article template (all blog posts)', template: true }] : [])],
-        none: 'Articles are Markdown files in content/blog/ (see the README there). Here you design the blog pages; the article text comes from those files.' },
+        none: 'Write and edit the articles in Blog (left menu). Here you design the blog pages.' },
       { id: 'customer', icon: 'user', name: 'Customer Pages', desc: 'Account and wishlist', pages: pages([['account', 'My account'], ['wishlist', 'Wishlist']]) },
       { id: 'cart', icon: 'card', name: 'Cart & Checkout', desc: 'Bag and checkout. Payment logic is not editable.', pages: pages([['cart', 'Cart'], ['checkout', 'Checkout']]) },
       { id: 'faq', icon: 'help', name: 'FAQ Page', desc: 'Questions and answers', pages: pages([['faq', 'FAQ']]) },

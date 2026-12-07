@@ -106,7 +106,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261207_speed1';
+    const cacheBust = 'v=20261207_blog1';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -321,8 +321,9 @@
     document.body.dataset.store = activeStore;
     // The Silver/Gold switch shows only on the two store home pages ("/" and "/gold-jewellery/")
     document.body.dataset.storeHome = (route === '' || route === 'home' || (storeRoute && storeRoute.store.finish === 'gold' && !storeRoute.cat)) ? '1' : '';
-    // The Collections menu lists the active store's Latest Collections (data/stores.json home.latest)
-    const navLatest = (((state.stores.stores || []).find((s) => s.finish === (activeStore === 'gold' ? 'gold' : 'silver')) || {}).home || {}).latest;
+    // The Collections menu lists the active store's Latest Collections (its active admin collections)
+    const navStore = (state.stores.stores || []).find((s) => s.finish === (activeStore === 'gold' ? 'gold' : 'silver'));
+    const navLatest = navStore && { items: latestItems(navStore) };
     if (navLatest) document.querySelectorAll('[data-latest-nav]').forEach((el) => { el.querySelectorAll('a').forEach((x) => x.remove()); el.insertAdjacentHTML('beforeend', navLatest.items.map(([t, , , , link]) => `<a href="${escHtml(link)}">${escHtml(t)}</a>`).join('')); });
     // Products menus point at the store you are in, so each store lists only its own pieces
     document.querySelectorAll('[data-store-nav] a[href^="/silver-jewellery/"], [data-store-nav] a[href^="/gold-jewellery/"]').forEach((a) => a.setAttribute('href', a.getAttribute('href').replace(/^\/(silver|gold)-jewellery\//, activeStore === 'gold' ? '/gold-jewellery/' : '/silver-jewellery/').replace(activeStore === 'gold' ? /^\/gold-jewellery\/everyday-essentials\// : /^\/silver-jewellery\/everyday-gold\//, activeStore === 'gold' ? '/gold-jewellery/everyday-gold/' : '/silver-jewellery/everyday-essentials/'))); // gold has no everyday-essentials page
@@ -966,8 +967,10 @@
     const base = `/${store.slug}/`;
     const title = col ? cat.name : cat ? `${store.menu} ${cat.name}` : store.name;
     const tagCounts = {};
-    inCat.forEach((p) => (p.collections || []).forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
-    const tagName = (t) => (state.categories.find((c) => c.id === t) || {}).name || (t.charAt(0).toUpperCase() + t.slice(1)).replace(/-/g, ' ');
+    // only the collections made in the admin for this store; old product tags (yellow-gold, fine-jewellery...) stay out
+    const storeCols = (state.collections || []).filter((c) => c.status === 'active' && c.store === store.finish);
+    inCat.forEach((p) => (p.collections || []).forEach((t) => { if (storeCols.some((c) => c.slug === t)) tagCounts[t] = (tagCounts[t] || 0) + 1; }));
+    const tagName = (t) => storeCols.find((c) => c.slug === t).name;
     const pill = (on, label, js) => `<button type="button" class="filter-pill ${on ? 'active' : ''}" onclick="${js}">${escHtml(label)}</button>`;
     const set = (k, v) => `window.HJ.setStoreFilter('${k}','${v}')`;
     setPageSeo(col ? (col.seoTitle || `${title} | House of Jewelux`) : cat ? `${title} | House of Jewelux` : store.seoTitle, col ? (col.seoDesc || col.description || store.tagline) : cat ? `${title}: ${store.tagline}` : store.seoDesc, {
@@ -1022,10 +1025,8 @@
               ${pill(!f.finish, 'All finishes', set('finish', ''))}${(state.stores.finishes || []).map((x) => pill(f.finish === x.id, `${x.name} (${inCat.filter(FINISHES[x.id] || (() => false)).length})`, set('finish', x.id))).join('')}</div></div>` : ''}
             <div class="filter-group"><div class="filter-group-title">Price</div><div class="filter-pills-row">
               ${pill(!f.price, 'All prices', set('price', ''))}${PRICES.map((b) => pill(f.price === b[0], b[1], set('price', b[0]))).join('')}</div></div>
-            <div class="filter-group"><div class="filter-group-title">Stone</div><div class="filter-pills-row">
-              ${pill(!f.stone, 'All stones', set('stone', ''))}${STONES.filter((s) => inCat.some((p) => s[2].test(p.stone || ''))).map((s) => pill(f.stone === s[0], s[1], set('stone', s[0]))).join('')}</div></div>
-            <div class="filter-group"><div class="filter-group-title">Collection</div><div class="filter-pills-row">
-              ${pill(!f.tag, 'All collections', set('tag', ''))}${Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t]) => pill(f.tag === t, tagName(t), set('tag', t))).join('')}</div></div>
+            ${Object.keys(tagCounts).length ? `<div class="filter-group"><div class="filter-group-title">Collection</div><div class="filter-pills-row">
+              ${pill(!f.tag, 'All collections', set('tag', ''))}${Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).map(([t]) => pill(f.tag === t, tagName(t), set('tag', t))).join('')}</div></div>` : ''}
             ${store.finish === 'gold' ? '' : other ? `<p class="store-cross">Looking for solid gold? <a href="/${other.slug}/">Shop ${escHtml(other.name)} →</a></p>` : ''}`;
     const activeCount = [store.finish === 'silver' && f.finish, f.price, f.stone, f.tag].filter(Boolean).length;
     if (!all.length) {
@@ -1091,6 +1092,15 @@
   // ==================== HOMEPAGE = SILVER STOREFRONT (like giva.co, our own design) ====================
   // Every section is built from real products and data; nothing is a sample number.
   const PILL_ICONS = {"gem":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12l4 6-10 12L2 9z\"/><path d=\"M2 9h20M12 21 8 9l4-6 4 6z\"/></svg>","seal":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"m9.5 9 1.8 1.8L15 7.2M8.5 14 7 21l5-2.5 5 2.5-1.5-7\"/></svg>","craft":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20l4-1 11-11-3-3L5 16z\"/><path d=\"M14 7l3 3M4 20h16\"/></svg>","truck":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 6h12v10H2zM14 10h4l4 3v3h-8\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/></svg>"};
+  // Latest Collections (homepage rail and Collections menu) = the store's active admin collections (data/collections.json) in display order.
+  // Item: [name, line, banner, alt, link, productIds, smallPhotos, slug]; stores.json home.latest is only the fallback when a store has none.
+  function latestItems(store) {
+    const cols = (state.collections || []).filter((c) => c.status === 'active' && c.store === store.finish).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    if (!cols.length) return ((store.home || {}).latest || {}).items || [];
+    return cols.map((c) => [c.name, c.tagline || '', c.image || c.heroDesktop || c.thumbnail || '', c.imageAlt || c.name, `/${store.slug}/${c.slug}/`, null,
+      [c.cardPhoto1, c.cardPhoto2, c.cardPhoto3].filter(Boolean), c.slug]);
+  }
+
   // The homepage (Silver) and the Gold store landing share this storefront; each store's text lives in data/stores.json (home)
   const rememberedStore = () => (state.stores.stores || []).find((s) => s.finish === sessionStorage.getItem('hj_store'));
   function renderStoreHome(container, storeArg) {
@@ -1116,9 +1126,10 @@
     const banners = liveBanners(store.banners);
     const pieces = (n) => n + (n === 1 ? ' piece' : ' pieces');
     // "Latest Collections" sits above the bond cards by default; latestSlot "collections" or "world" moves it
-    const latestRail = H.latest ? `<div class="lx-rail lx-latest" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous collections">‹</button><div class="lx-rail-track" tabindex="0" aria-label="${escHtml(H.latest.title)}">${H.latest.items.map(([t, sub, src, alt, link, ids]) => `<article class="lx-latest-card">
+    const latestRail = H.latest ? `<div class="lx-rail lx-latest" data-rail><button type="button" class="lx-rail-btn prev" aria-label="Previous collections">‹</button><div class="lx-rail-track" tabindex="0" aria-label="${escHtml(H.latest.title)}">${latestItems(store).map(([t, sub, src, alt, link, ids, photos, slug]) => `<article class="lx-latest-card">
         <a class="lx-latest-banner" href="${escHtml(link)}">${img(src, alt, '', '(max-width: 768px) 90vw, 46vw')}<span class="lx-latest-text"><span class="lx-latest-name">${escHtml(t)}</span><span class="lx-latest-sub">${escHtml(sub)}</span><span class="lx-latest-cta">Explore <span aria-hidden="true">→</span></span></span></a>
-        <div class="lx-latest-thumbs">${(ids || []).map((id) => all.find((p) => p.id === id)).filter(Boolean).slice(0, 3).map((p) => `<a href="/products/${escHtml(p.handle || p.id)}/" aria-label="${escHtml(p.name)}">${img(p.image, '', '', '160px')}</a>`).join('')}</div>
+        <div class="lx-latest-thumbs">${photos && photos.length ? photos.map((ph) => `<a href="${escHtml(link)}" aria-label="${escHtml(t)}">${img(ph, '', '', '160px')}</a>`).join('')
+          : (ids ? ids.map((id) => all.find((p) => p.id === id)) : all.filter((p) => (p.collections || []).includes(slug))).filter(Boolean).slice(0, 3).map((p) => `<a href="/products/${escHtml(p.handle || p.id)}/" aria-label="${escHtml(p.name)}">${img(p.image, '', '', '160px')}</a>`).join('')}</div>
       </article>`).join('')}</div><button type="button" class="lx-rail-btn next" aria-label="More collections">›</button></div>` : '';
     const latestHtml = H.latest ? `<section class="container lx-section lx-latest" aria-label="${escHtml(H.latest.title)}">
       ${head(H.latest.eyebrow, H.latest.title)}
@@ -4259,7 +4270,7 @@
       if (!state.customer && !sessionStorage.getItem('hj_login_dismissed')) {
         window.HJ.openPatronLoginPopup();
       }
-    }, 40000);
+    }, 20000);
   }
 
   // ===== Blog: posts are built from content/blog/*.md by scripts/build_blog.js into data/blog.json =====
