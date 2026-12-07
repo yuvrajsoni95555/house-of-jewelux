@@ -106,7 +106,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261206_catalog1';
+    const cacheBust = 'v=20261207_founder';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -2335,7 +2335,7 @@
       <section style="padding: 5rem 0; background: var(--color-warm-ivory);">
         <div class="container" style="max-width: 920px;">
           <div class="pepite-quote-box about-story-reveal">
-            <span style="font-size: 2.5rem; color: var(--color-muted-gold); line-height: 1; font-family: var(--font-serif);">“</span>
+            <img src="images/founder_yuvraj_soni.webp" alt="Yuvraj Soni, founder of House of Jewelux" width="96" height="96" loading="lazy" decoding="async" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto; border: 2px solid var(--color-muted-gold); box-shadow: 0 6px 18px rgba(58, 36, 24, .15);">
             <p style="font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.7; color: var(--color-deep-heritage-brown); margin: 0.5rem 0 1.75rem; font-style: italic;">
               Luxury today is not about looking old or loud. It is about a piece so well made and so easy to wear that it becomes part of your everyday, and part of your story.
             </p>
