@@ -4,11 +4,11 @@ slug: gemstone-care-guide
 excerpt: Every gemstone has its own needs. A practical guide to cleaning, wearing and storing the stones you are most likely to own, and the mistakes that cause lasting damage.
 date: 2026-10-14
 author: House of Jewelux Atelier
-authorAvatar: /images/house_of_jewelux_official_logo.png
+authorAvatar: /images/house_of_jewelux_official_logo.webp
 authorBio: The design and care team at our Jaipur atelier, writing about the pieces we make and how to live with them.
 category: Jewellery Care
 tags: [gemstones, emerald, ruby, sapphire, pearls, care]
-coverImage: /images/authentic_polki_craft.jpg
+coverImage: /images/authentic_polki_craft.webp
 coverAlt: A pair of blue gemstone drop earrings resting on a large green leaf
 featured: false
 draft: false

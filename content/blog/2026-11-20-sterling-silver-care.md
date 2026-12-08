@@ -5,11 +5,11 @@ excerpt: Keep 925 silver bright for years with six easy habits. Why silver tarni
 date: 2026-11-20
 updated: 2026-12-08
 author: House of Jewelux Atelier
-authorAvatar: /images/house_of_jewelux_official_logo.png
+authorAvatar: /images/house_of_jewelux_official_logo.webp
 authorBio: The design and care team at our Jaipur atelier, writing about the pieces we make and how to live with them.
 category: Jewellery Care
 tags: [silver, care, cleaning, tarnish, video]
-coverImage: /images/silver_care_guide_cover.jpg
+coverImage: /images/silver_care_guide_cover.webp
 coverAlt: Silver Care Guide by House of Jewelux, make 925 silver shine at home with 6 easy habits
 featured: true
 draft: false

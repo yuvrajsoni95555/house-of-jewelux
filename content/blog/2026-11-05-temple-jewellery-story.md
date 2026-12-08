@@ -4,11 +4,11 @@ slug: temple-jewellery-story
 excerpt: Where temple jewellery comes from, the motifs you will see again and again, how it is made, and how to wear it today without losing its sense of ceremony.
 date: 2026-11-05
 author: House of Jewelux Atelier
-authorAvatar: /images/house_of_jewelux_official_logo.png
+authorAvatar: /images/house_of_jewelux_official_logo.webp
 authorBio: The design and care team at our Jaipur atelier, writing about the pieces we make and how to live with them.
 category: Craft & Heritage
 tags: [temple jewellery, heritage, south india, bridal, motifs]
-coverImage: /images/user_temple_nakshi_mandir.jpg
+coverImage: /images/user_temple_nakshi_mandir.webp
 coverAlt: A golden temple-style carving with deity figures inside a carved shrine
 featured: false
 draft: false

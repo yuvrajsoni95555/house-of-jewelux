@@ -4,11 +4,11 @@ slug: measure-ring-size-at-home-guide
 excerpt: All you need is a ribbon and a ruler to find your exact ring size at home in under five minutes. Watch our video, read the size chart, avoid the common mistakes and order your ring online with confidence.
 date: 2026-12-07
 author: House of Jewelux Atelier
-authorAvatar: /images/house_of_jewelux_official_logo.png
+authorAvatar: /images/house_of_jewelux_official_logo.webp
 authorBio: The design and care team at our Jaipur atelier, writing about the pieces we make and how to live with them.
 category: Style Guide
 tags: [rings, ring size, size chart, buying guide, video]
-coverImage: /images/ring_size_guide_cover.jpg
+coverImage: /images/ring_size_guide_cover.webp
 coverAlt: A satin ribbon laid along a ruler to measure ring size, 53 mm
 featured: true
 draft: false

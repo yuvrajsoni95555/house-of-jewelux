@@ -4,11 +4,11 @@ slug: polki-kundan-meenakari-explained
 excerpt: The differences between three of India's best-known jewellery techniques, how each one is made, how to recognise them, and how to care for them.
 date: 2026-10-21
 author: House of Jewelux Atelier
-authorAvatar: /images/house_of_jewelux_official_logo.png
+authorAvatar: /images/house_of_jewelux_official_logo.webp
 authorBio: The design and care team at our Jaipur atelier, writing about the pieces we make and how to live with them.
 category: Craft & Heritage
 tags: [polki, kundan, meenakari, techniques, jaipur, heritage]
-coverImage: /images/user_royal_nakshi_necklace.jpg
+coverImage: /images/user_royal_nakshi_necklace.webp
 coverAlt: A gold necklace with green beads and a pendant set with red stones, on a display bust
 featured: false
 draft: false

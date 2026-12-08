@@ -4,11 +4,11 @@ slug: layering-necklaces-guide
 excerpt: How to combine chains and pendants so they look effortless rather than tangled, with lengths, spacing and neckline pairings that work every time.
 date: 2026-10-29
 author: House of Jewelux Atelier
-authorAvatar: /images/house_of_jewelux_official_logo.png
+authorAvatar: /images/house_of_jewelux_official_logo.webp
 authorBio: The design and care team at our Jaipur atelier, writing about the pieces we make and how to live with them.
 category: Style Guide
 tags: [necklaces, layering, styling, everyday]
-coverImage: /images/authentic_necklace_chain.jpg
+coverImage: /images/authentic_necklace_chain.webp
 coverAlt: A woman wearing several fine layered necklaces with stacked rings and a bracelet
 featured: false
 draft: false

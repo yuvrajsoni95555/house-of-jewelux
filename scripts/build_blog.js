@@ -79,8 +79,8 @@ function markdown(md) {
     }
     if ((m = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/.exec(line))) {
       flush();
-      // ![alt](/videos/x.mp4 "caption") plays the video, with /videos/x.jpg as its poster
-      if (SAFE_URL.test(m[2]) && /\.mp4$/i.test(m[2])) html.push(`<figure><video controls playsinline preload="none" poster="${esc(m[2].replace(/\.mp4$/i, '.jpg'))}" aria-label="${esc(m[1])}"><source src="${esc(m[2])}" type="video/mp4"></video>${m[3] ? `<figcaption>${inline(m[3])}</figcaption>` : ''}</figure>`);
+      // ![alt](/videos/x.mp4 "caption") plays the video, with /videos/x.webp as its poster
+      if (SAFE_URL.test(m[2]) && /\.mp4$/i.test(m[2])) html.push(`<figure><video controls playsinline preload="none" poster="${esc(m[2].replace(/\.mp4$/i, '.webp'))}" aria-label="${esc(m[1])}"><source src="${esc(m[2])}" type="video/mp4"></video>${m[3] ? `<figcaption>${inline(m[3])}</figcaption>` : ''}</figure>`);
       else if (SAFE_URL.test(m[2])) html.push(`<figure><img src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy">${m[3] ? `<figcaption>${inline(m[3])}</figcaption>` : ''}</figure>`);
       continue;
     }
@@ -114,7 +114,7 @@ function markdown(md) {
   assert(r.html.includes('&lt;b&gt;'), 'code escaped');
   const t = markdown('| A | B |\n|---|---|\n| 1 | **2** |\n\n![V](/videos/v.mp4 "Cap")');
   assert(t.html.includes('<thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>1</td><td><strong>2</strong></td></tr></tbody>'), 'table');
-  assert(t.html.includes('poster="/videos/v.jpg"') && t.html.includes('<source src="/videos/v.mp4"'), 'video');
+  assert(t.html.includes('poster="/videos/v.webp"') && t.html.includes('<source src="/videos/v.mp4"'), 'video');
   assert(r.toc.length === 2 && r.toc[1].id === 'hello-world-2', 'toc + unique ids');
   assert(parseFrontmatter('---\ntags: [a, b]\nfeatured: true\ntitle: "X: y"\n---\nbody').data.title === 'X: y', 'frontmatter');
 })();
