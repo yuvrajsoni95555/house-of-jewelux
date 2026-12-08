@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T11:55:27.386Z",
+ "generated": "2026-12-08T02:26:57.279Z",
  "posts": [
   {
    "slug": "measure-ring-size-at-home-guide",
@@ -175,9 +175,9 @@
   {
    "slug": "sterling-silver-care-at-home",
    "title": "How to Care for Sterling Silver Jewellery at Home",
-   "excerpt": "Why silver darkens, how to clean it gently with things you already have, and the simple habits that keep your pieces bright for years.",
+   "excerpt": "Keep 925 silver bright for years with six easy habits. Why silver tarnishes, four safe ways to clean it at home, how to store it, and the mistakes that damage it, with a short video guide.",
    "date": "2026-11-20",
-   "updated": "2026-11-20",
+   "updated": "2026-12-08",
    "author": "House of Jewelux Atelier",
    "authorAvatar": "/images/house_of_jewelux_official_logo.png",
    "authorBio": "The design and care team at our Jaipur atelier, writing about the pieces we make and how to live with them.",
@@ -186,66 +186,132 @@
     "silver",
     "care",
     "cleaning",
-    "tarnish"
+    "tarnish",
+    "video"
    ],
-   "coverImage": "/images/authentic_solitaire_ring.jpg",
-   "coverAlt": "An emerald cocktail ring set in white metal, resting on dark wood",
+   "coverImage": "/images/silver_care_guide_cover.jpg",
+   "coverAlt": "Silver Care Guide by House of Jewelux, make 925 silver shine at home with 6 easy habits",
    "featured": true,
-   "readingTime": 4,
-   "words": 799,
+   "readingTime": 13,
+   "words": 2556,
    "toc": [
     {
-     "id": "why-silver-changes-colour",
-     "text": "Why silver changes colour",
+     "id": "what-is-sterling-silver-925-silver",
+     "text": "What Is Sterling Silver (925 Silver)?",
      "level": 2
     },
     {
-     "id": "everyday-habits-that-make-the-biggest-difference",
-     "text": "Everyday habits that make the biggest difference",
+     "id": "why-does-silver-tarnish",
+     "text": "Why Does Silver Tarnish?",
      "level": 2
     },
     {
-     "id": "put-it-on-last-take-it-off-first",
-     "text": "Put it on last, take it off first",
+     "id": "daily-care-habits-that-keep-silver-shining",
+     "text": "Daily Care Habits That Keep Silver Shining",
+     "level": 2
+    },
+    {
+     "id": "wear-it-often",
+     "text": "Wear it often",
      "level": 3
     },
     {
-     "id": "keep-it-out-of-water-and-chemicals",
-     "text": "Keep it out of water and chemicals",
+     "id": "last-on-first-off",
+     "text": "Last on, first off",
      "level": 3
     },
     {
-     "id": "wipe-after-wearing",
-     "text": "Wipe after wearing",
+     "id": "when-to-take-your-silver-off",
+     "text": "When to take your silver off",
      "level": 3
     },
     {
-     "id": "how-to-clean-silver-at-home",
-     "text": "How to clean silver at home",
-     "level": 2
-    },
-    {
-     "id": "pieces-that-need-extra-care",
-     "text": "Pieces that need extra care",
+     "id": "wipe-it-before-you-put-it-away",
+     "text": "Wipe it before you put it away",
      "level": 3
     },
     {
-     "id": "storing-silver-properly",
-     "text": "Storing silver properly",
+     "id": "how-to-clean-silver-jewellery-at-home",
+     "text": "How to Clean Silver Jewellery at Home",
      "level": 2
     },
     {
-     "id": "when-to-see-a-professional",
-     "text": "When to see a professional",
+     "id": "method-1-polishing-cloth-for-light-dullness",
+     "text": "Method 1: Polishing cloth (for light dullness)",
+     "level": 3
+    },
+    {
+     "id": "method-2-mild-soap-and-warm-water-for-everyday-dirt",
+     "text": "Method 2: Mild soap and warm water (for everyday dirt)",
+     "level": 3
+    },
+    {
+     "id": "method-3-baking-soda-paste-for-heavier-tarnish",
+     "text": "Method 3: Baking soda paste (for heavier tarnish)",
+     "level": 3
+    },
+    {
+     "id": "method-4-aluminium-foil-and-baking-soda-bath-for-very-dark-tarnish",
+     "text": "Method 4: Aluminium foil and baking soda bath (for very dark tarnish)",
+     "level": 3
+    },
+    {
+     "id": "which-cleaning-method-should-you-use",
+     "text": "Which cleaning method should you use?",
+     "level": 3
+    },
+    {
+     "id": "caring-for-special-silver-pieces",
+     "text": "Caring for Special Silver Pieces",
      "level": 2
     },
     {
-     "id": "a-short-checklist",
-     "text": "A short checklist",
+     "id": "silver-with-gemstones-cz-or-lab-grown-diamonds",
+     "text": "Silver with gemstones, CZ or lab-grown diamonds",
+     "level": 3
+    },
+    {
+     "id": "oxidised-black-silver",
+     "text": "Oxidised (black) silver",
+     "level": 3
+    },
+    {
+     "id": "rhodium-plated-or-gold-plated-silver",
+     "text": "Rhodium-plated or gold-plated silver",
+     "level": 3
+    },
+    {
+     "id": "silver-with-pearls",
+     "text": "Silver with pearls",
+     "level": 3
+    },
+    {
+     "id": "how-to-store-silver-jewellery",
+     "text": "How to Store Silver Jewellery",
+     "level": 2
+    },
+    {
+     "id": "common-mistakes-that-damage-silver",
+     "text": "Common Mistakes That Damage Silver",
+     "level": 2
+    },
+    {
+     "id": "your-simple-silver-care-routine",
+     "text": "Your Simple Silver Care Routine",
+     "level": 2
+    },
+    {
+     "id": "frequently-asked-questions",
+     "text": "Frequently Asked Questions",
+     "level": 2
+    },
+    {
+     "id": "quick-recap",
+     "text": "Quick Recap",
      "level": 2
     }
    ],
-   "html": "<p>Sterling silver is one of the most rewarding metals to own. It has a soft, cool shine that suits everyday wear and festive dressing alike, and it ages gracefully when it is looked after. The good news is that caring for silver does not need special equipment. A few minutes of attention and a handful of good habits are enough to keep most pieces looking the way they did on the day you first wore them.</p>\n<h2 id=\"why-silver-changes-colour\">Why silver changes colour</h2>\n<p>Sterling silver is an alloy: 92.5 per cent pure silver mixed with a small amount of another metal, usually copper, to make it strong enough to wear. Silver reacts slowly with sulphur compounds in the air, and the result is a thin, dark layer called tarnish. It is not damage and it is not dirt in the usual sense; it is a surface reaction, and it can be removed.</p>\n<p>Tarnish appears faster in some conditions than others:</p>\n<ul><li>humid weather and coastal air</li><li>contact with perfume, hair spray, lotions and sunscreen</li><li>rubber bands, some paper and cardboard, and wool, which can release sulphur</li><li>long periods in an open dish on a dressing table</li></ul>\n<blockquote><p>Silver that is worn often usually tarnishes less than silver that is stored away. The gentle friction of daily wear keeps the surface clean.</p></blockquote>\n<h2 id=\"everyday-habits-that-make-the-biggest-difference\">Everyday habits that make the biggest difference</h2>\n<h3 id=\"put-it-on-last-take-it-off-first\">Put it on last, take it off first</h3>\n<p>Make jewellery the final step when you get ready, after perfume, make-up and hair products have dried. In the evening, take it off before you wash your face or apply creams. This single habit prevents most build-up.</p>\n<h3 id=\"keep-it-out-of-water-and-chemicals\">Keep it out of water and chemicals</h3>\n<p>Remove silver before swimming, bathing, cleaning the house or working out. Chlorine in pools and household cleaners can mark the surface, and sweat contains salts that speed up tarnish.</p>\n<h3 id=\"wipe-after-wearing\">Wipe after wearing</h3>\n<p>A soft, lint-free cloth is your best tool. A quick wipe after each wear removes skin oils and moisture before they settle. A dedicated silver polishing cloth works well for regular touch-ups, but use it gently and avoid rubbing over stones or plated areas.</p>\n<h2 id=\"how-to-clean-silver-at-home\">How to clean silver at home</h2>\n<p>For light tarnish, the mildest method is usually the best:</p>\n<ol><li>Fill a bowl with lukewarm water and add a few drops of mild, unscented dish soap.</li><li>Let the piece rest for a few minutes.</li><li>Clean gently with a very soft toothbrush, paying attention to links and settings.</li><li>Rinse in clean water and dry completely with a soft cloth.</li><li>Let it air-dry for a little longer before you put it away.</li></ol>\n<p>Avoid toothpaste and baking-soda pastes. They are abrasive and can leave fine scratches, especially on high-polish surfaces. Avoid dips and strong chemical cleaners unless you know the piece has no stones, pearls, enamel or plating, because these can be dulled or damaged.</p>\n<h3 id=\"pieces-that-need-extra-care\">Pieces that need extra care</h3>\n<p>Some jewellery should not be soaked at all. Pearls, opals, emeralds and many treated or porous stones can be harmed by water, heat or chemicals. Pieces with oxidised (deliberately darkened) details also need care, because aggressive cleaning removes the contrast that makes the design stand out. For these, a dry, soft cloth is the safest option, and anything more is best left to a jeweller.</p>\n<h2 id=\"storing-silver-properly\">Storing silver properly</h2>\n<p>Good storage slows tarnish more than anything else:</p>\n<ul><li>Keep each piece in its own soft pouch or a lined compartment so pieces do not scratch each other.</li><li>Store in a cool, dry place, away from bathrooms and windows.</li><li>Add a small anti-tarnish strip or a sachet of silica gel to the box to absorb moisture.</li><li>Fasten chains before storing them so they do not knot.</li></ul>\n<p>If you have a piece you wear only for festivals or weddings, check on it every few months and give it a gentle wipe even if you have not worn it.</p>\n<h2 id=\"when-to-see-a-professional\">When to see a professional</h2>\n<p>Some situations are better handled at the bench: deep, long-standing tarnish, loose stones, bent prongs, worn clasps or a chain that keeps catching. A jeweller can polish, check settings and repair small issues before they turn into lost stones. Many people have their most-worn pieces checked once a year, which is a sensible habit for rings and bracelets in particular, since they take the most knocks.</p>\n<h2 id=\"a-short-checklist\">A short checklist</h2>\n<ul><li>Jewellery on last, off first.</li><li>No water, chemicals or exercise while wearing it.</li><li>Wipe after every wear.</li><li>Mild soap and a soft brush for cleaning, nothing abrasive.</li><li>Separate pouches, a dry place, an anti-tarnish strip.</li></ul>\n<p>Looked after this way, sterling silver keeps its brightness for a very long time. If you are unsure how to clean a particular piece, <a href=\"/#contact\">ask our concierge</a> and we will be happy to advise.</p>"
+   "html": "<p>Sterling silver stays bright for years with three simple habits: wear it often, keep it dry and away from chemicals, and store it airtight. When it does darken, a few things you already have at home (mild soap, warm water, a soft cloth and baking soda) bring the shine back in minutes. This guide from House of Jewelux covers everything: what 925 silver is, why it tarnishes, daily care, step-by-step cleaning, care for special pieces, storage, and the mistakes that damage silver.</p>\n<figure><video controls playsinline preload=\"none\" poster=\"/videos/silver-care-guide.jpg\" aria-label=\"Silver care guide video by House of Jewelux\"><source src=\"/videos/silver-care-guide.mp4\" type=\"video/mp4\"></video><figcaption>Watch: how to care for 925 sterling silver at home</figcaption></figure>\n<figure><img src=\"/images/silver_care_01.webp\" alt=\"Sterling silver care guide: wear it often, keep it dry, store it airtight\" loading=\"lazy\"></figure>\n<h2 id=\"what-is-sterling-silver-925-silver\">What Is Sterling Silver (925 Silver)?</h2>\n<p>Sterling silver is an alloy of 92.5% pure silver and 7.5% other metals, usually copper. That is where the name &quot;925&quot; comes from: 925 parts silver in every 1,000.</p>\n<p>Pure silver (99.9%) is beautiful but very soft. It bends, scratches and loses its shape easily, so it is not practical for rings, chains or earrings you wear every day. Adding a small amount of copper makes the metal much stronger while keeping the bright white shine of silver.</p>\n<p><strong>How to identify it:</strong> genuine sterling silver jewellery usually carries a small stamp reading 925, S925 or Sterling. Look on the inside of a ring band, on the clasp of a chain, or on the back of a pendant or earring.</p>\n<figure><img src=\"/images/silver_care_02.webp\" alt=\"What 925 means: 92.5% pure silver and 7.5% copper, and where to find the 925 stamp\" loading=\"lazy\"></figure>\n<div class=\"table-wrap\"><table><thead><tr><th>Type</th><th>Silver content</th><th>Strength</th><th>Best for</th></tr></thead><tbody><tr><td>Fine silver (999)</td><td>99.9%</td><td>Soft, bends easily</td><td>Coins, bars, idols</td></tr><tr><td>Sterling silver (925)</td><td>92.5%</td><td>Strong and durable</td><td>Everyday jewellery</td></tr><tr><td>Silver-plated</td><td>A thin silver layer over another metal</td><td>Plating wears off</td><td>Fashion jewellery</td></tr></tbody></table></div>\n<h2 id=\"why-does-silver-tarnish\">Why Does Silver Tarnish?</h2>\n<p>Tarnish is the dark, yellowish-grey to black layer that slowly forms on silver. It is not dirt and it is not a sign of fake silver. In fact, it is proof that your jewellery contains real silver.</p>\n<p>It forms when silver reacts with sulphur compounds in the air, creating a thin layer of silver sulphide on the surface.</p>\n<figure><img src=\"/images/silver_care_03.webp\" alt=\"Why silver turns dark: shiny silver plus sulphur in the air becomes tarnished silver\" loading=\"lazy\"></figure>\n<p>Several everyday things speed this up:</p>\n<ul><li><strong>Humidity and moisture:</strong> monsoon months and bathrooms are the worst places for silver.</li><li><strong>Sweat and body oils:</strong> especially in hot weather.</li><li><strong>Chemicals:</strong> perfume, deodorant, hairspray, lotions, sunscreen and cleaning products.</li><li><strong>Certain foods and materials:</strong> eggs, onions, rubber bands, wool and some cardboard boxes give off sulphur.</li><li><strong>Air pollution:</strong> city air carries more sulphur compounds.</li></ul>\n<figure><img src=\"/images/silver_care_04.webp\" alt=\"What speeds up tarnish: humidity, sweat, perfume, creams, eggs and onions, air pollution\" loading=\"lazy\"></figure>\n<p>The good news: tarnish sits only on the surface. It can be removed safely, and with the right habits it can be slowed down a lot.</p>\n<h2 id=\"daily-care-habits-that-keep-silver-shining\">Daily Care Habits That Keep Silver Shining</h2>\n<p>Most silver care happens before you ever need to clean anything. These small habits make the biggest difference.</p>\n<h3 id=\"wear-it-often\">Wear it often</h3>\n<p>It sounds surprising, but silver that is worn regularly tarnishes more slowly than silver left in a drawer. The gentle rubbing against your skin and clothes polishes the surface every day. Your favourite silver ring or chain is often the shiniest piece you own.</p>\n<h3 id=\"last-on-first-off\">Last on, first off</h3>\n<p>Put your silver jewellery on after you have applied perfume, deodorant, lotion, sunscreen, hairspray and makeup, and let them dry. Take it off first when you get home, before washing your face or changing.</p>\n<figure><img src=\"/images/silver_care_05.webp\" alt=\"Last on, first off: put silver on after perfume, lotion and makeup, and take it off first when you get home\" loading=\"lazy\"></figure>\n<h3 id=\"when-to-take-your-silver-off\">When to take your silver off</h3>\n<div class=\"table-wrap\"><table><thead><tr><th>Activity</th><th>Why remove it</th></tr></thead><tbody><tr><td>Bathing and showering</td><td>Soap leaves a dull film; water and humidity speed up tarnish</td></tr><tr><td>Swimming (pool or sea)</td><td>Chlorine and salt water damage and darken silver fast</td></tr><tr><td>Cleaning, washing dishes, laundry</td><td>Detergents, bleach and other chemicals are harsh on silver</td></tr><tr><td>Gym, yoga, sports</td><td>Sweat speeds up tarnish; impact can bend or scratch</td></tr><tr><td>Cooking</td><td>Heat, oil and foods like eggs and onions can mark silver</td></tr><tr><td>Sleeping</td><td>Chains tangle and thin pieces can bend or snap</td></tr><tr><td>Applying beauty products</td><td>Creams and sprays leave chemical residue</td></tr><tr><td>Gardening or heavy work</td><td>Soil, scratches and knocks</td></tr></tbody></table></div>\n<figure><img src=\"/images/silver_care_06.webp\" alt=\"Take your silver off for bathing, swimming, housework, gym, cooking, sleeping, beauty routine and gardening\" loading=\"lazy\"></figure>\n<h3 id=\"wipe-it-before-you-put-it-away\">Wipe it before you put it away</h3>\n<p>After each wear, give your piece a quick wipe with a soft, dry cotton or microfibre cloth. This removes sweat, oils and residue before they have a chance to react with the silver. It takes ten seconds and can save you a full clean later.</p>\n<figure><img src=\"/images/silver_care_07.webp\" alt=\"Wipe before you store: 10 seconds with a soft dry cloth after every wear\" loading=\"lazy\"></figure>\n<h2 id=\"how-to-clean-silver-jewellery-at-home\">How to Clean Silver Jewellery at Home</h2>\n<p>Start with the gentlest method and only move to a stronger one if the tarnish stays. Light dullness needs a cloth; heavy black tarnish may need baking soda.</p>\n<figure><img src=\"/images/silver_care_08.webp\" alt=\"Four ways to clean silver at home, from gentle to stronger: polishing cloth, soap and warm water, baking soda paste, foil and soda bath\" loading=\"lazy\"></figure>\n<h3 id=\"method-1-polishing-cloth-for-light-dullness\">Method 1: Polishing cloth (for light dullness)</h3>\n<p>A silver polishing cloth is the safest and quickest way to restore shine.</p>\n<ol><li>Hold the piece firmly in one hand.</li><li>Rub gently with the cloth using long, straight, back-and-forth strokes, not circles, which can leave fine swirl marks.</li><li>Turn the cloth to a clean part as it turns black. The black mark is the tarnish coming off.</li><li>Finish with a soft dry cloth.</li></ol>\n<figure><img src=\"/images/silver_care_09.webp\" alt=\"How to use a polishing cloth: long straight strokes, not circles that leave swirl marks\" loading=\"lazy\"></figure>\n<h3 id=\"method-2-mild-soap-and-warm-water-for-everyday-dirt\">Method 2: Mild soap and warm water (for everyday dirt)</h3>\n<ol><li>Fill a bowl with warm (not hot) water and add a few drops of mild, phosphate-free dish soap.</li><li>Soak the jewellery for 5 to 10 minutes.</li><li>Clean gently with a soft baby toothbrush, reaching into chains, clasps and engraved areas.</li><li>Rinse under clean running water.</li><li>Dry completely with a soft cloth, then leave it in the air for 15 minutes before storing.</li></ol>\n<figure><img src=\"/images/silver_care_10.webp\" alt=\"Wash with mild soap and warm water: soapy water, soak, brush gently, rinse, dry fully\" loading=\"lazy\"></figure>\n<h3 id=\"method-3-baking-soda-paste-for-heavier-tarnish\">Method 3: Baking soda paste (for heavier tarnish)</h3>\n<ol><li>Mix 2 parts baking soda with 1 part water to make a smooth paste.</li><li>Apply a small amount with your fingers or a soft cloth.</li><li>Rub very gently, as baking soda is slightly abrasive.</li><li>Rinse thoroughly and dry completely.</li></ol>\n<figure><img src=\"/images/silver_care_11.webp\" alt=\"Baking soda paste: 2 parts baking soda and 1 part water, for plain silver only\" loading=\"lazy\"></figure>\n<p>Use this method only on plain silver, not on pieces with stones, pearls or an oxidised (blackened) finish.</p>\n<h3 id=\"method-4-aluminium-foil-and-baking-soda-bath-for-very-dark-tarnish\">Method 4: Aluminium foil and baking soda bath (for very dark tarnish)</h3>\n<p>This method uses a simple chemical reaction to turn tarnish back into silver, without rubbing.</p>\n<ol><li>Line a glass or plastic bowl with aluminium foil, shiny side up.</li><li>Add 1 tablespoon of baking soda and 1 tablespoon of salt.</li><li>Pour in about one cup of hot water and stir until dissolved.</li><li>Place the jewellery in the bowl so it touches the foil.</li><li>Wait 2 to 5 minutes. You may notice a faint smell; that is the sulphur leaving the silver.</li><li>Remove with tongs (the water is hot), rinse in clean water and dry completely.</li></ol>\n<figure><img src=\"/images/silver_care_12.webp\" alt=\"The foil and baking soda bath lifts heavy tarnish without rubbing\" loading=\"lazy\"></figure>\n<p>Avoid this method for stone-set, oxidised or plated pieces, and for antique pieces whose dark details are part of the design.</p>\n<h3 id=\"which-cleaning-method-should-you-use\">Which cleaning method should you use?</h3>\n<div class=\"table-wrap\"><table><thead><tr><th>Method</th><th>Best for</th><th>Time</th><th>Safe for stones?</th></tr></thead><tbody><tr><td>Polishing cloth</td><td>Light dullness, regular upkeep</td><td>2 min</td><td>Yes, avoid rubbing the stone</td></tr><tr><td>Mild soap and water</td><td>Everyday dirt and oils</td><td>15 min</td><td>Most stones (not pearls or opals)</td></tr><tr><td>Baking soda paste</td><td>Moderate tarnish</td><td>10 min</td><td>No</td></tr><tr><td>Foil and baking soda bath</td><td>Heavy black tarnish</td><td>10 min</td><td>No</td></tr></tbody></table></div>\n<h2 id=\"caring-for-special-silver-pieces\">Caring for Special Silver Pieces</h2>\n<p>Not every silver piece should be cleaned the same way. Check what your jewellery has before you start.</p>\n<h3 id=\"silver-with-gemstones-cz-or-lab-grown-diamonds\">Silver with gemstones, CZ or lab-grown diamonds</h3>\n<p>Clean the metal with a polishing cloth and the stone with a soft brush dipped in mild soapy water. Never soak pieces with glued stones, and never use baking soda or foil baths; they can dull stones and loosen settings. Once a month, check that the stones are not loose by gently pressing each one.</p>\n<h3 id=\"oxidised-black-silver\">Oxidised (black) silver</h3>\n<p>Oxidised silver has a dark finish added on purpose to bring out patterns and carvings. Polishing or dipping it will remove that finish permanently. Just wipe it with a soft dry cloth, and wash it occasionally with plain water if needed.</p>\n<h3 id=\"rhodium-plated-or-gold-plated-silver\">Rhodium-plated or gold-plated silver</h3>\n<p>Many modern silver pieces carry a thin rhodium (bright white) or gold coating. Clean these only with mild soap, water and a soft cloth. Avoid polishing cloths with chemicals, baking soda and any scrubbing, because they wear the plating off faster.</p>\n<h3 id=\"silver-with-pearls\">Silver with pearls</h3>\n<p>Pearls are soft and absorb liquids. Never soak them. Wipe the pearls with a damp soft cloth after wearing, clean only the silver parts with a dry polishing cloth, and store them flat so the thread doesn&#39;t stretch.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Piece</th><th>Do</th><th>Don&#39;t</th></tr></thead><tbody><tr><td>Gemstones, CZ, lab-grown diamonds</td><td>Soft brush, mild soap, quick rinse</td><td>Soak glued stones, baking soda, foil bath</td></tr><tr><td>Oxidised silver</td><td>Dry cloth, plain water</td><td>Polish, dip, or use cleaners</td></tr><tr><td>Rhodium or gold-plated silver</td><td>Mild soap, water, soft cloth</td><td>Scrub, baking soda, chemical cloths</td></tr><tr><td>Pearls on silver</td><td>Damp cloth on pearls, dry cloth on silver</td><td>Soak, perfume, hot water</td></tr></tbody></table></div>\n<figure><img src=\"/images/silver_care_13.webp\" alt=\"Special pieces need special care: stones, oxidised silver, plated silver and pearls\" loading=\"lazy\"></figure>\n<h2 id=\"how-to-store-silver-jewellery\">How to Store Silver Jewellery</h2>\n<p>The right storage keeps air and moisture away, which is the single best way to slow down tarnish.</p>\n<ul><li><strong>Use small zip-lock or airtight pouches.</strong> Put each piece in its own bag and press the air out before sealing. Less air means less tarnish.</li><li><strong>Store pieces separately.</strong> Silver is softer than many metals and stones, so pieces rubbing together get scratched. Separate pouches or a box with soft compartments prevent this and stop chains from tangling.</li><li><strong>Add an anti-tarnish strip or a silica gel packet.</strong> Anti-tarnish strips absorb sulphur from the air; silica gel absorbs moisture. Replace them every few months.</li><li><strong>Choose a cool, dry, dark place.</strong> A drawer or cupboard in your bedroom is ideal. Avoid the bathroom and kitchen, and keep silver out of direct sunlight.</li><li><strong>Keep away from rubber, wool and ordinary cardboard.</strong> These give off sulphur, so don&#39;t use rubber bands or keep silver in wool-lined or plain cardboard boxes.</li><li><strong>Lay chains flat or hang them</strong> so they don&#39;t knot.</li></ul>\n<figure><img src=\"/images/silver_care_14.webp\" alt=\"Store silver the smart way: airtight pouch, silica gel, cool dry drawer, separate compartments; no rubber bands or bathroom storage\" loading=\"lazy\"></figure>\n<p>In the monsoon, check your stored silver once a month and wipe any piece that looks damp before putting it back.</p>\n<h2 id=\"common-mistakes-that-damage-silver\">Common Mistakes That Damage Silver</h2>\n<figure><img src=\"/images/silver_care_15.webp\" alt=\"Mistakes that damage silver: toothpaste, bleach, hard brushes, storing wet, all in one box, sleeping in it\" loading=\"lazy\"></figure>\n<div class=\"table-wrap\"><table><thead><tr><th>Mistake</th><th>What happens</th><th>Do this instead</th></tr></thead><tbody><tr><td>Cleaning with toothpaste</td><td>Its abrasives leave fine scratches and dull the surface</td><td>Use a polishing cloth or mild soap</td></tr><tr><td>Using bleach, chlorine or harsh cleaners</td><td>Causes dark spots and can weaken the metal</td><td>Remove silver before cleaning and swimming</td></tr><tr><td>Scrubbing with a hard brush or tissue</td><td>Scratches the surface</td><td>Use a soft baby toothbrush or microfibre cloth</td></tr><tr><td>Storing silver wet</td><td>Moisture speeds up tarnish</td><td>Dry completely before storing</td></tr><tr><td>Keeping all pieces together in one box</td><td>Scratches and tangled chains</td><td>Store each piece separately</td></tr><tr><td>Polishing oxidised or plated pieces</td><td>Removes the finish permanently</td><td>Wipe gently with a dry cloth</td></tr><tr><td>Sleeping or showering in your jewellery</td><td>Tarnish, bending, snapped chains</td><td>Take it off at night and before bathing</td></tr></tbody></table></div>\n<h2 id=\"your-simple-silver-care-routine\">Your Simple Silver Care Routine</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>How often</th><th>What to do</th></tr></thead><tbody><tr><td>After every wear</td><td>Wipe with a soft dry cloth and store in its pouch</td></tr><tr><td>Every week</td><td>Quick polish of the pieces you wear most</td></tr><tr><td>Every month</td><td>Wash with mild soap and warm water; check stones and clasps</td></tr><tr><td>Every 3 to 6 months</td><td>Deep clean any tarnished pieces; replace anti-tarnish strips and silica gel</td></tr><tr><td>Once a year</td><td>Get stone-set and favourite pieces checked by a jeweller</td></tr></tbody></table></div>\n<figure><img src=\"/images/silver_care_16.webp\" alt=\"Your silver care routine: after every wear, weekly, monthly, every 3 to 6 months, yearly\" loading=\"lazy\"></figure>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<p><strong>Does tarnish mean my silver is fake?</strong> No. Tarnish is a sign of real silver. It is a surface reaction with sulphur in the air and can be removed.</p>\n<p><strong>Can I wear 925 silver every day?</strong> Yes. Sterling silver is strong enough for daily wear, and regular wearing actually helps it stay shiny. Just remove it for bathing, swimming, workouts and sleep.</p>\n<p><strong>Can I wear silver in water?</strong> A quick hand wash won&#39;t harm it, but avoid bathing, swimming pools and the sea. Always dry it afterwards.</p>\n<p><strong>Why does my skin turn green or black under silver?</strong> The small amount of copper in 925 silver can react with sweat, lotions or acidic skin. Keep the piece and your skin clean and dry, and the marks will usually stop.</p>\n<p><strong>How often should I clean my silver jewellery?</strong> Wipe it after every wear and give it a gentle wash once a month. Deep clean only when you see tarnish.</p>\n<p><strong>Can tarnish come back after cleaning?</strong> Yes, because silver always reacts with air. Airtight storage and regular wear slow it down a lot.</p>\n<h2 id=\"quick-recap\">Quick Recap</h2>\n<ol><li>Wear your silver often; it keeps it shiny.</li><li>Last on, first off: put it on after perfume and makeup, and take it off first.</li><li>Keep it away from water, chemicals, sweat and sleep.</li><li>Wipe after every wear and wash gently once a month.</li><li>Store each piece in its own airtight pouch with an anti-tarnish strip.</li><li>Treat stones, pearls, oxidised and plated pieces gently.</li></ol>\n<figure><img src=\"/images/silver_care_17.webp\" alt=\"Silver care in six habits: wear it often, last on first off, keep it dry, wipe after wear, store airtight, be gentle\" loading=\"lazy\"></figure>\n<p>With these simple habits, your sterling silver will stay as bright as the day you bought it. Explore our 925 silver collection at <a href=\"https://houseofjewelux.com/silver-jewellery/\" target=\"_blank\" rel=\"noopener\">houseofjewelux.com</a>.</p>\n<p><em>House of Jewelux: Where Elegance Becomes Eternal.</em></p>"
   },
   {
    "slug": "find-your-ring-size-at-home",
