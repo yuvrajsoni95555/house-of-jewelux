@@ -1,5 +1,5 @@
 ---
-title: "How to Measure Your Ring Size at Home: The Complete A to Z Guide"
+title: How to Measure Your Ring Size at Home: The Complete Guide
 slug: measure-ring-size-at-home-guide
 excerpt: All you need is a ribbon and a ruler to find your exact ring size at home in under five minutes. Watch our video, read the size chart, avoid the common mistakes and order your ring online with confidence.
 date: 2026-12-07
