@@ -140,6 +140,8 @@ for (const f of files) {
     author: data.author, authorAvatar: data.authorAvatar || '', authorBio: data.authorBio || '',
     category: data.category, tags: Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : [],
     coverImage: data.coverImage, coverAlt: data.coverAlt || data.title, featured: data.featured === true,
+    // Google title, description and keywords set per article in the admin; the defaults are the title, summary and tags
+    seoTitle: data.seoTitle || `${data.title} | House of Jewelux Blog`, seoDescription: data.seoDescription || data.excerpt, keywords: Array.isArray(data.keywords) ? data.keywords : data.keywords ? [data.keywords] : [],
     readingTime: Math.max(1, Math.round(words / 200)), words, toc, html
   });
 }
@@ -152,7 +154,7 @@ fs.writeFileSync(path.join(ROOT, 'data', 'blog.json'), JSON.stringify({ generate
 const shell = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const abs = (u) => (/^https:\/\//.test(u) ? u : SITE + '/' + String(u).replace(/^\//, ''));
 const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-function page({ title, desc, url, image, type, ld, body, noindex, canonical }) {
+function page({ title, desc, url, image, type, ld, body, noindex, canonical, keywords }) {
   const head = [
     '<base href="/">',
     `<link rel="canonical" href="${esc(canonical || url)}">`,
@@ -168,6 +170,7 @@ function page({ title, desc, url, image, type, ld, body, noindex, canonical }) {
   let out = shell
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
+    .replace(/<meta name="keywords" content="[^"]*">/, (m) => (keywords ? `<meta name="keywords" content="${esc(keywords)}">` : m))
     .replace(/\s*<link rel="canonical" href="[^"]*">/, '')
     .replace(/\s*<meta (?:property="og:|name="twitter:)[^>]*>/g, '') // the homepage's own share tags; this page adds its own below
     .replace('<meta charset="UTF-8">', `<meta charset="UTF-8">\n  ${head}`)
@@ -192,10 +195,10 @@ write('blog/index.html', page({
 for (const p of posts) {
   const url = `${SITE}/blog/${p.slug}/`;
   write(`blog/${p.slug}/index.html`, page({
-    title: `${p.title} | House of Jewelux Blog`, desc: p.excerpt, url, image: p.coverImage, type: 'article',
-    ld: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.excerpt, image: [abs(p.coverImage)], datePublished: p.date, dateModified: p.updated,
+    title: p.seoTitle, desc: p.seoDescription, url, image: p.coverImage, type: 'article', keywords: (p.keywords.length ? p.keywords : p.tags).join(', '),
+    ld: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.seoDescription, image: [abs(p.coverImage)], datePublished: p.date, dateModified: p.updated,
       author: { '@type': 'Organization', name: p.author }, publisher: { '@type': 'Organization', name: 'House of Jewelux', logo: { '@type': 'ImageObject', url: SITE + '/images/house_of_jewelux_official_logo.png' } },
-      mainEntityOfPage: url, articleSection: p.category, keywords: p.tags.join(', '), wordCount: p.words },
+      mainEntityOfPage: url, articleSection: p.category, keywords: (p.keywords.length ? p.keywords : p.tags).join(', '), wordCount: p.words },
     body: `<article class="container blog-pre"><p><a href="/blog/">← All articles</a></p><h1>${esc(p.title)}</h1><p>${esc(p.author)} · <time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.readingTime} min read</p><img src="${esc(p.coverImage)}" alt="${esc(p.coverAlt)}">${p.html}</article>`
   }));
 }

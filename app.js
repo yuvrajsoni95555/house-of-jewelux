@@ -4353,7 +4353,7 @@
       return;
     }
     const url = BLOG_SITE + blogHref(p.slug);
-    setPageSeo(`${p.title} | House of Jewelux Blog`, p.excerpt); // the BlogPosting JSON-LD is in the article's own page (scripts/build_blog.js)
+    setPageSeo(p.seoTitle || `${p.title} | House of Jewelux Blog`, p.seoDescription || p.excerpt); // the BlogPosting JSON-LD is in the article's own page (scripts/build_blog.js)
     const related = [...posts.filter((x) => x !== p && x.category === p.category), ...posts.filter((x) => x !== p && x.category !== p.category)].slice(0, 3);
     const share = encodeURIComponent(url); const text = encodeURIComponent(p.title);
     const toc = (p.toc || []).map((t) => `<li class="lv${t.level}"><a href="#${t.id}" data-toc="${t.id}">${escHtml(t.text)}</a></li>`).join('');

@@ -1066,7 +1066,7 @@
     return { data, body: m[2] };
   };
   const oneLine = (v) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
-  const writePost = (d, body) => '---\n' + ['title', 'slug', 'excerpt', 'date', 'author', 'authorAvatar', 'authorBio', 'category', 'tags', 'coverImage', 'coverAlt', 'featured', 'draft']
+  const writePost = (d, body) => '---\n' + ['title', 'slug', 'excerpt', 'date', 'updated', 'author', 'authorAvatar', 'authorBio', 'category', 'tags', 'coverImage', 'coverAlt', 'seoTitle', 'seoDescription', 'keywords', 'featured', 'draft']
     .filter((k) => d[k] !== undefined && d[k] !== '')
     .map((k) => `${k}: ${Array.isArray(d[k]) ? '[' + d[k].map((t) => oneLine(t).replace(/,/g, ' ')).join(', ') + ']' : typeof d[k] === 'boolean' ? d[k] : oneLine(d[k])}`).join('\n') + '\n---\n\n' + String(body || '').trim() + '\n';
   async function loadPosts() {
@@ -1123,13 +1123,20 @@
         <p class="help">Write in Markdown: <code>## Heading</code>, <code>**bold**</code>, <code>*italic*</code>, <code>- list item</code>, <code>[link text](/silver-jewellery/)</code>. A blank line starts a new paragraph.</p>
         <div class="row-flex" style="margin-bottom:var(--s3)"><button class="btn btn-sm" type="button" data-px="upbody">+ Insert photo</button></div>
         <textarea id="p-body" rows="22" style="width:100%;font-family:ui-monospace,monospace">${esc(orig ? orig.body.trim() : '')}</textarea></div>
+      <div class="panel"><h3>Google (SEO)</h3><p class="help">How this article shows in Google search. Leave empty to use the title, short summary and tags.</p><div class="grid2">
+        <div class="full"><label for="p-seoTitle">SEO title <span class="muted small" data-count="seoTitle"></span></label><input id="p-seoTitle" data-p="seoTitle" value="${esc(d.seoTitle || '')}" placeholder="${esc((d.title || 'Article title') + ' | House of Jewelux Blog')}"><p class="help">Best under 60 characters.</p></div>
+        <div class="full"><label for="p-seoDescription">SEO description <span class="muted small" data-count="seoDescription"></span></label><textarea id="p-seoDescription" data-p="seoDescription" rows="3" placeholder="${esc(d.excerpt || 'Uses the short summary')}">${esc(d.seoDescription || '')}</textarea><p class="help">Best 120 to 160 characters.</p></div>
+        <div class="full">${f('keywords', 'Keywords (comma separated)')}<p class="help">Leave empty to use the tags.</p></div>
+      </div></div>
       <input id="p-file" type="file" accept="image/*" class="hidden"></div>`;
     let upTarget = null;
+    // live character count, red past Google's usual cut-off (60 for the title, 160 for the description)
+    const count = () => [['seoTitle', 60], ['seoDescription', 160]].forEach(([k, max]) => { const n = $('#p-' + k).value.trim().length; const c = view.querySelector(`[data-count="${k}"]`); c.textContent = n ? `${n} characters` : ''; c.style.color = n > max ? 'var(--danger, #c0392b)' : ''; });
+    count(); view.addEventListener('input', (e) => { if (/^p-seo/.test(e.target.id)) count(); });
     const read = () => {
       const x = Object.assign({}, d);
       view.querySelectorAll('[data-p]').forEach((el) => { const k = el.dataset.p; x[k] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
-      x.tags = x.tags ? x.tags.split(',').map((t) => t.trim()).filter(Boolean) : [];
-      if (!x.tags.length) delete x.tags;
+      ['tags', 'keywords'].forEach((k) => { x[k] = x[k] ? x[k].split(',').map((t) => t.trim()).filter(Boolean) : []; if (!x[k].length) delete x[k]; });
       x.draft = $('#p-status').value === 'draft';
       x.slug = L.slugify(x.slug || '');
       return x;
