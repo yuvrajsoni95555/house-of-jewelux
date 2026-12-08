@@ -1,5 +1,5 @@
 ---
-title: How to Care for Sterling Silver Jewellery | House of Jewelux
+title: How to Care for Sterling Silver Jewellery
 slug: sterling-silver-care-at-home
 excerpt: Keep 925 silver bright for years with six easy habits. Why silver tarnishes, four safe ways to clean it at home, how to store it, and the mistakes that damage it, with a short video guide.
 date: 2026-11-20
