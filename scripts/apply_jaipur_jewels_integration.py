@@ -119,7 +119,7 @@ modals_html = '''
         <div style="margin-bottom: 1rem;">
           <label class="form-label" style="font-size: 0.75rem;">Consultation Experience *</label>
           <select id="apt-type" class="form-input" required>
-            <option value="Private Jaipur Atelier Experience">Private Jaipur Atelier Experience (Civil Lines Palace)</option>
+            <option value="Private Jaipur Atelier Experience">Private Jaipur Atelier Experience (Brahmpuri)</option>
             <option value="New Delhi VIP Salon Suite">New Delhi VIP Salon Suite</option>
             <option value="Virtual High-Jewellery Video Concierge">Virtual High-Jewellery Video Concierge</option>
             <option value="Bespoke Wedding & Polki Bridal Suite">Bespoke Wedding & Polki Bridal Suite</option>

@@ -7920,3 +7920,7 @@ body[data-store="gold"] .pepite-wave-divider path { fill: #1A120E; }
 body[data-store="gold"] .announcement-item.ann-silver, body:not([data-store="gold"]) .announcement-item.ann-gold { display: none; }
 /* Home "Gold Store" band: the heading was wine on a near-black panel and could not be read */
 .lx-gold-band h2, .lx-gold-band h3, .lx-gold-band .lx-title, .lx-gold-band .lx-title span { color: #F3E3C3; }
+/* Menu groups (Products, Shop For, Occasion) repeated in the shop filters; "coming soon" items are not clickable */
+.filter-pills-row a.filter-pill { text-decoration: none; }
+.filter-pill-soon { opacity: .6; cursor: default; pointer-events: none; }
+.filter-pill .mega-soon { font-size: .6rem; }

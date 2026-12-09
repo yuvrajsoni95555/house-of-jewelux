@@ -66,4 +66,4 @@ For detailed technical references, explore the [`docs/`](docs/) directory:
 - [Production Deployment](docs/DEPLOYMENT_GUIDE.md)
 
 ---
-© 2026 House of Jewelux. All rights reserved. Jaipur Atelier • Civil Lines.
+© 2026 House of Jewelux. All rights reserved. Jaipur Atelier • Brahmpuri.

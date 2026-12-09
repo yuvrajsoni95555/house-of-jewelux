@@ -11,7 +11,7 @@ const createAppointment = async (req, res, next) => {
     const name = req.body.name || req.body.fullName;
     const phone = req.body.phone;
     const email = req.body.email || '';
-    const salon = req.body.salon || req.body.consultationType || 'Jaipur High Jewellery Atelier (Civil Lines)';
+    const salon = req.body.salon || req.body.consultationType || 'Jaipur High Jewellery Atelier (Brahmpuri)';
     const date = req.body.date || req.body.appointmentDate || 'Coordinated via WhatsApp';
     const timeSlot = req.body.timeSlot || req.body.preferredTime || 'Coordinated via WhatsApp';
     const interests = req.body.interests;
@@ -29,7 +29,7 @@ const createAppointment = async (req, res, next) => {
       name,
       phone,
       email,
-      salon: salon || 'Jaipur High Jewellery Atelier (Civil Lines)',
+      salon: salon || 'Jaipur High Jewellery Atelier (Brahmpuri)',
       type: salon || 'High Jewellery Consultation',
       date,
       time: timeSlot || 'Morning Private Suite (11:00 AM - 1:00 PM)',

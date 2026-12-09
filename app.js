@@ -106,7 +106,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261207_blog2';
+    const cacheBust = 'v=20261209_filters';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -970,7 +970,6 @@
     // only the collections made in the admin for this store; old product tags (yellow-gold, fine-jewellery...) stay out
     const storeCols = (state.collections || []).filter((c) => c.status === 'active' && c.store === store.finish);
     inCat.forEach((p) => (p.collections || []).forEach((t) => { if (storeCols.some((c) => c.slug === t)) tagCounts[t] = (tagCounts[t] || 0) + 1; }));
-    const tagName = (t) => storeCols.find((c) => c.slug === t).name;
     const pill = (on, label, js) => `<button type="button" class="filter-pill ${on ? 'active' : ''}" onclick="${js}">${escHtml(label)}</button>`;
     const set = (k, v) => `window.HJ.setStoreFilter('${k}','${v}')`;
     setPageSeo(col ? (col.seoTitle || `${title} | House of Jewelux`) : cat ? `${title} | House of Jewelux` : store.seoTitle, col ? (col.seoDesc || col.description || store.tagline) : cat ? `${title}: ${store.tagline}` : store.seoDesc, {
@@ -1025,8 +1024,10 @@
               ${pill(!f.finish, 'All finishes', set('finish', ''))}${(state.stores.finishes || []).map((x) => pill(f.finish === x.id, `${x.name} (${inCat.filter(FINISHES[x.id] || (() => false)).length})`, set('finish', x.id))).join('')}</div></div>` : ''}
             <div class="filter-group"><div class="filter-group-title">Price</div><div class="filter-pills-row">
               ${pill(!f.price, 'All prices', set('price', ''))}${PRICES.map((b) => pill(f.price === b[0], b[1], set('price', b[0]))).join('')}</div></div>
-            ${Object.keys(tagCounts).length ? `<div class="filter-group"><div class="filter-group-title">Collection</div><div class="filter-pills-row">
-              ${pill(!f.tag, 'All collections', set('tag', ''))}${Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).map(([t]) => pill(f.tag === t, tagName(t), set('tag', t))).join('')}</div></div>` : ''}
+            ${storeCols.length ? `<div class="filter-group"><div class="filter-group-title">Collection</div><div class="filter-pills-row">
+              ${pill(!f.tag, 'All collections', set('tag', ''))}${storeCols.map((c) => pill(f.tag === c.slug, c.name, tagCounts[c.slug] ? set('tag', c.slug) : `location.href='${base}${c.slug}/'`)).join('')}</div></div>` : ''}
+            ${[...document.querySelectorAll('.mega-panel[data-store-nav] .mega-col:not([data-latest-nav])')].map((c) => `<div class="filter-group"><div class="filter-group-title">${escHtml(c.querySelector('.mega-head').textContent)}</div><div class="filter-pills-row">
+              ${[...c.querySelectorAll('a, .mega-link-soon')].map((a) => a.matches('a') ? ((h) => `<a class="filter-pill ${a.className} ${h === location.pathname + location.search ? 'active' : ''}" href="${escHtml(h)}">${a.innerHTML}</a>`)(a.getAttribute('href').replace(/^\/(silver|gold)-jewellery\//, base).replace('/gold-jewellery/everyday-essentials/', '/gold-jewellery/everyday-gold/')) : `<span class="filter-pill filter-pill-soon">${a.innerHTML}</span>`).join('')}</div></div>`).join('')}
             ${store.finish === 'gold' ? '' : other ? `<p class="store-cross">Looking for solid gold? <a href="/${other.slug}/">Shop ${escHtml(other.name)} →</a></p>` : ''}`;
     const activeCount = [store.finish === 'silver' && f.finish, f.price, f.stone, f.tag].filter(Boolean).length;
     if (!all.length) {
