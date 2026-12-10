@@ -116,7 +116,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261211_auth1';
+    const cacheBust = 'v=20261211_auth2';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -2181,6 +2181,7 @@
             </div>
 
             <div class="hj-gsi-slot" style="display: flex; justify-content: center; min-height: 44px; margin-bottom: 1.25rem;"></div>
+            <p class="hj-gsi-or" style="text-align: center; font-size: 0.75rem; color: var(--color-stone-muted); margin: -0.5rem 0 1.25rem;">Gmail or any Google account</p>
 
             <div class="hj-gsi-or" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
               <span style="flex: 1; height: 1px; background: rgba(197, 107, 130, 0.25);"></span>
