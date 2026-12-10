@@ -270,6 +270,20 @@ const orders = {
     return null;
   },
 
+  // Units already sold per product id (paid orders only), for the stock check at checkout
+  async paidUnits() {
+    if (isPostgresActive && pool) {
+      const res = await query(`SELECT item->>'id' AS id, SUM(COALESCE((item->>'quantity')::int, 1)) AS n
+         FROM orders, jsonb_array_elements(items) AS item WHERE payment_status = 'Paid' GROUP BY 1`);
+      return Object.fromEntries(res.rows.map((r) => [r.id, Number(r.n)]));
+    }
+    const sold = {};
+    for (const o of local.readJSON('orders.json')) {
+      if ((o.paymentStatus || (o.payment && o.payment.status)) !== 'Paid') continue;
+      for (const i of o.items || []) sold[i.id] = (sold[i.id] || 0) + (Number(i.quantity) || 1);
+    }
+    return sold;
+  },
   async findByQuery(searchId) {
     if (!searchId) return null;
     const clean = searchId.trim().toUpperCase();

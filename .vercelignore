@@ -1,4 +1,4 @@
-# Vercel hosts only the API; the website stays on GitHub Pages. Upload nothing else (keeps private/untracked files off Vercel).
+# Upload the storefront and API to Vercel; exclude unrelated and private files.
 /*
 !api
 !server
@@ -10,3 +10,32 @@ data/*
 !data/products.json
 !data/categories.json
 !data/coupons.json
+!data/blog.json
+!data/collections.json
+!data/content.json
+!data/storeConfig.json
+!data/stores.json
+!index.html
+!404.html
+!app.js
+!visual-editor.js
+!hero-cinematic.js
+!motion-engine.js
+!style.css
+!favicon.ico
+!about
+!blog
+!brand-identity
+!care-guide
+!contact
+!faq
+!fonts
+!gold-jewellery
+!gold-plated-jewellery
+!images
+!policies
+!products
+!silver-jewellery
+!size-guide
+!vendor
+!videos

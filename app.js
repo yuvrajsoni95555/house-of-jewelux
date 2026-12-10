@@ -91,7 +91,17 @@
   const SITE_URL = 'https://houseofjewelux.com';
   const DEFAULT_SEO = { title: document.title, desc: (document.querySelector('meta[name="description"]') || {}).content || '' };
   // Where the order/payment API runs: <meta name="hj-api" content="https://…"> in index.html (empty = same site, e.g. local server)
-  const API_BASE = String((document.querySelector('meta[name="hj-api"]') || {}).content || '').replace(/\/+$/, '');
+  const IS_LIVE_SITE = ['houseofjewelux.com', 'www.houseofjewelux.com', 'houseofjewelux.vercel.app'].includes(location.hostname.toLowerCase());
+  const API_BASE = IS_LIVE_SITE ? String((document.querySelector('meta[name="hj-api"]') || {}).content || '').replace(/\/+$/, '') : '';
+  if (!IS_LIVE_SITE && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+    document.addEventListener('DOMContentLoaded', () => {
+      const notice = document.createElement('div');
+      notice.textContent = 'Preview only — orders, payments and account services are disabled.';
+      notice.setAttribute('role', 'status');
+      notice.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:2147483647;background:#481b21;color:white;text-align:center;padding:8px;font:14px sans-serif';
+      document.body.appendChild(notice);
+    });
+  }
   const IS_ADMIN_PREVIEW = window.parent !== window && new URLSearchParams(location.search).has('hjpreview');
   // Phones and tablets draw their scrollbar over the page; a desktop browser takes ~15px for it, which would make the
   // Studio canvas narrower than the real device. So the canvas hides it below laptop width.
@@ -106,7 +116,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261210_cormorant';
+    const cacheBust = 'v=20261210_launchprep';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -324,6 +334,7 @@
     // The Collections menu lists the active store's Latest Collections (its active admin collections)
     const navStore = (state.stores.stores || []).find((s) => s.finish === (activeStore === 'gold' ? 'gold' : 'silver'));
     const navLatest = navStore && { items: latestItems(navStore) };
+    if (navStore) document.querySelectorAll('[data-price-nav]').forEach((el) => { el.innerHTML = pricesFor(navStore).map(([id, label]) => `<a href="/${navStore.slug}/?price=${id}">${label}</a>`).join(''); });
     if (navLatest) document.querySelectorAll('[data-latest-nav]').forEach((el) => { el.querySelectorAll('a').forEach((x) => x.remove()); el.insertAdjacentHTML('beforeend', navLatest.items.map(([t, , , , link]) => `<a href="${escHtml(link)}">${escHtml(t)}</a>`).join('')); });
     // Products menus point at the store you are in, so each store lists only its own pieces
     document.querySelectorAll('[data-store-nav] a[href^="/silver-jewellery/"], [data-store-nav] a[href^="/gold-jewellery/"]').forEach((a) => a.setAttribute('href', a.getAttribute('href').replace(/^\/(silver|gold)-jewellery\//, activeStore === 'gold' ? '/gold-jewellery/' : '/silver-jewellery/').replace(activeStore === 'gold' ? /^\/gold-jewellery\/everyday-essentials\// : /^\/silver-jewellery\/everyday-gold\//, activeStore === 'gold' ? '/gold-jewellery/everyday-gold/' : '/silver-jewellery/everyday-essentials/'))); // gold has no everyday-essentials page
@@ -945,7 +956,12 @@
       .map(({ b }) => (phone && b.mobileImage ? Object.assign({}, b, { image: b.mobileImage }) : b));
   }
   const STONES = [['moissanite', 'Moissanite', /moissanite/i], ['diamond', 'Diamond', /diamond/i], ['pearl', 'Pearl', /pearl/i], ['colour', 'Emerald, sapphire & ruby', /emerald|sapphire|ruby/i]];
-  const PRICES = [['under-15000', 'Under ₹15,000', 0, 15000], ['15000-25000', '₹15,000 – ₹25,000', 15000, 25000], ['25000-50000', '₹25,000 – ₹50,000', 25000, 50000], ['over-50000', '₹50,000+', 50000, Infinity]];
+  // Price bands follow each store's range: silver starts at ₹3,000, gold at ₹10,000 (owner, Dec 2026)
+  const PRICE_BANDS = {
+    silver: [['under-5000', 'Under ₹5,000', 0, 5000], ['5000-10000', '₹5,000 – ₹10,000', 5000, 10000], ['10000-25000', '₹10,000 – ₹25,000', 10000, 25000], ['25000-50000', '₹25,000 – ₹50,000', 25000, 50000], ['over-50000', '₹50,000+', 50000, Infinity]],
+    gold: [['under-25000', 'Under ₹25,000', 0, 25000], ['25000-50000', '₹25,000 – ₹50,000', 25000, 50000], ['50000-100000', '₹50,000 – ₹1,00,000', 50000, 100000], ['over-100000', '₹1,00,000+', 100000, Infinity]]
+  };
+  const pricesFor = (store) => PRICE_BANDS[store && store.finish] || PRICE_BANDS.silver;
 
   function renderStorePage(container, store, catId) {
     if (store.finish === 'gold' && !catId && !['price', 'stone', 'tag'].some((k) => state.storeFilters[k])) { renderStoreHome(container, store); return; } // a filter link (Shop by Colour) lists the pieces instead
@@ -955,7 +971,7 @@
     const cat = state.stores.categories.find((c) => c.id === catId) || (catId ? storeCollection(store, catId) : null);
     const col = cat && cat.collection;
     const inCat = cat ? all.filter((p) => inCategory(cat, p)) : all;
-    const band = PRICES.find((b) => b[0] === f.price);
+    const band = pricesFor(store).find((b) => b[0] === f.price);
     const stone = STONES.find((s) => s[0] === f.stone);
     const finish = store.finish === 'silver' && FINISHES[f.finish];
     let items = inCat.filter((p) => (!finish || finish(p)) && (!band || (p.price >= band[2] && p.price < band[3])) && (!stone || stone[2].test(p.stone || '')) && (!f.tag || (p.collections || []).includes(f.tag)));
@@ -1023,7 +1039,7 @@
             <div class="filter-group"><div class="filter-group-title">Finish</div><div class="filter-pills-row">
               ${pill(!f.finish, 'All finishes', set('finish', ''))}${(state.stores.finishes || []).map((x) => pill(f.finish === x.id, `${x.name} (${inCat.filter(FINISHES[x.id] || (() => false)).length})`, set('finish', x.id))).join('')}</div></div>` : ''}
             <div class="filter-group"><div class="filter-group-title">Price</div><div class="filter-pills-row">
-              ${pill(!f.price, 'All prices', set('price', ''))}${PRICES.map((b) => pill(f.price === b[0], b[1], set('price', b[0]))).join('')}</div></div>
+              ${pill(!f.price, 'All prices', set('price', ''))}${pricesFor(store).map((b) => pill(f.price === b[0], b[1], set('price', b[0]))).join('')}</div></div>
             ${storeCols.length ? `<div class="filter-group"><div class="filter-group-title">Collection</div><div class="filter-pills-row">
               ${pill(!f.tag, 'All collections', set('tag', ''))}${storeCols.map((c) => pill(f.tag === c.slug, c.name, tagCounts[c.slug] ? set('tag', c.slug) : `location.href='${base}${c.slug}/'`)).join('')}</div></div>` : ''}
             ${[...document.querySelectorAll('.mega-panel[data-store-nav] .mega-col:not([data-latest-nav])')].map((c) => `<div class="filter-group"><div class="filter-group-title">${escHtml(c.querySelector('.mega-head').textContent)}</div><div class="filter-pills-row">
@@ -1119,7 +1135,7 @@
     // Owner's choice: a store with a "Shop by occasion" section shows it in place of the Bestsellers rail
     const best = all.filter((p) => p.badge === 'Bestseller').concat(all.filter((p) => p.badge && p.badge !== 'Bestseller')).slice(0, 10);
     const fresh = all.filter((p) => p.isNew).slice(0, 10);
-    const bands = PRICES.map((b) => ({ b, n: all.filter((p) => p.price >= b[2] && p.price < b[3]).length })).filter((x) => x.n);
+    const bands = pricesFor(store).map((b) => ({ b, n: all.filter((p) => p.price >= b[2] && p.price < b[3]).length })).filter((x) => x.n);
     const rhodium = all.filter(FINISHES.rhodium);
     const plated = all.filter(FINISHES['gold-plated']);
     const COLLECTIONS = ['bridal-jewellery', 'nature-inspired', 'everyday-luxury', 'modern-art'];
@@ -1529,9 +1545,9 @@
               <div class="filter-group-title">Price Filter</div>
               <div class="filter-pills-row">
                 <button class="filter-pill ${state.activeFilters.minPrice === 0 && state.activeFilters.maxPrice === 200000 ? 'active' : ''}" onclick="window.HJ.setPriceRange(0, 200000)">All Prices</button>
-                <button class="filter-pill ${state.activeFilters.maxPrice === 15000 ? 'active' : ''}" onclick="window.HJ.setPriceRange(0, 15000)">Under ₹15,000</button>
-                <button class="filter-pill ${state.activeFilters.minPrice === 15000 && state.activeFilters.maxPrice === 25000 ? 'active' : ''}" onclick="window.HJ.setPriceRange(15000, 25000)">₹15,000 – ₹25,000</button>
-                <button class="filter-pill ${state.activeFilters.minPrice === 25000 ? 'active' : ''}" onclick="window.HJ.setPriceRange(25000, 200000)">₹25,000+</button>
+                <button class="filter-pill ${state.activeFilters.maxPrice === 10000 ? 'active' : ''}" onclick="window.HJ.setPriceRange(0, 10000)">Under ₹10,000</button>
+                <button class="filter-pill ${state.activeFilters.minPrice === 10000 && state.activeFilters.maxPrice === 50000 ? 'active' : ''}" onclick="window.HJ.setPriceRange(10000, 50000)">₹10,000 – ₹50,000</button>
+                <button class="filter-pill ${state.activeFilters.minPrice === 50000 ? 'active' : ''}" onclick="window.HJ.setPriceRange(50000, 200000)">₹50,000+</button>
               </div>
             </div>
           </aside>
@@ -1889,6 +1905,7 @@
           <div class="pdp-more-main" data-hj-id="pdp-more-main">
             <h2 class="pdp-more-h">Craftsmanship</h2>
             <p class="pdp-more-p" data-hj-id="pdp-craft-text">Designed and finished by hand at the House of Jewelux Creative Atelier in Jaipur, Rajasthan.</p>
+            <p class="pdp-more-p"><strong>Country of origin:</strong> India. <strong>Sold by:</strong> House of Jewelux, 305 Mangla Marg, Brahmpuri, Jaipur, Rajasthan 302002.</p>
           </div>
           <div class="pdp-more-side">
             <h2 class="pdp-more-h">Good to know</h2>
@@ -1935,7 +1952,7 @@
 
     const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
     const discount = state.discountAmount || 0;
-    const shipping = subtotal >= 2500 ? 0 : 250;
+    const shipping = 0; // every order ships free (owner, Dec 2026)
     const grandTotal = Math.max(0, subtotal - discount + shipping);
 
     container.innerHTML = `
@@ -2159,7 +2176,7 @@
             <div class="pepite-story-card" style="padding: 1.5rem;">
               <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-muted-gold); font-weight: 700;">Atelier Status</div>
               <div style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin: 0.25rem 0 0.5rem;">Sovereign Member</div>
-              <p style="font-size: 0.82rem; color: var(--color-stone-muted); margin: 0;">Free insured delivery on orders above ₹2,500. 10% off your first order with code FIRSTLUX.</p>
+              <p style="font-size: 0.82rem; color: var(--color-stone-muted); margin: 0;">Free insured delivery on every order. 10% off your first order with code FIRSTLUX.</p>
             </div>
             <div class="pepite-story-card" style="padding: 1.5rem;">
               <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-muted-gold); font-weight: 700;">Acquisitions</div>
@@ -2400,7 +2417,7 @@
             </p>
             <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">
               <li><strong>Transit Timeline:</strong> 2 to 4 business days across all metro locations (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Chennai, Kolkata, Pune). 3 to 5 business days for regional and non-metro pin codes.</li>
-              <li><strong>Complimentary Shipping:</strong> Enjoy complimentary insured delivery on all acquisitions valued at ₹2,500 and above. A flat fee of ₹250 applies to orders below ₹2,500.</li>
+              <li><strong>Complimentary Shipping:</strong> Every order ships free with full insurance across India.</li>
               <li><strong>Mandatory OTP Verification:</strong> To ensure complete asset safety, high-jewellery parcels require a verified OTP or signature upon delivery. Couriers will never leave parcels unattended.</li>
             </ul>
           </div>
@@ -2713,13 +2730,8 @@
     }
 
     const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    const progressPercent = Math.min(100, Math.round((subtotal / 2500) * 100));
 
     drawerBody.innerHTML = `
-      <div class="free-shipping-progress-box">
-        ${subtotal >= 2500 ? 'You have unlocked <strong>free insured delivery</strong>.' : `Add <strong>${formatPrice(2500 - subtotal)}</strong> more for free insured delivery`}
-        <div class="progress-bar-bg" role="progressbar" aria-label="Progress to free delivery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progressPercent}"><div class="progress-bar-fill" style="width: ${progressPercent}%;"></div></div>
-      </div>
       ${state.cart.map((item, i) => `
         <div class="cart-item-row" style="--i:${i}">
           <img class="cart-item-img" src="${escHtml(item.image)}" alt="${escHtml(item.name)}" />
@@ -2742,8 +2754,8 @@
 
     drawerFooter.innerHTML = `
       <div class="cart-summary-line"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
-      <div class="cart-summary-line"><span>Delivery</span><span>${subtotal >= 2500 ? 'Free' : formatPrice(250)}</span></div>
-      <div class="cart-summary-total"><span>Total</span><span>${formatPrice(subtotal + (subtotal >= 2500 ? 0 : 250))}</span></div>
+      <div class="cart-summary-line"><span>Delivery</span><span>Free</span></div>
+      <div class="cart-summary-total"><span>Total</span><span>${formatPrice(subtotal)}</span></div>
       <button type="button" class="lx-btn lx-cart-cta" onclick="window.HJ.closeCart(); window.HJ.navigate('checkout');">Proceed to checkout</button>
       <a class="lx-cart-view" href="#cart" onclick="window.HJ.closeCart()">View bag</a>
     `;
@@ -2810,6 +2822,9 @@
                   </div>
                 </div>
 
+                <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(47,36,26,0.08); font-size: 0.85rem; color: var(--color-stone-muted); line-height: 1.7;">
+                  <strong style="color: var(--color-deep-heritage-brown);">Grievance Officer</strong> (Consumer Protection (E-Commerce) Rules, 2020): Yuvraj Soni, House of Jewelux, 305 Mangla Marg, Brahmpuri, Jaipur, Rajasthan 302002. Email <a href="mailto:houseofjewelux@gmail.com">houseofjewelux@gmail.com</a>, phone <a href="tel:+916377061020">+91 63770 61020</a>. We acknowledge complaints within 48 hours and resolve them within one month.
+                </div>
                 <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(47,36,26,0.08); display: flex; gap: 0.85rem; flex-wrap: wrap;">
                   <a href="https://wa.me/916377061020" target="_blank" class="btn-gold" style="flex: 1; min-width: 170px; padding: 0.75rem 1.25rem; font-size: 0.75rem;">WhatsApp Concierge ↗</a>
                   <a href="javascript:void(0)" onclick="window.HJ.openAppointmentModal()" class="btn-primary" style="flex: 1; min-width: 170px; padding: 0.75rem 1.25rem; font-size: 0.75rem;">Book Appointment</a>
@@ -3042,21 +3057,16 @@
     }
 
     const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    const shipping = subtotal >= 2500 ? 0 : 250;
+    const shipping = 0; // every order ships free (owner, Dec 2026)
     const grandTotal = subtotal + shipping;
 
     const items = state.cart.reduce((n, i) => n + i.quantity, 0);
-    const progress = Math.min(100, Math.round((subtotal / 2500) * 100));
     container.innerHTML = `
       <section class="lx-cart-page">
         <div class="container">
           <h1 class="lx-cart-h1">Shopping bag <span>(${items} ${items === 1 ? 'item' : 'items'})</span></h1>
           <div class="lx-cart-grid">
             <div class="lx-cart-items">
-              <div class="free-shipping-progress-box">
-                ${subtotal >= 2500 ? 'You have unlocked <strong>free insured delivery</strong>.' : `Add <strong>${formatPrice(2500 - subtotal)}</strong> more for free insured delivery`}
-                <div class="progress-bar-bg" role="progressbar" aria-label="Progress to free delivery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><div class="progress-bar-fill" style="width: ${progress}%;"></div></div>
-              </div>
               ${state.cart.map((item, i) => `
                 <div class="lx-cart-row" style="--i:${i}">
                   <a href="/products/${item.handle || item.id}/" class="lx-cart-img"><img src="${escHtml(item.image)}" alt="${escHtml(item.name)}" loading="lazy"></a>

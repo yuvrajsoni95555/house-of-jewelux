@@ -4,7 +4,7 @@
  */
 
 const db = require('../db');
-const { priceCart, newOrderId } = require('../services/pricing');
+const { priceCart, newOrderId, soldOutItem } = require('../services/pricing');
 
 const validateCart = (req, res, next) => {
   try {
@@ -42,6 +42,9 @@ const createOrder = async (req, res, next) => {
     if (orderItems.length === 0) {
       return res.status(400).json({ success: false, error: 'No valid products in cart' });
     }
+
+    const soldOut = await soldOutItem(orderItems);
+    if (soldOut) return res.status(409).json({ success: false, error: `Sorry, ${soldOut} has just sold out. Please remove it from your bag.` });
 
     const newOrder = {
       orderId: newOrderId(),
