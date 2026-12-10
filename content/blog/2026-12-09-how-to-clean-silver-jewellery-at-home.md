@@ -172,4 +172,4 @@ To make plating last longer, keep these pieces away from water, perfume and sani
 
 ## Shine that lasts
 
-925 sterling silver, made to be worn every day. [Explore our 925 silver collection](/silver-jewellery/), and read our full [sterling silver care guide](/blog/sterling-silver-care-at-home/) for daily care and storage.
+925 sterling silver, made to be worn every day. [Explore our 925 silver collection](/silver-jewellery/).
