@@ -26,4 +26,10 @@ Claude Code and Codex both work on this repository. These rules keep them apart.
 ## Hosting
 - Production is GitHub Pages at houseofjewelux.com.
 - `.github/workflows/pages.yml` deploys only on a push to `main` and on its daily schedule, so pushing `claude.dev` never touches the live site.
-- GitHub Pages has no branch previews. Any preview for `claude.dev` (for example on Vercel) is an external hosting change, so ask the owner first.
+- Claude preview: https://houseofjewelux-git-claudedev-houseofjewelux.vercel.app/ . Verify it is functional and isolated before sharing it as ready.
+
+## Approval and preview safety
+- Before modifying website code, explain the implementation plan and obtain the owner's explicit approval.
+- Never use production database or payment credentials in a preview. Verify preview API requests use the preview backend, not the production endpoint, before testing writes or payments.
+- Share the preview URL, changes and test results with the owner. Wait for separate explicit final approval after preview review before any production merge or deployment; implementation approval is not final approval.
+- Keep Codex's work isolated. Synchronize approved `main` changes without force pushes or overwriting unmerged work.
