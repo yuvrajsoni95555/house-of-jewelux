@@ -1,7 +1,3 @@
-/* Brand font; it has no rupee sign, so the browser takes the rupee from the next font in the stack */
-@font-face { font-family: 'Montega'; src: url('/fonts/Montega-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
-html { font-kerning: none; } /* Montega kerns space+capital by -360 on a 260 space, gluing words; kerning off fixes it */
-
 /* ===================================================================
    HOUSE OF JEWELUX — MASTER LUXURY STYLESHEET (V2 1:1 RECREATION)
    Where Elegance Becomes Eternal
@@ -138,9 +134,9 @@ html { font-kerning: none; } /* Montega kerns space+capital by -360 on a 260 spa
   --shadow-drawer: -6px 0 28px rgba(0, 0, 0, 0.12);
 
   /* Typography */
-  --font-serif: 'Montega', 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif; /* high-contrast Didone, from the brand reference */
-  --font-display: 'Montega', 'Bodoni Moda', 'Didot', Georgia, serif;
-  --font-sans: 'Montega', 'Jost', 'Futura', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* thin geometric sans, from the brand reference */
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, serif; /* refined high-contrast serif for headings */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* thin geometric sans, from the brand reference */
 }
 
 /* Base Reset */

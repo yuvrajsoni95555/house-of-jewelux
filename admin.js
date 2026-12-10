@@ -2186,7 +2186,7 @@
           <div class="full"><label class="check"><input type="checkbox" data-e="newTab" ${o.newTab ? 'checked' : ''}> Open in a new tab</label></div>` : ''}
         ${/^h[1-6]$/.test(it.tag) && !D ? `<div><label for="e-tag">Heading level (SEO)</label>${sel('e-tag', 'data-e="tag"', [1, 2, 3, 4, 5, 6].map((n) => ['h' + n, 'H' + n]), o.tag || it.tag)}</div>` : ''}`)) +
       group('Typography', `
-        <div><label for="e-font">Font</label>${sel('e-font', 'data-e="font"', [['', 'Default'], ['bodoni', 'Bodoni Moda'], ['serif', 'Site serif'], ['jost', 'Jost'], ['sans', 'Site sans-serif']], o.font || '')}</div>
+        <div><label for="e-font">Font</label>${sel('e-font', 'data-e="font"', [['', 'Default'], ['bodoni', 'Cormorant Garamond'], ['serif', 'Site serif'], ['jost', 'Montserrat'], ['sans', 'Site sans-serif']], o.font || '')}</div>
         ${numField('e-size', 'Size (px)', 'data-e="size"', o.size, 'Default', 8, 160)}
         <div><label for="e-weight">Weight</label>${sel('e-weight', 'data-e="weight"', [['', 'Default'], ['300', 'Light'], ['400', 'Regular'], ['500', 'Medium'], ['600', 'Semibold'], ['700', 'Bold']], o.weight || '')}</div>
         ${numField('e-lh', 'Line height', 'data-e="lineHeight"', o.lineHeight, 'Default', 0.8, 4, 0.05)}

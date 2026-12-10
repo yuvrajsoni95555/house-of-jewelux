@@ -106,7 +106,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261210_font2';
+    const cacheBust = 'v=20261210_cormorant';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -4519,7 +4519,7 @@
 
   // Fonts the site already loads (index.html + style.css), so choosing one costs no extra download
   const FONTS = { serif: 'var(--font-serif, Georgia, serif)', sans: 'var(--font-sans, system-ui, sans-serif)', display: "var(--font-display, Georgia, serif)",
-    bodoni: "'Bodoni Moda', Georgia, serif", jost: "'Jost', system-ui, sans-serif" };
+    bodoni: 'var(--font-serif, Georgia, serif)', jost: 'var(--font-sans, system-ui, sans-serif)' /* old saved keys follow the brand fonts */ };
   const TEXT_SHADOWS = { none: 'none', soft: '0 2px 8px rgba(0,0,0,.25)', strong: '0 3px 14px rgba(0,0,0,.55)', glow: '0 0 14px rgba(232,211,184,.8)' };
   const ANIMS = { fade: 'hj-a-fade', up: 'hj-a-up', down: 'hj-a-down', left: 'hj-a-left', right: 'hj-a-right', zoom: 'hj-a-zoom', rotate: 'hj-a-rotate',
     pop: 'hj-a-pop', flip: 'hj-a-flip', blur: 'hj-a-blur', bounce: 'hj-a-bounce', drop: 'hj-a-drop', wipe: 'hj-a-wipe' };
