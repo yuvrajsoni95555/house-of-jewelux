@@ -116,7 +116,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261210_launchprep';
+    const cacheBust = 'v=20261210_layoutfix4';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -2053,13 +2053,12 @@
               <button type="submit" class="btn-gold" style="width: 100%; padding: 1.1rem; font-size: 0.95rem;">
                 Authorize & Place Order (${formatPrice(grandTotal)})
               </button>
-            </div>
           </form>
 
           <!-- RIGHT: ORDER SUMMARY -->
           <div>
             <div class="checkout-form-box" style="position: sticky; top: calc(var(--header-height-desktop) + 30px);">
-              <h3 class="checkout-step-title">Order Summary (${state.cart.length} Pieces)</h3>
+              <h3 class="checkout-step-title">Order Summary (${state.cart.reduce((n, i) => n + i.quantity, 0)} ${state.cart.reduce((n, i) => n + i.quantity, 0) === 1 ? 'piece' : 'pieces'})</h3>
               <div style="max-height: 280px; overflow-y: auto; margin-bottom: 1rem;">
                 ${state.cart.map(item => `
                   <div class="cart-item-row" style="padding: 0.75rem 0;">
@@ -2172,7 +2171,7 @@
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
             <div class="pepite-story-card" style="padding: 1.5rem;">
               <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-muted-gold); font-weight: 700;">Atelier Status</div>
               <div style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin: 0.25rem 0 0.5rem;">Sovereign Member</div>
@@ -2210,7 +2209,7 @@
           </div>
 
           <!-- Account menu (GIVA-style): profile, addresses, wishlist -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
             <div style="background: var(--color-warm-ivory); border: 1px solid rgba(197, 107, 130, 0.25); border-radius: 12px; padding: 2rem;">
               <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 1rem;">Personal Information</h3>
               <p style="font-size: 0.88rem; margin: 0 0 0.35rem;"><strong>Name:</strong> ${esc(state.customer.name)}</p>
@@ -2276,7 +2275,7 @@
       <!-- B. ASYMMETRIC EDITORIAL STORY (PÉPITE ARCHITECTURE) -->
       <section style="padding: 4rem 0 5rem; background: var(--color-warm-ivory);">
         <div class="container">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 4rem; align-items: center;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 4rem; align-items: center;">
             <!-- Left: Editorial Photo in Pebble Frame -->
             <div class="about-image-reveal" style="position: relative; border-radius: var(--radius-pepite-card-lg); overflow: hidden; box-shadow: var(--shadow-pepite-hover); border: 1px solid rgba(47,36,26,0.08);">
               <img src="images/authentic_atelier_craft.jpg" alt="Jeweller at the bench in the House of Jewelux Jaipur studio, finishing a 925 silver piece" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;" />
@@ -2315,7 +2314,7 @@
             <div class="section-divider"><span class="section-divider-gem"></span></div>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 2rem;">
             <!-- Silver -->
             <div class="pepite-story-card about-story-reveal" style="border: 1px solid rgba(184,151,88,0.15);">
               <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(184,151,88,0.08); border: 1px solid var(--color-muted-gold-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--color-muted-gold); font-size: 1.5rem;">Ag</div>
@@ -2352,7 +2351,7 @@
             <div class="section-divider"><span class="section-divider-gem"></span></div>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.75rem;">
             <div class="pepite-story-card about-story-reveal">
               <div class="pepite-number-badge">01</div>
               <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Made by Hand, Finished with Care</h3>
@@ -2779,7 +2778,7 @@
       <!-- B. CONTACT CARDS & PRIVATE ENQUIRY FORM -->
       <section style="padding: 3rem 0 6rem; background: var(--color-warm-ivory);">
         <div class="container">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 3.5rem; align-items: start;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 3.5rem; align-items: start;">
             
             <!-- Left: Contact Details & Atelier Hours -->
             <div class="about-story-reveal" style="display: flex; flex-direction: column; gap: 1.5rem;">
@@ -3218,7 +3217,7 @@
       <!-- C. THE 10 DOCUMENTARY STAGES (PÉPITE PEBBLE GRID) -->
       <section id="craftsmanship-section" style="padding: 4rem 0 6rem; background: var(--color-soft-offwhite); border-top: 1px solid rgba(47,36,26,0.06); border-bottom: 1px solid rgba(47,36,26,0.06);">
         <div class="container">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.75rem;">
             <div class="craft-step-card about-story-reveal">
               <div class="pepite-number-badge">01</div>
               <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--color-deep-heritage-brown);">Inspiration & Research</h4>

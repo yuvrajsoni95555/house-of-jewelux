@@ -1,6 +1,6 @@
 # Claude Code workflow for this repository
 
-Claude Code and Codex both work on this repository. These rules keep them apart.
+Claude Code is the only AI developer on this repository.
 
 ## Where to work
 - Work only in `C:\houseofjewelux-claude`. That folder is a separate git worktree on branch `claude.dev`.
@@ -10,7 +10,6 @@ Claude Code and Codex both work on this repository. These rules keep them apart.
 ## Branch rules
 - Commit and push only to `claude.dev`.
 - Never commit to `main`, push to `main`, or merge into `main`. That includes `git push origin HEAD:main`.
-- Never change the `codex.dev` branch: do not check it out, commit to it, push to it, rebase it or delete it.
 - Do not create another GitHub repository.
 
 ## Every task
@@ -32,4 +31,4 @@ Claude Code and Codex both work on this repository. These rules keep them apart.
 - Before modifying website code, explain the implementation plan and obtain the owner's explicit approval.
 - Never use production database or payment credentials in a preview. Verify preview API requests use the preview backend, not the production endpoint, before testing writes or payments.
 - Share the preview URL, changes and test results with the owner. Wait for separate explicit final approval after preview review before any production merge or deployment; implementation approval is not final approval.
-- Keep Codex's work isolated. Synchronize approved `main` changes without force pushes or overwriting unmerged work.
+- Synchronize approved `main` changes without force pushes or overwriting unmerged work.

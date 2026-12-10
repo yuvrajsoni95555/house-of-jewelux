@@ -22,7 +22,7 @@ for (const [hostname, isLive, apiBase] of [
 }
 const ignore = fs.readFileSync(path.join(root, '.vercelignore'), 'utf8');
 assert.match(ignore, /^!visual-editor\.js\r?$/m);
-assert.doesNotMatch(ignore, /^!gold-plated-jewellery\/?\r?$/m);
+assert.match(ignore, /^!gold-plated-jewellery\r?$/m); // old address, redirects to Silver > Gold-plated
 for (const env of ['preview', 'development', '']) {
   const source = fs.readFileSync(path.join(root, 'api/index.js'), 'utf8');
   const sandbox = { process: { env: { VERCEL: '1', VERCEL_ENV: env } }, module: { exports: {} }, require() { throw new Error('Preview loaded production application'); } };

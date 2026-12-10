@@ -2094,10 +2094,13 @@ img {
   grid-template-columns: 1.2fr 0.8fr;
   gap: 3.5rem;
 }
+/* minmax(0,…) + wrapping button: the long "Place order (₹…)" label used to push the form past a phone screen */
+.checkout-grid > * { min-width: 0; }
+.checkout-grid .btn-gold { white-space: normal; }
 
 @media (max-width: 991px) {
   .checkout-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 }
@@ -2718,7 +2721,7 @@ img {
 
 .testimonial-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 2rem;
   margin-top: 3rem;
 }
@@ -7154,8 +7157,8 @@ body .store-silver .lx-tile:has(.lx-price-kicker) .lx-price-kicker { color: #D98
 .lx-rail-btn { position: absolute; top: 38%; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--sv-mist); background: #fff; color: var(--sv-wine);
   font-size: 1.5rem; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, .08); transition: transform .3s ease; }
 .lx-rail-btn:hover { transform: scale(1.06); }
-.lx-rail-btn.prev { left: -18px; }
-.lx-rail-btn.next { right: -18px; }
+.lx-rail-btn.prev { left: 4px; }
+.lx-rail-btn.next { right: 4px; }
 
 /* Price tiles, finish and collection features */
 .lx-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
@@ -7929,3 +7932,6 @@ body[data-store="gold"] .announcement-item.ann-silver, body:not([data-store="gol
 .filter-pill-soon { opacity: .6; cursor: default; pointer-events: none; }
 .filter-pill .mega-soon { font-size: .6rem; }
 [data-price-nav] { display: contents; } /* menu price links are rebuilt per store; keep them direct column items */
+/* inputs in flex rows keep their intrinsic ~20ch width unless allowed to shrink; that pushed Apply/Check off small phones */
+.coupon-input-row > input, .delivery-input-group > input { min-width: 0; flex: 1 1 auto; }
+.coupon-input-row > button, .delivery-input-group > button { flex: 0 0 auto; }
