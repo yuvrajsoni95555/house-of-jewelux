@@ -108,8 +108,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/brand-identity/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/brand-identity/apple-touch-icon.png">
   <base href="/">
-  <script>/* start the store data downloads now, not after app.js arrives; app.js picks these up */window.__hjPre={};["products","categories","stores"].forEach(function(f){var p=window.__hjPre[f]=fetch("/data/"+f+".json?v=20261210_motion4",{cache:"no-cache"});p.catch(function(){})});(window.__hjPre.content=fetch("/data/content.json",{cache:"no-cache"})).catch(function(){});</script>
-  <link rel="stylesheet" href="/style.css?v=20261210_motion4">
+  <script>/* start the store data downloads now, not after app.js arrives; app.js picks these up */window.__hjPre={};["products","categories","stores"].forEach(function(f){var p=window.__hjPre[f]=fetch("/data/"+f+".json?v=20261211_auth1",{cache:"no-cache"});p.catch(function(){})});(window.__hjPre.content=fetch("/data/content.json",{cache:"no-cache"})).catch(function(){});</script>
+  <link rel="stylesheet" href="/style.css?v=20261211_auth1">
   <style id="bulletproof-luxury-footer-styles">
     /* High-Priority Ultra-Luxurious Footer Styles - Mapped to Brand Swatches */
     #app-view {
@@ -885,8 +885,8 @@
 
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/motion-engine.js?v=20261210_motion4" defer></script>
-  <script src="/app.js?v=20261210_motion4" defer></script>
+  <script src="/motion-engine.js?v=20261211_auth1" defer></script>
+  <script src="/app.js?v=20261211_auth1" defer></script>
   <script src="/visual-editor.js?v=20261123_hero_mobile_v34" defer></script>
 
   <!-- ==================== APPOINTMENT BOOKING MODAL (JAIPUR JEWELS) ==================== -->
@@ -975,47 +975,12 @@
       <div style="margin-bottom: 1.5rem;">
         <span style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.26em; color: var(--color-muted-gold); font-weight: 700; display: block; margin-bottom: 0.35rem;">Maison House of Jewelux</span>
         <h3 style="font-family: var(--font-serif); font-size: 1.85rem; color: var(--color-deep-heritage-brown); margin: 0 0 0.5rem; line-height: 1.2;">Sign In / लॉगिन</h3>
-        <p style="font-size: 0.82rem; color: var(--color-stone-muted); margin: 0; line-height: 1.5;">Sign in with Google or your Mobile Number to access your orders and account suite.</p>
+        <p style="font-size: 0.82rem; color: var(--color-stone-muted); margin: 0; line-height: 1.5;">Sign in with Google or your email to see your orders and account.</p>
       </div>
 
-      <!-- Quick Social / Google Login -->
-      <button type="button" onclick="window.HJ.patronGoogleLogin()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 0.85rem 1.25rem; border-radius: 9999px; border: 1px solid rgba(197, 107, 130, 0.35); background: #FFF3F5; color: #2B2520; font-size: 0.82rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: all 0.2s ease; margin-bottom: 1.25rem;">
-        <svg width="18" height="18" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.03h3.88c2.28-2.1 3.66-5.2 3.66-9.12z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.03c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.13C3.26 21.36 7.33 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.28 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.13z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.13c.95-2.83 3.6-4.96 6.72-4.96z"/>
-        </svg>
-        <span>Continue with Google / Gmail</span>
-      </button>
+      <div class="hj-gsi-slot" style="display: flex; justify-content: center; min-height: 44px; margin-bottom: 1rem;"></div>
 
-      <!-- Divider -->
-      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-        <span style="flex: 1; height: 1px; background: rgba(197, 107, 130, 0.25);"></span>
-        <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-stone-muted);">or with Mobile</span>
-        <span style="flex: 1; height: 1px; background: rgba(197, 107, 130, 0.25);"></span>
-      </div>
-
-      <!-- Mobile OTP Form -->
-      <form id="patron-phone-login-form" onsubmit="window.HJ.submitPatronPhoneLogin(event)">
-        <div style="margin-bottom: 1rem; text-align: left;">
-          <label style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; color: var(--color-espresso); display: block; margin-bottom: 0.4rem;">Mobile Number *</label>
-          <div style="display: flex; gap: 0.5rem;">
-            <span style="padding: 0.8rem 0.9rem; background: rgba(197, 107, 130, 0.12); border: 1px solid rgba(197, 107, 130, 0.3); border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: var(--color-espresso); display: flex; align-items: center;">+91</span>
-            <input type="tel" id="patron-mobile-input" class="form-input" required placeholder="98765 43210" pattern="[0-9]{10}" maxlength="10" style="flex: 1; margin-bottom: 0;" />
-          </div>
-        </div>
-
-        <div id="patron-otp-container" style="display: none; margin-bottom: 1rem; text-align: left;">
-          <label style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; color: var(--color-espresso); display: block; margin-bottom: 0.4rem;">Enter 4-Digit Verification Code</label>
-          <input type="text" id="patron-otp-input" class="form-input" placeholder="1234" maxlength="4" style="letter-spacing: 0.5em; text-align: center; font-size: 1.2rem; font-weight: 700; margin-bottom: 0;" />
-          <span style="font-size: 0.72rem; color: var(--color-muted-gold); display: block; margin-top: 0.35rem;">✓ Code simulated: enter <strong>1234</strong> or press Verify</span>
-        </div>
-
-        <button type="submit" id="patron-login-btn" class="btn-primary" style="width: 100%; padding: 0.85rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;">
-          <span id="patron-login-btn-text">Get Instant Access</span>
-        </button>
-      </form>
+      <a href="#account" onclick="window.HJ.closePatronLoginPopup()" class="btn-primary" style="display: block; width: 100%; padding: 0.85rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; text-decoration: none; box-sizing: border-box; white-space: normal;">Sign in with email</a>
 
       <div style="margin-top: 1.25rem;">
         <button type="button" onclick="window.HJ.closePatronLoginPopup()" style="background: none; border: none; font-size: 0.75rem; color: var(--color-stone-muted); text-decoration: underline; cursor: pointer;">Continue browsing as Guest</button>

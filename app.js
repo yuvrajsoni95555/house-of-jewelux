@@ -116,7 +116,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261210_motion4';
+    const cacheBust = 'v=20261211_auth1';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -2102,6 +2102,73 @@
   }
 
   // ==================== VIEW 5: ACCOUNT ====================
+  // Sign-in forms: 'login', 'register', or 'password' (a new Google sign-up choosing its password)
+  let authMode = 'login';
+  let googleSetup = null;
+  function authBoxHtml() {
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const field = (label, name, type, extra) => `
+              <div class="form-field" style="margin-bottom: 1rem;">
+                <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">${label}</label>
+                <input type="${type}" name="${name}" class="form-input" ${extra || 'required'} />
+              </div>`;
+    const msg = '<p id="hj-auth-msg" role="alert" style="font-size: 0.8rem; color: #b3261e; margin: 0 0 1rem; min-height: 1em;"></p>';
+    const link = (mode, text) => `<p style="text-align: center; font-size: 0.82rem; margin: 1rem 0 0;"><a href="#account" onclick="event.preventDefault(); window.HJ.setAuthMode('${mode}')" style="color: var(--color-deep-heritage-brown); text-decoration: underline;">${text}</a></p>`;
+    if (authMode === 'password' && googleSetup) {
+      return `
+            <form onsubmit="window.HJ.handleGooglePassword(event)">
+              <p style="font-size: 0.85rem; color: var(--color-espresso); margin: 0 0 1rem;">Welcome, ${esc(googleSetup.name)}. Choose a password for <strong>${esc(googleSetup.email)}</strong> to finish creating your account.</p>
+              ${field('New Password * (at least 8 characters)', 'password', 'password', 'required minlength="8" autocomplete="new-password"')}
+              ${field('Confirm Password *', 'confirm', 'password', 'required minlength="8" autocomplete="new-password"')}
+              ${msg}
+              <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Create My Account</button>
+            </form>${link('login', 'Cancel')}`;
+    }
+    if (authMode === 'register') {
+      return `
+            <form onsubmit="window.HJ.handleRegister(event)">
+              ${field('Full Name *', 'name', 'text', 'required autocomplete="name"')}
+              ${field('Email Address *', 'email', 'email', 'required autocomplete="email"')}
+              ${field('Mobile (optional)', 'phone', 'tel', 'autocomplete="tel"')}
+              ${field('Password * (at least 8 characters)', 'password', 'password', 'required minlength="8" autocomplete="new-password"')}
+              ${msg}
+              <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Create Account</button>
+            </form>${link('login', 'Already have an account? Sign in')}`;
+    }
+    return `
+            <form onsubmit="window.HJ.handleLogin(event)">
+              ${field('Email Address *', 'email', 'email', 'required autocomplete="email"')}
+              ${field('Password *', 'password', 'password', 'required autocomplete="current-password"')}
+              ${msg}
+              <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Sign In</button>
+            </form>${link('register', 'New here? Create an account')}`;
+  }
+
+  // Real Google sign-in (Google Identity Services); hidden when the server has no Google client ID
+  let googleReady = null;
+  function mountGoogleButtons() {
+    const slots = () => Array.from(document.querySelectorAll('.hj-gsi-slot'));
+    const hide = () => document.querySelectorAll('.hj-gsi-slot, .hj-gsi-or').forEach(el => { el.style.display = 'none'; });
+    if (!slots().length) return;
+    googleReady = googleReady || fetch(API_BASE + '/api/auth/config').then(r => r.json()).then(cfg => {
+      if (!cfg || !cfg.googleClientId) throw new Error('Google sign-in is not set up');
+      return new Promise((resolve, reject) => {
+        const tag = document.createElement('script');
+        tag.src = 'https://accounts.google.com/gsi/client';
+        tag.async = true;
+        tag.onload = () => { window.google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: (r) => window.HJ.handleGoogleCredential(r) }); resolve(); };
+        tag.onerror = reject;
+        document.head.appendChild(tag);
+      });
+    });
+    googleReady.then(() => {
+      slots().forEach(el => {
+        if (el.childElementCount) return;
+        window.google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: Math.max(200, Math.min(el.clientWidth || 320, 400)) });
+      });
+    }).catch(() => { googleReady = null; hide(); });
+  }
+
   function renderAccountPage(container) {
     if (!state.customer) {
       container.innerHTML = `
@@ -2113,37 +2180,19 @@
               <p style="font-size: 0.85rem; color: var(--color-stone-muted); margin: 0;">Access your acquisition history, private atelier suite, and certified BIS records.</p>
             </div>
 
-            <!-- Quick Social / Google Login -->
-            <button type="button" onclick="window.HJ.clientGoogleLogin()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 0.85rem; border-radius: 9999px; border: 1px solid rgba(197, 107, 130, 0.35); background: #FFF3F5; color: #2B2520; font-size: 0.82rem; font-weight: 600; cursor: pointer; margin-bottom: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
-              <svg width="18" height="18" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.03h3.88c2.28-2.1 3.66-5.2 3.66-9.12z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.03c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.13C3.26 21.36 7.33 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.13z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.13c.95-2.83 3.6-4.96 6.72-4.96z"/>
-              </svg>
-              <span>Continue with Google / Gmail</span>
-            </button>
+            <div class="hj-gsi-slot" style="display: flex; justify-content: center; min-height: 44px; margin-bottom: 1.25rem;"></div>
 
-            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div class="hj-gsi-or" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
               <span style="flex: 1; height: 1px; background: rgba(197, 107, 130, 0.25);"></span>
-              <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-stone-muted);">or with Mobile / Email</span>
+              <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-stone-muted);">or with email</span>
               <span style="flex: 1; height: 1px; background: rgba(197, 107, 130, 0.25);"></span>
             </div>
 
-            <form onsubmit="window.HJ.handleLogin(event)">
-              <div class="form-field" style="margin-bottom: 1rem;">
-                <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">Email Address or Mobile *</label>
-                <input type="text" name="email" class="form-input" required placeholder="client@domain.com or phone" />
-              </div>
-              <div class="form-field" style="margin-bottom: 1.25rem;">
-                <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">Password / PIN *</label>
-                <input type="password" name="password" class="form-input" required placeholder="••••••••" />
-              </div>
-              <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Sign In to Private Suite</button>
-            </form>
+            <div id="hj-auth-box">${authBoxHtml()}</div>
           </div>
         </div>
       `;
+      mountGoogleButtons();
     } else {
       // Orders: the ones the server returned at sign-in plus any placed on this device, once each
       const orders = [...(state.customer.orders || []), ...JSON.parse(localStorage.getItem('hj_orders') || '[]')]
@@ -3953,44 +4002,87 @@
         : `<div style="grid-column: 1 / -1; padding: 3rem; text-align: center; color: var(--color-stone-muted);">No creations found for this selection.</div>`;
     },
 
-    handleLogin: async function (e) {
-      if (e) e.preventDefault();
-      const form = e ? e.target : document.querySelector('form[onsubmit*="handleLogin"]');
-      if (!form) return;
-      const formData = new FormData(form);
-      const email = formData.get('email') || '';
-      const password = formData.get('password') || '';
+    setAuthMode: function (mode) {
+      authMode = mode;
+      const box = document.getElementById('hj-auth-box');
+      if (box) box.innerHTML = authBoxHtml();
+    },
 
+    authRequest: async function (path, body, form) {
+      const msg = form && form.querySelector('#hj-auth-msg');
+      const btn = form && form.querySelector('button[type="submit"]');
+      if (msg) msg.textContent = '';
+      if (btn) btn.disabled = true;
       try {
-        const res = await fetch(API_BASE + '/api/auth/login', {
+        const res = await fetch(API_BASE + '/api/auth/' + path, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password })
+          body: JSON.stringify(body)
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.success && data.customer) {
-            state.customer = data.customer;
-            localStorage.setItem('hj_customer', JSON.stringify(data.customer));
-            handleRoute();
-            return;
-          }
-        }
+        let data = {};
+        try { data = await res.json(); } catch (err) { /* not JSON: handled below */ }
+        if (!res.ok || !data.success) throw new Error(data.error || 'Sign-in is not available right now. Please try again.');
+        return data;
       } catch (err) {
-        console.warn('API login offline, falling back to local client session', err);
+        const text = err instanceof TypeError ? 'Could not reach our server. Please check your connection and try again.' : err.message;
+        if (msg) msg.textContent = text; else window.HJ.showToast(text.replace(/</g, '&lt;'));
+        return null;
+      } finally {
+        if (btn) btn.disabled = false;
       }
+    },
 
-      // Resilient local client login
-      const name = email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Valued Client';
-      state.customer = { id: `CUST-${Date.now()}`, name, email, phone: '+91 98765 43210' };
-      localStorage.setItem('hj_customer', JSON.stringify(state.customer));
+    startSession: function (data) {
+      localStorage.setItem('hj_token', data.token);
+      state.customer = data.customer;
+      localStorage.setItem('hj_customer', JSON.stringify(data.customer));
+      authMode = 'login';
+      googleSetup = null;
+      const modal = document.getElementById('patron-login-modal');
+      if (modal) modal.style.display = 'none';
+      window.HJ.showToast('Welcome, ' + String(data.customer.name || '').replace(/[&<>"']/g, '') + ' ✦');
       handleRoute();
     },
 
+    handleLogin: async function (e) {
+      if (e) e.preventDefault();
+      const form = e.target;
+      const f = new FormData(form);
+      const data = await window.HJ.authRequest('login', { email: f.get('email'), password: f.get('password') }, form);
+      if (data) window.HJ.startSession(data);
+    },
+
+    handleRegister: async function (e) {
+      if (e) e.preventDefault();
+      const form = e.target;
+      const f = new FormData(form);
+      const data = await window.HJ.authRequest('register', { name: f.get('name'), email: f.get('email'), phone: f.get('phone'), password: f.get('password') }, form);
+      if (data) window.HJ.startSession(data);
+    },
+
+    handleGoogleCredential: async function (response) {
+      const data = await window.HJ.authRequest('google', { credential: response && response.credential });
+      if (!data) return;
+      if (!data.needsPassword) { window.HJ.startSession(data); return; }
+      googleSetup = data;
+      authMode = 'password';
+      const modal = document.getElementById('patron-login-modal');
+      if (modal) modal.style.display = 'none';
+      if (location.hash === '#account') window.HJ.setAuthMode('password'); else location.hash = '#account';
+    },
+
+    handleGooglePassword: async function (e) {
+      if (e) e.preventDefault();
+      const form = e.target;
+      const f = new FormData(form);
+      const msg = form.querySelector('#hj-auth-msg');
+      if (f.get('password') !== f.get('confirm')) { if (msg) msg.textContent = 'The two passwords do not match.'; return; }
+      const data = await window.HJ.authRequest('google/password', { setupToken: googleSetup && googleSetup.setupToken, password: f.get('password') }, form);
+      if (data) window.HJ.startSession(data);
+    },
+
     handleLogout: function () {
-      state.customer = null;
-      localStorage.removeItem('hj_customer');
-      handleRoute();
+      window.HJ.logout();
     },
 
     // shortcut: addresses live on this device only, move to the customer record once the API has customer sessions
@@ -4081,6 +4173,7 @@
     openClientLoginPopup: function () {
       const modal = document.getElementById('patron-login-modal');
       if (modal) modal.style.display = 'flex';
+      mountGoogleButtons();
     },
 
     closeClientLoginPopup: function () {
@@ -4089,64 +4182,9 @@
       sessionStorage.setItem('hj_login_dismissed', '1'); localStorage.setItem('hj_login_dismissed_at', String(Date.now()));
     },
 
-    clientGoogleLogin: function () {
-      const clientName = 'Client Soni';
-      const clientEmail = 'client@gmail.com';
-      state.customer = {
-        id: `CLIENT-G-${Date.now()}`,
-        name: clientName,
-        email: clientEmail,
-        authProvider: 'Google / Gmail',
-        phone: '+91 98765 43210'
-      };
-      localStorage.setItem('hj_customer', JSON.stringify(state.customer));
-      sessionStorage.setItem('hj_login_dismissed', '1'); localStorage.setItem('hj_login_dismissed_at', String(Date.now()));
-      window.HJ.closeClientLoginPopup();
-      window.HJ.showToast(`Welcome to The Atelier Circle, ${clientName} ✦`);
-      handleRoute();
-    },
-
-    submitClientPhoneLogin: function (e) {
-      if (e) e.preventDefault();
-      const mobileInput = document.getElementById('patron-mobile-input');
-      const otpContainer = document.getElementById('patron-otp-container');
-      const otpInput = document.getElementById('patron-otp-input');
-      const btnText = document.getElementById('patron-login-btn-text');
-
-      if (!mobileInput || !mobileInput.value || mobileInput.value.trim().length < 10) {
-        alert('Please enter a valid 10-digit mobile number.');
-        return;
-      }
-
-      if (otpContainer && (otpContainer.style.display === 'none' || !otpContainer.style.display)) {
-        otpContainer.style.display = 'block';
-        if (otpInput) otpInput.value = '1234';
-        if (btnText) btnText.textContent = 'Verify & Enter Suite';
-        window.HJ.showToast('Verification code sent to +91 ' + mobileInput.value);
-        return;
-      }
-
-      const phoneNum = mobileInput.value.trim();
-      const clientName = 'Client ' + phoneNum.slice(-4);
-      state.customer = {
-        id: `CLIENT-M-${Date.now()}`,
-        name: clientName,
-        phone: '+91 ' + phoneNum,
-        email: `${phoneNum}@client.houseofjewelux.com`,
-        authProvider: 'Mobile OTP Verification'
-      };
-      localStorage.setItem('hj_customer', JSON.stringify(state.customer));
-      sessionStorage.setItem('hj_login_dismissed', '1'); localStorage.setItem('hj_login_dismissed_at', String(Date.now()));
-      window.HJ.closeClientLoginPopup();
-      window.HJ.showToast(`Welcome back, ${clientName} ✦`);
-      handleRoute();
-    },
-
     // Backward-compatible aliases
     openPatronLoginPopup: function () { window.HJ.openClientLoginPopup(); },
     closePatronLoginPopup: function () { window.HJ.closeClientLoginPopup(); },
-    patronGoogleLogin: function () { window.HJ.clientGoogleLogin(); },
-    submitPatronPhoneLogin: function (e) { window.HJ.submitClientPhoneLogin(e); },
 
     showToast: function (message) {
       let toast = document.getElementById('hj-toast-notification');
@@ -4177,6 +4215,7 @@
     logout: function () {
       state.customer = null;
       localStorage.removeItem('hj_customer');
+      localStorage.removeItem('hj_token');
       const accountDot = document.getElementById('account-logged-in-dot');
       if (accountDot) accountDot.style.display = 'none';
       window.HJ.showToast('You have signed out of your account.');
@@ -4302,6 +4341,22 @@
   }
 
   // Login popup: after 40 seconds on the site, once per visit, and not again for 7 days after it was closed
+  // A saved login is only trusted with a server token: older device-only logins are dropped
+  function refreshCustomer() {
+    const token = localStorage.getItem('hj_token');
+    if (!token) {
+      if (state.customer) { state.customer = null; localStorage.removeItem('hj_customer'); }
+      return;
+    }
+    fetch(API_BASE + '/api/auth/me', { headers: { Authorization: 'Bearer ' + token } })
+      .then(r => (r.status === 401 ? { signedOut: true } : r.json()))
+      .then(d => {
+        if (d.signedOut) { state.customer = null; localStorage.removeItem('hj_customer'); localStorage.removeItem('hj_token'); handleRoute(); return; }
+        if (d.success && d.customer) { state.customer = d.customer; localStorage.setItem('hj_customer', JSON.stringify(d.customer)); }
+      })
+      .catch(() => { /* offline: keep the saved login */ });
+  }
+
   function initPatronLoginTrigger() {
     if (new URLSearchParams(window.location.search).get('nomodal') === '1') return;
     if (state.customer) return;
@@ -5490,6 +5545,7 @@
     loadProducts();
     loadSiteContent();
     restoreSavedEdits();
+    refreshCustomer();
     initPatronLoginTrigger();
     if (sessionStorage.getItem('hj_editor_active') === 'true') {
       setTimeout(() => window.HJ.toggleEditorMode(true), 250);
