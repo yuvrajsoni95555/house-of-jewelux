@@ -229,11 +229,19 @@
       document.querySelectorAll('.lx-section .lx-eyebrow, .lx-gold-band .lx-eyebrow').forEach((el) => {
         gsap.fromTo(el, { opacity: 0, letterSpacing: '0.5em' }, { opacity: 1, letterSpacing: '0.2em', duration: 1.1, ease: 'power2.out', scrollTrigger: once(el) });
       });
-      [['.lx-tiles', '.lx-tile'], ['.lx-trust', '.lx-trust-item'], ['.lx-journal', '.lx-post']].forEach(([wrap, item]) => {
+      [['.lx-tiles', '.lx-tile'], ['.lx-trust', '.lx-trust-item'], ['.lx-journal', '.lx-post'], ['.lx-bondcards', '.lx-bondcard']].forEach(([wrap, item]) => {
         document.querySelectorAll(wrap).forEach((w) => {
           const items = w.querySelectorAll(item);
           if (items.length) gsap.fromTo(items, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: once(w) });
         });
+      });
+      // Gifts for Him / Her: the model rises out of the band (its clip-path hides the part still below), then the button slides in
+      document.querySelectorAll('.lx-gf').forEach((gf) => {
+        const photo = gf.querySelector('.lx-gf-img img');
+        const btn = gf.querySelector('.lx-gf-btn');
+        const tl = gsap.timeline({ scrollTrigger: once(gf) });
+        if (photo) tl.fromTo(photo, { yPercent: 18, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, ease: 'power3.out', clearProps: 'transform' });
+        if (btn) tl.fromTo(btn, { x: gf.classList.contains('lx-gf-her') ? 40 : -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: 'power3.out', clearProps: 'transform' }, '-=0.7');
       });
       document.querySelectorAll('.lx-wipe').forEach((el, i) => {
         gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.2, delay: (i % 3) * 0.08, ease: 'power3.inOut', scrollTrigger: once(el) });

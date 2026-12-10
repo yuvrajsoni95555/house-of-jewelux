@@ -116,7 +116,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261210_giftsher1';
+    const cacheBust = 'v=20261210_motion4';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
