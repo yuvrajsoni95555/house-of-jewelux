@@ -116,7 +116,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261211_auth2';
+    const cacheBust = 'v=20261211_auth3';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -2105,50 +2105,43 @@
   // Sign-in forms: 'login', 'register', or 'password' (a new Google sign-up choosing its password)
   let authMode = 'login';
   let googleSetup = null;
+  const GOOGLE_BTN = `<button type="button" class="hj-auth-google" onclick="window.HJ.googleNotReady()"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.03h3.88c2.28-2.1 3.66-5.2 3.66-9.12z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.03c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.13C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.13z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.13c.95-2.83 3.6-4.96 6.72-4.96z"/></svg><span>Continue with Google</span></button>`;
   function authBoxHtml() {
     const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const field = (label, name, type, extra) => `
-              <div class="form-field" style="margin-bottom: 1rem;">
-                <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--color-espresso);">${label}</label>
-                <input type="${type}" name="${name}" class="form-input" ${extra || 'required'} />
-              </div>`;
-    const msg = '<p id="hj-auth-msg" role="alert" style="font-size: 0.8rem; color: #b3261e; margin: 0 0 1rem; min-height: 1em;"></p>';
-    const link = (mode, text) => `<p style="text-align: center; font-size: 0.82rem; margin: 1rem 0 0;"><a href="#account" onclick="event.preventDefault(); window.HJ.setAuthMode('${mode}')" style="color: var(--color-deep-heritage-brown); text-decoration: underline;">${text}</a></p>`;
+    const field = (label, name, type, extra) => `<label>${label}<input type="${type}" name="${name}" ${extra} /></label>`;
+    const msg = '<p id="hj-auth-msg" class="hj-auth-msg" role="alert"></p>';
+    const foot = (text, mode, link) => `<div class="hj-auth-foot">${text} <a href="#account" onclick="event.preventDefault(); window.HJ.setAuthMode('${mode}')">${link}</a></div>`;
+    const head = (title, sub) => `<h2>${title}</h2><p class="hj-auth-sub">${sub}</p><div class="hj-gsi-slot">${GOOGLE_BTN}</div><div class="hj-auth-or">or</div>`;
     if (authMode === 'password' && googleSetup) {
-      return `
-            <form onsubmit="window.HJ.handleGooglePassword(event)">
-              <p style="font-size: 0.85rem; color: var(--color-espresso); margin: 0 0 1rem;">Welcome, ${esc(googleSetup.name)}. Choose a password for <strong>${esc(googleSetup.email)}</strong> to finish creating your account.</p>
-              ${field('New Password * (at least 8 characters)', 'password', 'password', 'required minlength="8" autocomplete="new-password"')}
-              ${field('Confirm Password *', 'confirm', 'password', 'required minlength="8" autocomplete="new-password"')}
-              ${msg}
-              <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Create My Account</button>
-            </form>${link('login', 'Cancel')}`;
+      return `<div class="hj-auth-body">
+          <h2>Set a password</h2><p class="hj-auth-sub">for ${esc(googleSetup.email)}</p>
+          <form onsubmit="window.HJ.handleGooglePassword(event)">
+            ${field('Password', 'password', 'password', 'required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"')}
+            ${field('Confirm password', 'confirm', 'password', 'required minlength="8" autocomplete="new-password"')}
+            ${msg}<button type="submit" class="hj-auth-submit">Continue</button>
+          </form></div>${foot('', 'login', 'Cancel')}`;
     }
     if (authMode === 'register') {
-      return `
-            <form onsubmit="window.HJ.handleRegister(event)">
-              ${field('Full Name *', 'name', 'text', 'required autocomplete="name"')}
-              ${field('Email Address *', 'email', 'email', 'required autocomplete="email"')}
-              ${field('Mobile (optional)', 'phone', 'tel', 'autocomplete="tel"')}
-              ${field('Password * (at least 8 characters)', 'password', 'password', 'required minlength="8" autocomplete="new-password"')}
-              ${msg}
-              <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Create Account</button>
-            </form>${link('login', 'Already have an account? Sign in')}`;
+      return `<div class="hj-auth-body">${head('Create your account', 'Welcome! Please fill in the details to get started.')}
+          <form onsubmit="window.HJ.handleRegister(event)">
+            ${field('Full name', 'name', 'text', 'required autocomplete="name"')}
+            ${field('Email address', 'email', 'email', 'required autocomplete="email" placeholder="Enter your email address"')}
+            ${field('Password', 'password', 'password', 'required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"')}
+            ${msg}<button type="submit" class="hj-auth-submit">Continue</button>
+          </form></div>${foot('Already have an account?', 'login', 'Sign in')}`;
     }
-    return `
-            <form onsubmit="window.HJ.handleLogin(event)">
-              ${field('Email Address *', 'email', 'email', 'required autocomplete="email"')}
-              ${field('Password *', 'password', 'password', 'required autocomplete="current-password"')}
-              ${msg}
-              <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Sign In</button>
-            </form>${link('register', 'New here? Create an account')}`;
+    return `<div class="hj-auth-body">${head('Sign in to House of Jewelux', 'Welcome back. Please sign in to continue.')}
+          <form onsubmit="window.HJ.handleLogin(event)">
+            ${field('Email address', 'email', 'email', 'required autocomplete="email" placeholder="Enter your email address"')}
+            <div class="hj-auth-pw" hidden>${field('Password', 'password', 'password', 'autocomplete="current-password"')}</div>
+            ${msg}<button type="submit" class="hj-auth-submit">Continue</button>
+          </form></div>${foot('Don&rsquo;t have an account?', 'register', 'Sign up')}`;
   }
 
   // Real Google sign-in (Google Identity Services); hidden when the server has no Google client ID
   let googleReady = null;
   function mountGoogleButtons() {
     const slots = () => Array.from(document.querySelectorAll('.hj-gsi-slot'));
-    const hide = () => document.querySelectorAll('.hj-gsi-slot, .hj-gsi-or').forEach(el => { el.style.display = 'none'; });
     if (!slots().length) return;
     googleReady = googleReady || fetch(API_BASE + '/api/auth/config').then(r => r.json()).then(cfg => {
       if (!cfg || !cfg.googleClientId) throw new Error('Google sign-in is not set up');
@@ -2163,34 +2156,25 @@
     });
     googleReady.then(() => {
       slots().forEach(el => {
-        if (el.childElementCount) return;
-        window.google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: Math.max(200, Math.min(el.clientWidth || 320, 400)) });
+        if (el.dataset.gsi) return;
+        el.dataset.gsi = '1';
+        const width = Math.max(200, Math.min(el.clientWidth || 320, 400));
+        el.innerHTML = '';
+        window.google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'rectangular', text: 'continue_with', width: width });
       });
-    }).catch(() => { googleReady = null; hide(); });
+    }).catch(() => { googleReady = null; }); // without a Google client ID the plain button stays and explains
   }
 
   function renderAccountPage(container) {
     if (!state.customer) {
       container.innerHTML = `
-        <div class="container" style="padding: 4rem 0 6rem; max-width: 500px;">
-          <div class="checkout-form-box" style="background: var(--color-warm-ivory); border: 1px solid rgba(184, 151, 88, 0.3); border-radius: 12px; padding: 2.5rem 2rem;">
-            <div style="text-align: center; margin-bottom: 2rem;">
-              <span class="hero-badge-pill" style="margin-bottom: 0.5rem; display: inline-block;">Private Client Access</span>
-              <h1 style="font-family: var(--font-serif); font-size: 2rem; color: var(--color-deep-heritage-brown); margin: 0 0 0.5rem;">Client Sign In</h1>
-              <p style="font-size: 0.85rem; color: var(--color-stone-muted); margin: 0;">Access your acquisition history, private atelier suite, and certified BIS records.</p>
-            </div>
-
-            <div class="hj-gsi-slot" style="display: flex; justify-content: center; min-height: 44px; margin-bottom: 1.25rem;"></div>
-            <p class="hj-gsi-or" style="text-align: center; font-size: 0.75rem; color: var(--color-stone-muted); margin: -0.5rem 0 1.25rem;">Gmail or any Google account</p>
-
-            <div class="hj-gsi-or" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-              <span style="flex: 1; height: 1px; background: rgba(197, 107, 130, 0.25);"></span>
-              <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-stone-muted);">or with email</span>
-              <span style="flex: 1; height: 1px; background: rgba(197, 107, 130, 0.25);"></span>
-            </div>
-
-            <div id="hj-auth-box">${authBoxHtml()}</div>
+        <div class="hj-auth">
+          <div class="hj-auth-intro">
+            <p class="hj-auth-crumb">House of Jewelux / Account</p>
+            <h1 class="hj-auth-title">Sign<br><em>in.</em></h1>
+            <p class="hj-auth-lead">Welcome back. Sign in to see your account.</p>
           </div>
+          <div class="hj-auth-card" id="hj-auth-box">${authBoxHtml()}</div>
         </div>
       `;
       mountGoogleButtons();
@@ -4007,6 +3991,7 @@
       authMode = mode;
       const box = document.getElementById('hj-auth-box');
       if (box) box.innerHTML = authBoxHtml();
+      mountGoogleButtons();
     },
 
     authRequest: async function (path, body, form) {
@@ -4045,9 +4030,15 @@
       handleRoute();
     },
 
+    googleNotReady: function () {
+      window.HJ.showToast('Google sign-in is being set up. Please continue with your email for now.');
+    },
+
     handleLogin: async function (e) {
       if (e) e.preventDefault();
       const form = e.target;
+      const pw = form.querySelector('.hj-auth-pw');
+      if (pw && pw.hidden) { pw.hidden = false; pw.querySelector('input').required = true; pw.querySelector('input').focus(); return; }
       const f = new FormData(form);
       const data = await window.HJ.authRequest('login', { email: f.get('email'), password: f.get('password') }, form);
       if (data) window.HJ.startSession(data);
