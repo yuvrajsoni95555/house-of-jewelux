@@ -116,7 +116,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261210_layoutfix4';
+    const cacheBust = 'v=20261210_motion3';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -410,13 +410,9 @@
   function renderProductCard(p) {
     const isWished = state.wishlist.includes(p.id);
     let mainImg = p.images && p.images[0] ? p.images[0] : (p.image || 'images/authentic_solitaire_ring.jpg');
-    let hoverImg = p.images && p.images[1] ? p.images[1] : (p.hoverImage || mainImg);
 
     if (!mainImg.startsWith('http') && !mainImg.startsWith('/')) {
       mainImg = '/' + mainImg;
-    }
-    if (!hoverImg.startsWith('http') && !hoverImg.startsWith('/')) {
-      hoverImg = '/' + hoverImg;
     }
     const badgeText = p.badge || (p.isNew ? 'New Arrival' : isSolidGold(p) ? 'Solid gold' : 'BIS 925 Hallmark');
 
@@ -425,7 +421,6 @@
         <div class="product-card-media" style="position: relative; width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #FFF3F5;">
           <a href="/products/${p.handle || p.id}/" class="card-img-wrap" aria-label="${p.name}" style="display: block; position: relative; width: 100%; height: 100%; aspect-ratio: 1/1; overflow: hidden;">
             <img class="product-card-img main-img" src="${mainImg}" ${srcsetAttr(mainImg, '(max-width: 768px) 50vw, 300px')} alt="${p.imageAlt || p.name}" loading="lazy" decoding="async" onerror="if(this.srcset){this.removeAttribute('srcset')}else{this.onerror=null; this.src='/images/authentic_solitaire_ring.jpg';}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;" />
-            <img class="product-card-img hover-img card-img-hover" src="${hoverImg}" ${srcsetAttr(hoverImg, '(max-width: 768px) 50vw, 300px')} alt="${p.hoverImageAlt || p.name + ' - Atelier Detail'}" loading="lazy" decoding="async" onerror="if(this.srcset){this.removeAttribute('srcset')}else{this.onerror=null; this.src='/images/authentic_diamond_ring_macro.jpg';}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;" />
           </a>
           <span class="card-badge" style="border-radius: 9999px; font-size: 0.72rem; padding: 0.25rem 0.7rem; background: #F3C3CF; color: #6A1E33; font-weight: 700; border: 1px solid #F3C3CF;">${badgeText}</span>
           <button class="card-wishlist-btn ${isWished ? 'active' : ''}" 

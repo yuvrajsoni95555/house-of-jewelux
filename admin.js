@@ -829,7 +829,7 @@
       </div>`;
     $('#slots').innerHTML =
       slot('image', 'Main photo (cover)', draft.image, draft.imageAlt || '', null, draft.imageCaption) +
-      slot('hoverImage', 'Hover photo (product cards)', draft.hoverImage, draft.hoverImageAlt || '', null, draft.hoverImageCaption) +
+      slot('hoverImage', 'Second photo (product page)', draft.hoverImage, draft.hoverImageAlt || '', null, draft.hoverImageCaption) +
       draft.gallery.map((src, i) => slot('gallery.' + i, 'Gallery ' + (i + 1), src, draft.galleryAlt[i] || '', i, draft.galleryCaption[i])).join('');
     if (baseline) onEdit();
   }
