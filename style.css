@@ -1,3 +1,7 @@
+/* Brand font; it has no rupee sign, so the browser takes the rupee from the next font in the stack */
+@font-face { font-family: 'Montega'; src: url('/fonts/Montega-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+html { font-kerning: none; } /* Montega kerns space+capital by -360 on a 260 space, gluing words; kerning off fixes it */
+
 /* ===================================================================
    HOUSE OF JEWELUX — MASTER LUXURY STYLESHEET (V2 1:1 RECREATION)
    Where Elegance Becomes Eternal
@@ -134,9 +138,9 @@
   --shadow-drawer: -6px 0 28px rgba(0, 0, 0, 0.12);
 
   /* Typography */
-  --font-serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif; /* high-contrast Didone, from the brand reference */
-  --font-display: 'Bodoni Moda', 'Didot', Georgia, serif;
-  --font-sans: 'Jost', 'Futura', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* thin geometric sans, from the brand reference */
+  --font-serif: 'Montega', 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif; /* high-contrast Didone, from the brand reference */
+  --font-display: 'Montega', 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-sans: 'Montega', 'Jost', 'Futura', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* thin geometric sans, from the brand reference */
 }
 
 /* Base Reset */
@@ -4121,6 +4125,10 @@ img {
 /* Icons already have 40px tap targets; extra gap pushed them into the centred logo on phones */
 .mobile-top-bar .mobile-top-icons {
   gap: 0 !important;
+}
+/* Narrow phones: the 3 right icons reached under a bar-centred logo, so put the logo back in the flow between menu and icons */
+@media (max-width: 400px) {
+  .mobile-logo-wrap { position: static; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
