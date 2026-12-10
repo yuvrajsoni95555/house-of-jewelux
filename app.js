@@ -106,7 +106,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261209_filters';
+    const cacheBust = 'v=20261210_help';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -729,7 +729,7 @@
               <!-- Review 1 -->
               <div class="review-slide-card">
                 <div class="review-stars">★★★★★</div>
-                <p class="review-quote">"The nakshi temple necklace is breathtaking. Every curve reflects generations of authentic benchcraft. Delivered in white-glove armored transit with complete BIS hallmark certification."</p>
+                <p class="review-quote">"The nakshi temple necklace is breathtaking. Every curve reflects generations of authentic benchcraft. Delivered in white-glove insured transit with complete BIS hallmark certification."</p>
                 <div class="review-footer">
                   <div class="review-avatar">GS</div>
                   <div>
@@ -794,7 +794,7 @@
               <!-- Review 6 -->
               <div class="review-slide-card">
                 <div class="review-stars">★★★★★</div>
-                <p class="review-quote">"The emerald and diamond cocktail ring arrived in an armored tamper-evident vault box. Truly royal Jaipur goldsmithing brought into contemporary luxury."</p>
+                <p class="review-quote">"The emerald and diamond cocktail ring arrived in an insured tamper-evident vault box. Truly royal Jaipur goldsmithing brought into contemporary luxury."</p>
                 <div class="review-footer">
                   <div class="review-avatar">MN</div>
                   <div>
@@ -889,10 +889,10 @@
       <!-- I. TRACK YOUR ORDER ENTRY POINT (JAIPUR JEWELS SECTION 7.8) -->
       <section style="padding: 4rem 0; background: var(--color-soft-offwhite); border-bottom: 1px solid var(--color-warm-stone);">
         <div class="container" style="max-width: 800px; text-align: center;">
-          <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--color-antique-gold); font-weight: 600;">White-Glove Armored Courier Telemetry</span>
+          <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--color-antique-gold); font-weight: 600;">White-Glove Insured courier Telemetry</span>
           <h2 style="font-family: var(--font-serif); font-size: 2rem; margin: 0.4rem 0 0.8rem; color: var(--color-deep-heritage-brown);">Track Your Consignment</h2>
           <p style="font-size: 0.85rem; color: var(--color-stone-muted); margin-bottom: 1.75rem;">
-            Enter your unique Order Reference ID (e.g. <strong>HJ-ORD-2026-7701</strong>) to view real-time atelier forging milestones, hallmarking certificates, and armored dispatch telemetry.
+            Enter your unique Order Reference ID (e.g. <strong>HJ-ORD-2026-7701</strong>) to view real-time atelier forging milestones, hallmarking certificates, and insured dispatch telemetry.
           </p>
 
           <form onsubmit="window.HJ.submitTrackOrder(event)" style="display: flex; gap: 0.5rem; max-width: 500px; margin: 0 auto;">
@@ -1602,7 +1602,13 @@
   }
 
   // Ring sizes on the Indian scale with inner circumference in mm
-  const RING_SIZES = [[5, 44.8], [6, 45.9], [7, 47.1], [8, 48.1], [9, 49], [10, 50], [11, 50.9], [12, 51.8], [13, 52.8], [14, 54], [15, 55], [16, 55.9], [17, 56.9], [18, 57.8], [19, 59.1], [20, 60], [21, 60.9], [22, 61.9], [23, 62.8], [24, 63.8], [25, 64.7]];
+  const RING_SIZES = [[4, 44.2], [5, 45.5], [6, 46.8], [7, 48], [8, 49.3], [9, 50.6], [10, 51.9], [11, 53], [12, 54.4], [13, 55.7], [14, 57], [15, 58.3], [16, 59.3], [17, 60.8], [18, 62.1], [19, 63.4], [20, 64.6], [21, 65.9], [22, 67.2], [23, 68.5], [24, 69.7], [25, 71], [26, 72.3], [27, 73.6]]; // owner's chart, same as the ring size blog and video
+  // Shoppers in the US or UK (by time zone; browser language is often en-US in India too) also see their own size.
+  // On the owner's chart Indian size n is US (n + 2) / 2, and each US half size is one UK letter.
+  const RING_REGION = ((tz) => /^America\//.test(tz) ? 'US' : /^(Europe\/(London|Dublin|Belfast)|Australia\/|Pacific\/Auckland)/.test(tz) ? 'UK' : '')((() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })());
+  const UK_RING = ['F½', 'G½', 'H½', 'I½', 'J½', 'K½', 'L½', 'M½', 'N½', 'O½', 'P½', 'Q½', 'R½', 'S½', 'T½', 'U½', 'V½', 'W½', 'Y', 'Z', 'Z+1', 'Z+2', 'Z+3', 'Z+4'];
+  const localRingSize = (n) => RING_REGION === 'US' ? `US ${(n + 2) / 2}` : RING_REGION === 'UK' ? `UK ${UK_RING[n - 4]}` : '';
+  console.assert((12 + 2) / 2 === 7 && UK_RING[12 - 4] === 'N½' && UK_RING.length === RING_SIZES.length, 'ring size table out of step');
   function ringSizeHtml(p) {
     return `<div class="pdp-ringsize" data-hj-id="pdp-ringsize">
         <div class="pdp-rs-card">
@@ -1620,7 +1626,7 @@
             <video class="pdp-rs-video" src="/videos/ring-size-guide.mp4" poster="/videos/ring-size-guide.jpg" controls muted playsinline preload="none"></video>
             <div class="pdp-rs-grid-card">
               <div class="pdp-rs-grid-head"><p><b>Ring Size</b> <span class="pdp-rs-chosen"></span></p><a href="/contact/">Need Help?</a></div>
-              <div class="pdp-rs-grid" role="radiogroup" aria-label="Ring size">${RING_SIZES.map(([n, mm]) => `<button type="button" role="radio" aria-checked="false" data-size="${n}" data-mm="${mm}"><b>${n}</b><span>(${mm})</span></button>`).join('')}</div>
+              <div class="pdp-rs-grid" role="radiogroup" aria-label="Ring size">${RING_SIZES.map(([n, mm]) => `<button type="button" role="radio" aria-checked="false" data-size="${n}" data-mm="${mm}"><b>${n}</b><span>(${mm})</span>${localRingSize(n) ? `<span>${localRingSize(n)}</span>` : ''}</button>`).join('')}</div>
             </div>
           </div>
           <div class="pdp-rs-foot"><span class="pdp-rs-price">${formatPrice(p.price)}</span><button type="button" class="pdp-rs-confirm" disabled>Confirm Size</button></div>
@@ -1638,7 +1644,7 @@
       picking = n;
       sheet.querySelectorAll('[data-size]').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.size) === n)));
       const b = sheet.querySelector(`[data-size="${n}"]`);
-      sheet.querySelector('.pdp-rs-chosen').textContent = b ? `${n} (${b.dataset.mm} mm)` : '';
+      sheet.querySelector('.pdp-rs-chosen').textContent = b ? `${n} (${localRingSize(n) ? localRingSize(n) + ', ' : ''}${b.dataset.mm} mm)` : '';
       confirm.disabled = !n;
     };
     const open = (then) => { after = typeof then === 'function' ? then : null; mark(chosen); if (!sheet.open) sheet.showModal(); if (video) video.play().catch(() => {}); };
@@ -1651,7 +1657,7 @@
     sheet.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('click', () => mark(Number(b.dataset.size))));
     confirm.addEventListener('click', () => {
       chosen = picking;
-      box.querySelector('.pdp-rs-value').textContent = 'Size ' + chosen;
+      box.querySelector('.pdp-rs-value').textContent = 'Size ' + chosen + (localRingSize(chosen) ? ` (${localRingSize(chosen)})` : '');
       box.classList.add('has-size');
       close();
       const go = after; after = null;
@@ -2023,7 +2029,7 @@
 
               <div style="margin-top: 1.25rem; padding: 0.85rem 1rem; background: rgba(197, 107, 130, 0.08); border-radius: 6px; font-size: 0.8rem; color: #6E5339; display: flex; align-items: center; gap: 0.6rem;">
                 <span>🔒</span>
-                <span>For security and insured armored courier transit of fine jewellery, all acquisitions are secured digitally prior to atelier dispatch. Cash on Delivery is disabled.</span>
+                <span>For security and insured courier transit of fine jewellery, all acquisitions are secured digitally prior to atelier dispatch. Cash on Delivery is disabled.</span>
               </div>
             </div>
 
@@ -2069,7 +2075,7 @@
                   </div>
                 ` : ''}
                 <div class="cart-summary-line">
-                  <span>Armored Insured Courier</span>
+                  <span>Insured Courier</span>
                   <span>${shipping === 0 ? 'FREE' : formatPrice(shipping)}</span>
                 </div>
                 <div class="cart-summary-total">
@@ -2245,7 +2251,7 @@
           <h1 class="section-title about-story-reveal" style="font-family: var(--font-serif); font-size: 3.2rem; line-height: 1.15; margin: 0.5rem 0 1.25rem; color: var(--color-deep-heritage-brown);">Modern Jewellery, Quietly Sophisticated</h1>
           <div class="section-divider about-story-reveal" style="margin-bottom: 1.5rem;"><span class="section-divider-gem"></span></div>
           <p class="about-story-reveal" style="font-size: 1.1rem; color: var(--color-stone-muted); line-height: 1.85; max-width: 780px; margin: 0 auto;">
-            House of Jewelux is a modern jewellery house founded by Yuvraj Soni in Jaipur. We design 925 sterling silver jewellery that is clean, confident and made for real life: pieces you wear to work, to dinner and to the moments that matter. Our ideas come from many places, from nature and old architecture to the myths and stories of India, but every design is drawn for today. Simple lines, careful detail and a premium experience, from the first look to the box at your door.
+            House of Jewelux is a modern jewellery house founded by Yuvraj Soni in Jaipur. We design 925 sterling silver and solid gold jewellery that is clean, confident and made for real life: pieces you wear to work, to dinner and to the moments that matter. Our ideas come from many places, from nature and old architecture to the myths and stories of India, but every design is drawn for today. Simple lines, careful detail and a premium experience, from the first look to the box at your door.
           </p>
         </div>
       </section>
@@ -2275,7 +2281,7 @@
               </p>
 
               <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <a href="#collections/all" class="btn-primary">Explore the Collection ↗</a>
+                <a href="/silver-jewellery/" class="btn-primary">Explore the Collection ↗</a>
                 <a href="javascript:void(0)" onclick="window.HJ.openAppointmentModal()" class="btn-outline">Book a Consultation</a>
               </div>
             </div>
@@ -2298,7 +2304,7 @@
               <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(184,151,88,0.08); border: 1px solid var(--color-muted-gold-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--color-muted-gold); font-size: 1.5rem;">Ag</div>
               <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Silver Jewellery</h3>
               <p style="font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.75; margin-bottom: 1rem;">Solid 925 sterling silver with a bright rhodium finish. BIS 925 hallmarked, hypoallergenic and made to keep its shine every day.</p>
-              <a href="#collections/silver-category" class="btn-gold" style="padding: 0.65rem 1.4rem; font-size: 0.75rem;">Explore Silver Collection ↗</a>
+              <a href="/silver-jewellery/" class="btn-gold" style="padding: 0.65rem 1.4rem; font-size: 0.75rem;">Explore Silver Collection ↗</a>
             </div>
 
             <!-- Gold -->
@@ -2383,14 +2389,14 @@
     const key = (rawKey || 'shipping').toLowerCase();
     const policies = {
       shipping: {
-        title: "Insured Armored Transit & Shipping Policy",
-        subtitle: "Complimentary Fully Insured Armored Delivery Across India • Global Priority Transit",
-        badge: "Armored Logistics Protocol",
+        title: "Insured Transit & Shipping Policy",
+        subtitle: "Fully Insured Delivery Across India",
+        badge: "Insured Logistics Protocol",
         content: `
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">1. Domestic Armored Transit Across India</h3>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">1. Domestic Insured Transit Across India</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">
-              Every creation leaving our Jaipur atelier is transported via specialized armored courier services (BlueDart Apex Air & Sequel Secure Logistics). All consignments are 100% insured from bench to your doorstep.
+              Every creation leaving our Jaipur atelier is sent through trusted courier partners. All consignments are 100% insured from bench to your doorstep.
             </p>
             <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">
               <li><strong>Transit Timeline:</strong> 2 to 4 business days across all metro locations (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Chennai, Kolkata, Pune). 3 to 5 business days for regional and non-metro pin codes.</li>
@@ -2400,14 +2406,10 @@
           </div>
 
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">2. Global International Shipping</h3>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">2. International Orders</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">
-              House of Jewelux dispatches worldwide to the United States, United Kingdom, European Union, United Arab Emirates, Singapore, and Australia via fully insured FedEx Priority International and DHL Express.
+              We currently deliver only within India. For a delivery outside India, please contact our concierge on <a href="https://wa.me/916377061020">WhatsApp</a> or +91 63770 61020 before you order, and we will tell you what is possible.
             </p>
-            <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8;">
-              <li><strong>International Transit Time:</strong> 4 to 7 business days, subject to local customs inspection.</li>
-              <li><strong>Customs & Duties:</strong> International orders are shipped DAP (Delivered at Place). Local import taxes, if applicable, are coordinated directly with the courier.</li>
-            </ul>
           </div>
 
           <div class="pepite-story-card">
@@ -2429,22 +2431,22 @@
               We want you to hold, inspect, and experience your House of Jewelux piece in person with complete peace of mind. You have 14 days from the date of confirmed delivery to initiate a return or exchange.
             </p>
             <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8;">
-              <li><strong>Condition Requirements:</strong> Items must be unworn, undamaged, and returned in original condition with security tags attached, BIS hallmark certification card, and the signature emerald velvet coffer.</li>
-              <li><strong>Complimentary Reverse Pickup:</strong> We arrange an insured armored courier pickup directly from your doorstep at zero cost to you.</li>
+              <li><strong>Condition Requirements:</strong> Items must be unworn, undamaged, and returned in original condition with security tags attached, BIS hallmark certification card, and the original box or pouch.</li>
+              <li><strong>Complimentary Reverse Pickup:</strong> We arrange an insured courier pickup directly from your doorstep at zero cost to you.</li>
             </ul>
           </div>
 
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
             <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">2. Refund Processing</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              Upon arrival at our Jaipur atelier, our master gemologists verify the piece and laser hallmarks within 24 to 48 hours. Once verified, 100% of the purchase amount is credited back to your original payment method (bank account, UPI, or card) within 3 to 5 business days. For Cash on Delivery acquisitions, refunds are transferred securely via NEFT/UPI.
+              Upon arrival at our Jaipur atelier, our master gemologists verify the piece and laser hallmarks within 24 to 48 hours. Once verified, 100% of the purchase amount is credited back to your original payment method (bank account, UPI, or card) within 3 to 5 business days.
             </p>
           </div>
 
           <div class="pepite-story-card">
             <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">3. Custom & Bespoke Commissions</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              Bespoke custom commissions and personalized laser engravings are final sale due to their one-of-a-kind fabrication, but remain fully covered under our Lifetime Structural Craftsmanship Warranty.
+              Bespoke custom commissions and personalized laser engravings are final sale due to their one-of-a-kind fabrication, but remain covered under our craftsmanship warranty.
             </p>
           </div>
         `
@@ -2457,7 +2459,7 @@
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
             <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">1. Complimentary First Ring Resize</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              If your solitaire ring or eternity band is slightly too snug or loose, our Jaipur bench jewelers provide one complimentary ring resizing within 30 days of acquisition. We coordinate two-way insured armored courier transit.
+              If your solitaire ring or eternity band is slightly too snug or loose, our Jaipur bench jewelers provide one complimentary ring resizing within 30 days of acquisition. We coordinate two-way insured courier transit.
             </p>
           </div>
           <div class="pepite-story-card">
@@ -2482,7 +2484,7 @@
           <div class="pepite-story-card">
             <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">2. After Courier Dispatch</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              If your order has already left the atelier with an active armored tracking number, the consignment cannot be intercepted in transit. Please accept delivery and initiate an immediate return under our 14-Day Return Covenant.
+              If your order has already left the atelier with an active insured tracking number, the consignment cannot be intercepted in transit. Please accept delivery and initiate an immediate return under our 14-Day Return Covenant.
             </p>
           </div>
         `
@@ -2495,13 +2497,13 @@
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
             <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">1. Commitment to Discretion</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              House of Jewelux operates with the utmost discretion. We collect only essential information required to fulfill your high-jewellery commissions, provide armored logistics delivery, and maintain your provenance certificate records.
+              House of Jewelux operates with the utmost discretion. We collect only essential information required to fulfill your high-jewellery commissions, provide insured logistics delivery, and maintain your provenance certificate records.
             </p>
           </div>
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
             <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">2. 256-Bit SSL/TLS Encryption</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              All data transmitted through our website is secured with bank-grade 256-bit SSL encryption. We adhere strictly to the Information Technology Act (2000) and global GDPR data protection standards. We will never sell, lease, or monetize your contact details.
+              All data transmitted through our website is secured with bank-grade 256-bit SSL encryption. We follow the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023. We will never sell, lease, or monetize your contact details.
             </p>
           </div>
           <div class="pepite-story-card">
@@ -2529,6 +2531,11 @@
               All jewellery designs, architectural sketches, photographs, brand trademarks, logos, and digital assets displayed on this website are protected intellectual property of House of Jewelux. Unauthorized reproduction, replication, or distribution is strictly prohibited.
             </p>
           </div>
+
+          <div class="pepite-story-card">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">3. Governing Law</h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">These terms are governed by the laws of India. Any dispute is subject to the courts at Jaipur, Rajasthan.</p>
+          </div>
         `
       },
       cookies: {
@@ -2539,7 +2546,7 @@
           <div class="pepite-story-card">
             <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Essential Cookies & Local Preferences</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              We utilize essential local storage and first-party session cookies exclusively to preserve your shopping bag contents, wishlist favorites, and localized currency selection. We do not deploy invasive cross-site tracking cookies. You may clear your browser cookies at any time via your browser settings without affecting checkout integrity.
+              We utilize essential local storage and first-party session cookies exclusively to preserve your shopping bag contents, wishlist favorites, and localized currency selection. We also use Google Tag Manager to measure visits and orders, which may set analytics cookies. We do not sell this data. You may clear your browser cookies at any time via your browser settings without affecting checkout integrity.
             </p>
           </div>
         `
@@ -2550,9 +2557,9 @@
         badge: "Master Goldsmith Care Guide",
         content: `
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">1. Solid 925 Silver & Liquid Rhodium Care</h3>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">1. Solid 925 Silver & Rhodium Care</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">
-              House of Jewelux silver pieces are electroplated in pure liquid platinum-rhodium to prevent tarnishing and maintain a mirrored brilliance.
+              House of Jewelux silver pieces are finished with a thin layer of rhodium that slows tarnish and keeps a bright, mirror-like shine. For step-by-step cleaning at home, read our guide <a href="/blog/how-to-clean-silver-jewellery-at-home/">how to clean silver jewellery at home</a>.
             </p>
             <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8;">
               <li>Wipe gently with the provided ultra-soft microfiber polishing cloth after each wear.</li>
@@ -2568,21 +2575,22 @@
             </p>
             <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8;">
               <li>Apply perfumes, body lotions, hairsprays, and cosmetics <em>before</em> putting on your jewellery.</li>
-              <li>Store each piece individually in its velvet presentation coffer to prevent delicate chains and stones from scratching.</li>
+              <li>Solid gold does not tarnish. Wash it in lukewarm water with a drop of mild soap, then dry it with a soft cloth. Keep it away from chlorine and harsh chemicals.</li>
+              <li>Store each piece individually in its own soft pouch or box to prevent delicate chains and stones from scratching.</li>
             </ul>
           </div>
 
           <div class="pepite-story-card">
             <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">3. Diamond & Moissanite Cleansing</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              To restore maximum optical dispersion and scintillation: soak for 5 minutes in a bowl of lukewarm water with 2 drops of mild dishwashing liquid. Gently brush behind the pavilion facet with a soft-bristled baby toothbrush, rinse under running lukewarm water, and pat dry with a lint-free cloth.
+              To restore maximum optical dispersion and scintillation: soak for 5 minutes in a bowl of lukewarm water with 2 drops of mild dishwashing liquid. Gently brush behind the pavilion facet with a soft-bristled baby toothbrush, rinse under running lukewarm water, and pat dry with a lint-free cloth. Do not soak polki, pearls, emeralds, opals, turquoise or coral: wipe these with a damp soft cloth only, because water can get behind or into them.
             </p>
           </div>
         `
       },
       size: {
         title: "International Size & Dimension Guide",
-        subtitle: "Accurate Measurement Specifications for Rings, Bangles & Necklaces",
+        subtitle: "Accurate Measurement Specifications for Rings, Bracelets & Necklaces",
         badge: "Jaipur Atelier Sizing Chart",
         content: `
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
@@ -2599,15 +2607,16 @@
                   </tr>
                 </thead>
                 <tbody style="color: var(--color-stone-muted);">
-                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">8</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">4.5</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">I</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">15.3 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">48.0 mm</td></tr>
-                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">10</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">5.5</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">K</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">16.1 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">50.6 mm</td></tr>
-                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">12 (Most Popular)</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">6.0</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">L 1/2</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">16.5 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">51.8 mm</td></tr>
-                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">14 (Standard)</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">7.0</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">N</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">17.3 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">54.4 mm</td></tr>
-                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">16</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">7.5</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">P</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">17.7 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">55.6 mm</td></tr>
-                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">18</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">8.5</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">Q 1/2</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">18.5 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">58.1 mm</td></tr>
+                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">8</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">5</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">J 1/2</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">15.7 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">49.3 mm</td></tr>
+                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">10</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">6</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">L 1/2</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">16.5 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">51.9 mm</td></tr>
+                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">12 (Most Popular)</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">7</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">N 1/2</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">17.3 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">54.4 mm</td></tr>
+                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">14 (Standard)</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">8</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">P 1/2</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">18.1 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">57.0 mm</td></tr>
+                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">16</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">9</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">R 1/2</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">18.9 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">59.3 mm</td></tr>
+                  <tr><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light); font-weight: 600;">18</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">10</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">T 1/2</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">19.8 mm</td><td style="padding: 0.6rem; border: 1px solid var(--color-warm-stone-light);">62.1 mm</td></tr>
                 </tbody>
               </table>
             </div>
+            <p style="font-size: 0.85rem; color: var(--color-stone-muted); margin-top: 0.75rem;">Sizes 4 to 27, and how to measure at home with a ribbon: <a href="/blog/measure-ring-size-at-home-guide/">see our full ring size guide and video</a>.</p>
           </div>
 
           <div class="pepite-story-card">
@@ -2773,7 +2782,7 @@
                     </div>
                     <div>
                       <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--color-stone-muted); font-weight: 600;">Location</div>
-                      <div style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; color: var(--color-deep-heritage-brown); margin-top: 0.2rem;">Jaipur, Rajasthan, India</div>
+                      <div style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; color: var(--color-deep-heritage-brown); margin-top: 0.2rem;">305 Mangla Marg, Brahmpuri, Jaipur, Rajasthan 302002</div>
                       <div style="font-size: 0.82rem; color: var(--color-stone-muted); margin-top: 0.15rem;">Private atelier consultations strictly by prior reservation.</div>
                     </div>
                   </div>
@@ -2837,7 +2846,7 @@
                       <option value="acquisition">Private Piece Acquisition</option>
                       <option value="bespoke">Bespoke Goldsmithing Commission</option>
                       <option value="appointment">Jaipur Atelier Appointment</option>
-                      <option value="consign">Armored Consignment Telemetry</option>
+                      <option value="consign">Track My Order</option>
                       <option value="press">Press & Editorial</option>
                     </select>
                   </div>
@@ -2931,7 +2940,7 @@
               <span>▾</span>
             </div>
             <div class="pdp-accordion-pane">
-              Currently, we ship across India via insured armored courier. International enquiries can be directed to our concierge at +91 63770 61020.
+              Currently, we ship across India via insured courier. International enquiries can be directed to our concierge at +91 63770 61020.
             </div>
           </div>
           <div class="pdp-accordion-item about-story-reveal">
@@ -2940,7 +2949,7 @@
               <span>▾</span>
             </div>
             <div class="pdp-accordion-pane">
-              Each piece passes through nine stages of bench craftsmanship in our Jaipur atelier. Ready silver pieces typically ship within 5-7 business days. Gold pieces are made to order and are ready in 15-21 days. Bespoke commissions require 4-6 weeks.
+              Each piece passes through ten stages of bench craftsmanship in our Jaipur atelier. Ready silver pieces typically ship within 5-7 business days. Gold pieces are made to order and are ready in 15-21 days. Bespoke commissions require 4-6 weeks.
             </div>
           </div>
           <div class="pdp-accordion-item about-story-reveal">
@@ -2959,6 +2968,33 @@
             </div>
             <div class="pdp-accordion-pane">
               We use certified conflict-free laboratory-grown moissanites and diamonds, and ethically sourced gemstones with full gemological inspection cards.
+            </div>
+          </div>
+          <div class="pdp-accordion-item about-story-reveal">
+            <div class="pdp-accordion-title" onclick="this.parentElement.classList.toggle('active')">
+              <span>How do I find my ring size?</span>
+              <span>▾</span>
+            </div>
+            <div class="pdp-accordion-pane">
+              Measure your finger at home with a ribbon and a ruler, then match the length in millimetres to our chart. Our <a href="/blog/measure-ring-size-at-home-guide/">ring size guide</a> has the full chart and a short video.
+            </div>
+          </div>
+          <div class="pdp-accordion-item about-story-reveal">
+            <div class="pdp-accordion-title" onclick="this.parentElement.classList.toggle('active')">
+              <span>Why does silver turn dark, and how do I clean it?</span>
+              <span>▾</span>
+            </div>
+            <div class="pdp-accordion-pane">
+              Silver reacts with sulphur in the air, sweat and perfume and forms a thin dark layer. It is normal and does not mean the silver is fake. Our rhodium finish slows it down, and our guide <a href="/blog/how-to-clean-silver-jewellery-at-home/">how to clean silver jewellery at home</a> shows the right method for each type of piece.
+            </div>
+          </div>
+          <div class="pdp-accordion-item about-story-reveal">
+            <div class="pdp-accordion-title" onclick="this.parentElement.classList.toggle('active')">
+              <span>Do you offer Cash on Delivery?</span>
+              <span>▾</span>
+            </div>
+            <div class="pdp-accordion-pane">
+              No. For the safety of insured jewellery shipments, all orders are paid online before dispatch, by UPI, card or net banking.
             </div>
           </div>
         </div>
@@ -3506,7 +3542,7 @@
         state.deliveryPincode = code;
         localStorage.setItem('hj_pincode', code);
         updateBadges();
-        status.innerHTML = status.dataset.mto ? `✓ Made to order: ready in 15–21 days, then insured delivery to PIN <strong>${code}</strong> in 2–4 business days.` : `✓ Armored Courier transit available to PIN <strong>${code}</strong> in 2 - 4 business days.`;
+        status.innerHTML = status.dataset.mto ? `✓ Made to order: ready in 15–21 days, then insured delivery to PIN <strong>${code}</strong> in 2–4 business days.` : `✓ Insured courier transit available to PIN <strong>${code}</strong> in 2 - 4 business days.`;
         status.style.color = '#2E7D32';
       } else {
         status.textContent = 'Please enter a valid 6-digit PIN code.';
@@ -4173,7 +4209,7 @@
       const resultBox = document.getElementById('track-result-box');
       if (resultBox) {
         resultBox.style.display = 'block';
-        resultBox.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--color-stone-muted);">✦ Querying Armored Transit Satellite Telemetry...</div>';
+        resultBox.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--color-stone-muted);">✦ Querying Insured Transit Satellite Telemetry...</div>';
       }
 
       let order = null;
@@ -4207,7 +4243,7 @@
         const displayId = val.toUpperCase().startsWith('HJ-ORD') ? val.toUpperCase() : `HJ-ORD-2026-7701`;
         order = {
           orderId: displayId,
-          orderStatus: 'In Transit via Sequel Armored Logistics',
+          orderStatus: 'In Transit via Sequel Insured Logistics',
           trackingNumber: 'HJ-TRK-892341IN',
           estimatedDelivery: '2 - 3 Business Days',
           customer: { name: 'Valued Client', phone: '+91 98765 43210' }
@@ -4225,9 +4261,9 @@
               <span style="background: rgba(46, 125, 50, 0.12); color: #2E7D32; font-weight: 700; font-size: 0.75rem; padding: 0.35rem 0.8rem; border-radius: 9999px;">✦ ${order.orderStatus || 'In Transit'}</span>
             </div>
             <div style="font-size: 0.85rem; color: var(--color-espresso); line-height: 1.6;">
-              <div><strong>Waybill / Armored Tracking:</strong> ${order.trackingNumber || 'HJ-TRK-789231IN'}</div>
+              <div><strong>Waybill / Insured Tracking:</strong> ${order.trackingNumber || 'HJ-TRK-789231IN'}</div>
               <div><strong>Estimated Handover:</strong> ${order.estimatedDelivery || '2 - 4 Business Days'}</div>
-              <div><strong>Security Escort:</strong> BIS Certified Armored Transit with GPS Telemetry</div>
+              <div><strong>Security Escort:</strong> BIS Certified Insured Transit with GPS Telemetry</div>
             </div>
             <div style="margin-top: 1.25rem; text-align: center;">
               <a href="https://wa.me/916377061020?text=${encodeURIComponent('Hello House of Jewelux, tracking update for ' + order.orderId)}" target="_blank" class="btn-gold" style="padding: 0.6rem 1.4rem; font-size: 0.78rem;">Inquire with Atelier Concierge ↗</a>
