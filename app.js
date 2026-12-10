@@ -116,7 +116,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261210_motion3';
+    const cacheBust = 'v=20261210_giftsher1';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -1189,7 +1189,7 @@
           ${catRail(circlesHtml(all, base, null), 'Shop by category')}
         </section>` : ''}
 
-        ${(H.giftsFor || []).length ? `<section class="container lx-section lx-giftsfor" aria-label="Gifts for him and her">${H.giftsFor.map(([t, src, alt, link], i) => `<a class="lx-gf ${i ? 'lx-gf-her' : 'lx-gf-him'}" href="${escHtml(link)}"><span class="lx-gf-img">${img(src, alt)}</span><span class="lx-gf-btn">${escHtml(t)} <span aria-hidden="true">&#9656;</span></span></a>`).join('')}</section>` : ''}
+        ${(H.giftsFor || []).length ? `<section class="container lx-section lx-giftsfor" aria-label="Gifts for him and her">${H.giftsFor.map(([t, src, alt, link], i) => `<a class="lx-gf ${i ? 'lx-gf-her' : 'lx-gf-him'}" href="${escHtml(link)}"><span class="lx-gf-img">${img(src, alt, '', '(max-width: 767px) 60vw, 480px')}</span><span class="lx-gf-btn">${escHtml(t)} <span aria-hidden="true">&#9656;</span></span></a>`).join('')}</section>` : ''}
 
         ${H.madeForYou ? `<section class="container lx-section" aria-label="Made for you">
           ${head('Made for you', 'Gold, crafted to your wish')}
