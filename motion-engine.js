@@ -283,7 +283,26 @@
      * Uses pure translate3d for zero layout thrashing
      */
     animateProductGrids: function () {
-      // No slide-in for product cards: a card whose scroll trigger never fired stayed 16px low and broke the row
+      // Fade cards in as they enter view. Opacity and `scale` only: `translate` is the staggered grid and
+      // `transform` the hover tilt. A card the observer never reaches is still shown by the 2.5s CSS fallback.
+      if (!('IntersectionObserver' in window)) return;
+      // WeakSet, not a DOM flag: re-rendered grids copy card HTML, and a copied flag would skip observing the new node
+      this.cardsSeen = this.cardsSeen || new WeakSet();
+      this.cardObserver = this.cardObserver || new IntersectionObserver((entries, io) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.remove('hj-card-pending');
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('.product-card').forEach((card, i) => {
+        if (this.cardsSeen.has(card)) return;
+        this.cardsSeen.add(card);
+        card.classList.add('hj-card-in');
+        card.style.transitionDelay = ((i % 4) * 70) + 'ms';
+        card.classList.add('hj-card-pending');
+        this.cardObserver.observe(card);
+      });
     },
 
     /**

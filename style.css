@@ -1096,23 +1096,10 @@ img {
   z-index: 1;
 }
 
-.product-card-img.hover-img {
-  opacity: 0;
-  z-index: 2;
-}
-
 .product-card:hover .product-card-img.main-img {
   transform: scale(1.08);
 }
 
-.product-card:hover .product-card-img.hover-img {
-  opacity: 1;
-  transform: scale(1.08);
-}
-
-.product-card:hover .product-card-img.main-img {
-  opacity: 0;
-}
 
 /* Ribbon Badge */
 .card-ribbon-badge {
@@ -4227,20 +4214,6 @@ img {
   overflow: hidden;
 }
 
-.card-img-primary,
-.card-img-hover {
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
-}
-
-.product-card:hover .card-img-primary {
-  transform: scale(1.05);
-}
-
-.product-card:hover .card-img-hover {
-  transform: scale(1.05);
-  opacity: 1;
-}
-
 /* 6. Form Field Animated Underline / Focus */
 .form-input {
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
@@ -6319,11 +6292,11 @@ img, video, canvas, svg {
 }
 
 .product-card .product-card-img {
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease !important;
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease !important;
 }
 
 .product-card:hover .product-card-img {
-  transform: scale(1.065) !important;
+  transform: scale(1.1) !important;
   filter: contrast(1.03) brightness(1.02);
 }
 
@@ -7935,3 +7908,12 @@ body[data-store="gold"] .announcement-item.ann-silver, body:not([data-store="gol
 /* inputs in flex rows keep their intrinsic ~20ch width unless allowed to shrink; that pushed Apply/Check off small phones */
 .coupon-input-row > input, .delivery-input-group > input { min-width: 0; flex: 1 1 auto; }
 .coupon-input-row > button, .delivery-input-group > button { flex: 0 0 auto; }
+
+/* Product cards fade up into view (motion-engine.js animateProductGrids); the animation reveals them even if the observer never fires */
+.product-card.hj-card-in { transition-property: opacity, scale, transform, box-shadow; transition-duration: .9s, .9s, .5s, .5s; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
+.product-card.hj-card-pending { opacity: 0; scale: .96; animation: hj-card-fallback 0s 2.5s forwards; }
+@keyframes hj-card-fallback { to { opacity: 1; scale: 1; } }
+/* Category circles: photo zooms gently on hover */
+.lx-circle-img img { transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.lx-circle:hover .lx-circle-img img, .lx-circle:focus-visible .lx-circle-img img { transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .product-card.hj-card-pending { opacity: 1; scale: none; animation: none; } .lx-circle-img img { transition: none; } .lx-circle:hover .lx-circle-img img { transform: none; } }
