@@ -1,4 +1,5 @@
 node_modules/
+.pages-output/
 archive_ai_renders/
 *.log
 .DS_Store

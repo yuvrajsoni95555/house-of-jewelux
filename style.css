@@ -7928,3 +7928,4 @@ body[data-store="gold"] .announcement-item.ann-silver, body:not([data-store="gol
 .filter-pills-row a.filter-pill { text-decoration: none; }
 .filter-pill-soon { opacity: .6; cursor: default; pointer-events: none; }
 .filter-pill .mega-soon { font-size: .6rem; }
+[data-price-nav] { display: contents; } /* menu price links are rebuilt per store; keep them direct column items */

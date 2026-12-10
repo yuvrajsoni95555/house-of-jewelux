@@ -8,8 +8,9 @@
  */
 
 const razorpayService = require('../services/razorpayService');
+const mailer = require('../services/mailer');
 const db = require('../db');
-const { priceCart, newOrderId } = require('../services/pricing');
+const { priceCart, newOrderId, soldOutItem } = require('../services/pricing');
 
 const notConfigured = (res) => res.status(503).json({ success: false, error: 'Online payment is not available yet. Please contact our concierge to place your order.' });
 
@@ -37,6 +38,9 @@ const createPaymentOrder = async (req, res, next) => {
     if (validatedItems.length === 0) {
       return res.status(400).json({ success: false, error: 'No valid jewellery items found in cart.' });
     }
+
+    const soldOut = await soldOutItem(validatedItems);
+    if (soldOut) return res.status(409).json({ success: false, error: `Sorry, ${soldOut} has just sold out. Please remove it from your bag.` });
 
     const internalOrderId = newOrderId();
     const amountInPaise = Math.round(pricing.grandTotal * 100);
@@ -110,6 +114,7 @@ async function markPaid(order, paymentId, signature, source) {
     razorpayPaymentId: paymentId,
     razorpaySignature: signature || undefined
   });
+  await mailer.orderPaid(order); // never throws; off until RESEND_API_KEY is set
   return { duplicate: false };
 }
 

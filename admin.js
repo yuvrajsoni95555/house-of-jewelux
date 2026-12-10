@@ -2,6 +2,10 @@
    The site is static (GitHub Pages), so the repository is the database: every save is a commit
    through the GitHub API, and GitHub itself enforces who may write (the token's repo permission). */
 (function () {
+  if (!['houseofjewelux.com', 'www.houseofjewelux.com', 'localhost', '127.0.0.1'].includes(location.hostname.toLowerCase())) {
+    document.addEventListener('DOMContentLoaded', () => { document.body.textContent = 'Preview only: admin access is disabled.'; });
+    return;
+  }
   const REPO = 'yuvrajsoni95555/house-of-jewelux';
   const BRANCH = 'main';
   const L = window.AdminLib;

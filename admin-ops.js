@@ -4,6 +4,7 @@
  * existing Products / Design Studio / Media / SEO code. Loaded before admin.js, which picks up HJ_EXTRA_VIEWS. */
 (function () {
   'use strict';
+  if (!['houseofjewelux.com', 'www.houseofjewelux.com', 'localhost', '127.0.0.1'].includes(location.hostname.toLowerCase())) return;
   const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : 'https://houseofjewelux.vercel.app';
   const TOKEN_KEY = 'hj_api_token';
   const ORDER_STATUSES = ['Payment pending', 'Awaiting payment', 'Confirmed', 'Processing', 'Ready to ship', 'Shipped', 'Delivered', 'Cancelled', 'Returned', 'Refunded'];

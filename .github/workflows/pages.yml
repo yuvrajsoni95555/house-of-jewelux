@@ -31,9 +31,11 @@ jobs:
           node-version: 22
       - name: Build static pages, blog and sitemap
         run: node scripts/build_blog.js
+      - name: Stage public site files
+        run: node scripts/prepare-pages.cjs
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: .pages-output
       - id: deployment
         uses: actions/deploy-pages@v5
