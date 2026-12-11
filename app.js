@@ -116,7 +116,7 @@
   }
 
   async function loadProducts() {
-    const cacheBust = 'v=20261211_auth3';
+    const cacheBust = 'v=20261211_qa4';
     // Products and categories come from the site's own data files: the admin saves there, so they are always current,
     // and the page does not wait for the order server (whose copy only updates when it is redeployed).
 
@@ -1441,7 +1441,7 @@
         heroImg = "images/authentic_hero_editorial.jpg";
       } else if (collectionId === 'search') {
         const q = (state.searchQuery || '').toLowerCase();
-        filtered = filtered.filter(p => q && [p.name, p.category, p.metal, p.stone, (p.collections || []).join(' ')].join(' ').toLowerCase().includes(q));
+        filtered = filtered.filter(p => q && wordMatch([p.name, p.category, p.metal, p.stone, (p.collections || []).join(' ')].join(' '), q));
         title = `Search results for “${(state.searchQuery || '').replace(/[&<>"']/g, '')}”`; // query comes from the URL: strip HTML characters
         subtitle = filtered.length ? `${filtered.length} piece${filtered.length === 1 ? '' : 's'} found` : 'No pieces match. Try “ring”, “pearl” or “temple”.';
       } else if (collectionId === 'festive-edit') {
@@ -2102,6 +2102,10 @@
   }
 
   // ==================== VIEW 5: ACCOUNT ====================
+  // Search matches the start of a word, so "ring" finds rings but not earrings
+  const wordMatch = (text, q) => new RegExp('(^|[^a-z0-9])' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(String(text).toLowerCase());
+  console.assert(wordMatch('Solitaire Ring', 'ring') && !wordMatch('Teardrop Earrings', 'ring') && wordMatch('a (b', '(b'), 'wordMatch self-check');
+
   // Sign-in forms: 'login', 'register', or 'password' (a new Google sign-up choosing its password)
   let authMode = 'login';
   let googleSetup = null;
@@ -2488,8 +2492,12 @@
             </p>
           </div>
 
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">3. How to start a return</h3>
+            <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;"><li>Send your order ID to <a href="https://wa.me/916377061020">WhatsApp +91 63770 61020</a> or <a href="mailto:houseofjewelux@gmail.com">houseofjewelux@gmail.com</a>.</li><li>We confirm the return and book a free insured pickup.</li><li><strong>Damaged or wrong item?</strong> Tell us within 48 hours of delivery with photos (an unboxing video helps), and we will replace it or refund you in full.</li></ul>
+          </div>
           <div class="pepite-story-card">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">3. Custom & Bespoke Commissions</h3>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">4. Custom & Bespoke Commissions</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
               Bespoke custom commissions and personalized laser engravings are final sale due to their one-of-a-kind fabrication, but remain covered under our craftsmanship warranty.
             </p>
@@ -2540,22 +2548,36 @@
         badge: "Confidentiality Assured",
         content: `
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">1. Commitment to Discretion</h3>
-            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              House of Jewelux operates with the utmost discretion. We collect only essential information required to fulfill your high-jewellery commissions, provide insured logistics delivery, and maintain your provenance certificate records.
-            </p>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">1. What we collect</h3>
+            <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;"><li><strong>Orders:</strong> your name, phone number, email, delivery address and what you bought.</li><li><strong>Account:</strong> your name, email and password. The password is stored only in scrambled (hashed) form; nobody at House of Jewelux can read it.</li><li><strong>Google sign-in:</strong> only your name and email address from Google. We never see your Google password.</li><li><strong>Consultations and messages:</strong> the details you type into a form or send us on WhatsApp or email.</li></ul>
           </div>
           <div class="pepite-story-card" style="margin-bottom: 2rem;">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">2. 256-Bit SSL/TLS Encryption</h3>
-            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              All data transmitted through our website is secured with bank-grade 256-bit SSL encryption. We follow the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023. We will never sell, lease, or monetize your contact details.
-            </p>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">2. Why we use it</h3>
+            <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;"><li>To make, ship and track your order, and to send order and delivery updates.</li><li>To answer your questions, returns, exchanges and warranty claims.</li><li>To keep your account, wishlist and order history.</li><li>To understand how the website is used so we can improve it (see section 4).</li></ul>
+          </div>
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">3. Payments</h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">Payments are handled by Razorpay, a PCI-DSS compliant, RBI-authorised payment gateway. Your card, UPI and bank details go straight to Razorpay; House of Jewelux never sees or stores your card number or CVV.</p>
+          </div>
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">4. Analytics and cookies</h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">We use Google Analytics and Microsoft Clarity (loaded through Google Tag Manager) to see which pages are visited and how the site is used, for example clicks and scrolling. They may set cookies. They are not used to sell to you elsewhere. Details are in our <a href="/policies/cookies/">Cookie Policy</a>.</p>
+          </div>
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">5. Who we share it with</h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">Only the companies that help us run the shop: our courier partners (to deliver your order), Razorpay (to take payment), our email service (to send order emails) and our hosting and database providers. We never sell, rent or trade your personal data.</p>
+          </div>
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">6. How long we keep it</h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">We keep order records for as long as Indian tax and accounting law requires. Account details are kept until you ask us to delete your account.</p>
+          </div>
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">7. Your rights</h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">Under the Digital Personal Data Protection Act, 2023 you can ask to see, correct or delete your personal data, or withdraw your consent. Email <a href="mailto:houseofjewelux@gmail.com">houseofjewelux@gmail.com</a> and we will reply within 30 days. Complaints can go to our Grievance Officer, whose details are on our <a href="/contact/">Contact page</a>.</p>
           </div>
           <div class="pepite-story-card">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">3. Payment Processing Safety</h3>
-            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              Financial transactions are executed directly via PCI-DSS Level 1 compliant gateways (Razorpay, Stripe, and RBI-regulated BHIM UPI). House of Jewelux never views or stores your credit/debit card numbers or CVV codes.
-            </p>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">8. Security</h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">The whole website runs over encrypted HTTPS. Access to customer records is limited to the people who need it to fulfil your order.</p>
           </div>
         `
       },
@@ -2577,8 +2599,20 @@
             </p>
           </div>
 
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">3. Orders and prices</h3>
+            <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;"><li>Prices are in Indian Rupees and include GST unless shown otherwise.</li><li>An order is confirmed only when payment succeeds and you receive an order confirmation.</li><li>If a price or product detail on the site is clearly wrong, or a piece is out of stock, we may cancel the order and refund you in full.</li><li>Photos are as close to the real piece as we can make them; handmade pieces and natural stones can vary slightly in colour and size.</li></ul>
+          </div>
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">4. Your account</h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">Keep your password private. You are responsible for orders placed from your account. We may close accounts that are used for fraud or abuse.</p>
+          </div>
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">5. Liability</h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">Our liability for any order is limited to the amount you paid for it. Nothing in these terms limits your rights under the Consumer Protection Act, 2019.</p>
+          </div>
           <div class="pepite-story-card">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">3. Governing Law</h3>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">6. Governing Law</h3>
             <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">These terms are governed by the laws of India. Any dispute is subject to the courts at Jaipur, Rajasthan.</p>
           </div>
         `
@@ -2589,10 +2623,8 @@
         badge: "Data Transparency",
         content: `
           <div class="pepite-story-card">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Essential Cookies & Local Preferences</h3>
-            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              We utilize essential local storage and first-party session cookies exclusively to preserve your shopping bag contents, wishlist favorites, and localized currency selection. We also use Google Tag Manager to measure visits and orders, which may set analytics cookies. We do not sell this data. You may clear your browser cookies at any time via your browser settings without affecting checkout integrity.
-            </p>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Cookies and browser storage</h3>
+            <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;"><li><strong>Essential (always on):</strong> your shopping bag, wishlist, currency choice and, when you sign in, a sign-in token, all kept in your own browser so the shop works.</li><li><strong>Analytics:</strong> Google Analytics and Microsoft Clarity, loaded through Google Tag Manager, measure visits and how pages are used. They may set their own cookies.</li><li>We do not sell this data.</li><li>You can clear cookies and site data at any time in your browser settings. Your bag and wishlist on that device will then be emptied.</li></ul>
           </div>
         `
       },
@@ -2678,11 +2710,17 @@
         subtitle: "Protection Against Manufacturing Imperfections",
         badge: "Atelier Craft Covenant",
         content: `
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">1. What is covered</h3>
+            <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;"><li><strong>Plating:</strong> 6 months from delivery. If the plating on a piece wears through or peels with normal wear, we re-plate it free.</li><li><strong>Craftsmanship:</strong> manufacturing defects such as faulty clasps, loose settings or broken prongs found within 6 months of delivery are repaired free, or the piece is replaced if it cannot be repaired.</li></ul>
+          </div>
+          <div class="pepite-story-card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">2. What is not covered</h3>
+            <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;"><li>Damage from accidents, dropping, crushing or pulling.</li><li>Damage from perfume, chemicals, chlorine, sea water or cleaning products (see our <a href="/care-guide/">care guide</a>).</li><li>Lost stones caused by impact, and pieces repaired or altered by anyone other than House of Jewelux.</li><li>Normal signs of wear such as small scratches.</li></ul>
+          </div>
           <div class="pepite-story-card">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">Metal & Setting Integrity</h3>
-            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8;">
-              Every creation forged by our Jaipur artisans carries our craftsmanship warranty against metal porosity, structural clasp defects, and prong security. Our atelier provides dedicated gemstone inspection, setting checks, and professional care support.
-            </p>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-deep-heritage-brown); margin-bottom: 0.75rem;">3. How to claim</h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-muted); line-height: 1.8; margin-bottom: 1rem;">Send your order ID and clear photos of the piece to <a href="https://wa.me/916377061020">WhatsApp +91 63770 61020</a> or <a href="mailto:houseofjewelux@gmail.com">houseofjewelux@gmail.com</a>. We will arrange an insured pickup and return the repaired piece to you.</p>
           </div>
         `
       }
@@ -3553,9 +3591,9 @@
         localStorage.setItem('hj_pincode', state.deliveryPincode);
         updateBadges();
         document.getElementById('pincode-modal').style.display = 'none';
-        alert(`Pincode updated to ${state.deliveryPincode}.`);
+        window.HJ.notify(`Pincode updated to ${state.deliveryPincode}.`);
       } else {
-        alert('Please enter a valid 6-digit Indian PIN code.');
+        window.HJ.notify('Please enter a valid 6-digit Indian PIN code.');
       }
     },
 
@@ -3616,13 +3654,13 @@
       fetch(API_BASE + '/api/cart/validate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: state.cart, couponCode: clean }) })
         .then((r) => r.json())
         .then((d) => {
-          if (!d.success || d.appliedCoupon !== clean) { alert(`Code ${clean} is not valid.`); return; }
+          if (!d.success || d.appliedCoupon !== clean) { window.HJ.notify(`Code ${clean} is not valid.`); return; }
           state.appliedCoupon = clean;
           state.discountAmount = d.discount;
-          alert(`Code ${clean} applied: ${formatPrice(d.discount)} off.`);
+          window.HJ.notify(`Code ${clean} applied: ${formatPrice(d.discount)} off.`);
           renderCheckoutPage(document.getElementById('app-view'));
         })
-        .catch(() => alert('Could not check the code right now. Please try again.'));
+        .catch(() => window.HJ.notify('Could not check the code right now. Please try again.'));
     },
 
     processOrder: async function (e) {
@@ -3712,14 +3750,14 @@
                     customer
                   });
                 } else {
-                  alert(verifyData.error || 'Payment verification failed. Please contact concierge.');
+                  window.HJ.notify(verifyData.error || 'Payment verification failed. Please contact concierge.');
                   if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = 'Complete Acquisition & Pay';
                   }
                 }
               } catch (err) {
-                alert(`Payment verification error: ${err.message}`);
+                window.HJ.notify(`Payment verification error: ${err.message}`);
                 if (submitBtn) {
                   submitBtn.disabled = false;
                   submitBtn.innerHTML = 'Complete Acquisition & Pay';
@@ -3738,7 +3776,7 @@
 
           const rzp = new window.Razorpay(options);
           rzp.on('payment.failed', function (response) {
-            alert(`Payment could not be completed: ${response.error.description}`);
+            window.HJ.notify(`Payment could not be completed: ${response.error.description}`);
             if (submitBtn) {
               submitBtn.disabled = false;
               submitBtn.innerHTML = 'Complete Acquisition & Pay';
@@ -3768,14 +3806,14 @@
           window.HJ.renderOrderSuccessScreen(orderData.order);
         } else {
           const errData = await orderRes.json();
-          alert(errData.error || 'Unable to confirm order.');
+          window.HJ.notify(errData.error || 'Unable to confirm order.');
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = 'Complete Acquisition & Pay';
           }
         }
       } catch (err) {
-        alert(err.message || 'Error communicating with Atelier server.');
+        window.HJ.notify(err.message || 'Error communicating with Atelier server.');
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = 'Complete Acquisition & Pay';
@@ -3799,11 +3837,11 @@
       // Results follow the store you are in (Silver or Gold); one tap searches every store
       const storeNow = state.searchAllStores ? '' : document.body.dataset.store;
       const inStore = storeNow === 'gold' ? isSolidGold : storeNow === 'silver' ? isSilver : () => true;
-      const found = state.products.filter(p => [p.name, p.category, p.metal, p.stone].join(' ').toLowerCase().includes(q));
+      const found = state.products.filter(p => wordMatch([p.name, p.category, p.metal, p.stone].join(' '), q));
       const matches = found.filter(inStore).slice(0, 6);
       const scope = storeNow ? `<p style="font-size: 0.78rem; color: var(--color-taupe); margin: 0 0 0.5rem;">Searching ${storeNow === 'gold' ? 'Gold' : 'Silver'} · <button type="button" style="background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer;" onclick="window.HJ.searchAllStores()">search all stores (${found.length})</button></p>` : '';
       // Like GIVA's suggest box: matching collections first, then pieces, then a link to the full results page
-      const cols = state.categories.filter(c => (c.name || '').toLowerCase().includes(q)).slice(0, 4);
+      const cols = state.categories.filter(c => wordMatch(c.name || '', q)).slice(0, 4);
       const colHtml = cols.length ? `<div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.5rem;">${cols.map(c => `<a href="#collections/${c.id}" onclick="window.HJ.closeCart()" class="payment-pill-badge">${c.name}</a>`).join('')}</div>` : '';
       const allLink = found.length ? `<a href="#search/${encodeURIComponent(q)}" onclick="window.HJ.closeCart()" style="display: block; text-align: center; padding: 0.9rem 0; font-size: 0.8rem; font-weight: 600; text-decoration: underline;">View all ${found.length} results</a>` : '';
       resultsContainer.innerHTML = scope + colHtml + (matches.length ? '' : '<p style="color: var(--color-taupe); text-align: center; padding: 1.5rem;">No pieces found here.</p>') + matches.map(p => `
@@ -3850,7 +3888,7 @@
           feedback.innerHTML = '<span style="color: #ef4444; font-size: 0.85rem;">Please enter a valid email address.</span>';
           feedback.style.display = 'block';
         } else {
-          alert('Please enter a valid email address.');
+          window.HJ.notify('Please enter a valid email address.');
         }
         return;
       }
@@ -3868,7 +3906,7 @@
             feedback.innerHTML = '<span style="color: #2E7D32; font-weight: 600; font-size: 0.85rem;">✦ Welcome to the House of Jewelux Atelier Circle! Use privilege code <strong>FIRSTLUX</strong> for 10% off your first acquisition.</span>';
             feedback.style.display = 'block';
           } else {
-            alert(data.message || 'Welcome to the House of Jewelux Atelier Circle! Privilege code FIRSTLUX active.');
+            window.HJ.notify(data.message || 'Welcome to the House of Jewelux Atelier Circle! Privilege code FIRSTLUX active.');
           }
         }
       } catch (err) {
@@ -3883,7 +3921,7 @@
           feedback.innerHTML = '<span style="color: #2E7D32; font-weight: 600; font-size: 0.85rem;">✦ Welcome to the House of Jewelux Atelier Circle! Use privilege code <strong>FIRSTLUX</strong> for 10% off your first acquisition.</span>';
           feedback.style.display = 'block';
         } else {
-          alert('Welcome to the House of Jewelux Atelier Circle! Privilege code FIRSTLUX active.');
+          window.HJ.notify('Welcome to the House of Jewelux Atelier Circle! Privilege code FIRSTLUX active.');
         }
       }
     },
@@ -3939,7 +3977,7 @@
         edits[id] = el.innerHTML;
       });
       localStorage.setItem('hj_saved_editor_edits', JSON.stringify(edits));
-      alert('✓ Live website edits saved successfully to this browser session!');
+      window.HJ.notify('✓ Live website edits saved successfully to this browser session!');
     },
 
     resetEditorEdits: function () {
@@ -4131,7 +4169,7 @@
       };
 
       if (!payload.fullName || !payload.phone) {
-        alert('Please enter your full name and phone number.');
+        window.HJ.notify('Please enter your full name and phone number.');
         return;
       }
 
@@ -4178,11 +4216,17 @@
     openPatronLoginPopup: function () { window.HJ.openClientLoginPopup(); },
     closePatronLoginPopup: function () { window.HJ.closeClientLoginPopup(); },
 
+    // Messages for the shopper (replaces the browser's alert box); text only, never HTML
+    notify: function (text) {
+      window.HJ.showToast(String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+    },
+
     showToast: function (message) {
       let toast = document.getElementById('hj-toast-notification');
       if (!toast) {
         toast = document.createElement('div');
         toast.id = 'hj-toast-notification';
+        toast.setAttribute('role', 'status'); // read out by screen readers
         toast.style.cssText = 'position: fixed; bottom: 2rem; right: 2rem; background: #1C1417; color: #FFFFFF; padding: 0.9rem 1.6rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.35); border: 1px solid rgba(184, 151, 88, 0.4); z-index: 9999; display: flex; align-items: center; gap: 0.6rem; transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);';
         document.body.appendChild(toast);
       }
@@ -4193,7 +4237,7 @@
       window._hjToastTimer = setTimeout(() => {
         toast.style.transform = 'translateY(100px)';
         toast.style.opacity = '0';
-      }, 3500);
+      }, Math.max(3500, String(message).length * 60)); // longer messages stay longer
     },
 
     isLoggedIn: function () {
@@ -4237,7 +4281,7 @@
       const input = document.getElementById('track-input');
       const val = input ? input.value.trim() : '';
       if (!val) {
-        alert('Please enter your Order ID (e.g. HJ-ORD-2026-7701) or phone number.');
+        window.HJ.notify('Please enter your Order ID (e.g. HJ-ORD-2026-7701) or phone number.');
         return;
       }
 
@@ -4274,15 +4318,9 @@
       }
 
       if (!order) {
-        // Provide mock telemetry for demonstration if valid looking ID
-        const displayId = val.toUpperCase().startsWith('HJ-ORD') ? val.toUpperCase() : `HJ-ORD-2026-7701`;
-        order = {
-          orderId: displayId,
-          orderStatus: 'In Transit via Sequel Insured Logistics',
-          trackingNumber: 'HJ-TRK-892341IN',
-          estimatedDelivery: '2 - 3 Business Days',
-          customer: { name: 'Valued Client', phone: '+91 98765 43210' }
-        };
+        // No made-up status: say we could not find it
+        if (resultBox) resultBox.innerHTML = '<p style="text-align: center; padding: 1.25rem; color: var(--color-espresso);">We could not find that order. Please check the Order ID, or message us on WhatsApp.</p>';
+        return;
       }
 
       if (resultBox) {
@@ -5538,6 +5576,15 @@
     loadSiteContent();
     restoreSavedEdits();
     refreshCustomer();
+    // Escape closes whatever drawer or pop-up is open
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      window.HJ.closeCart();
+      const open = (id) => { const m = document.getElementById(id); return m && getComputedStyle(m).display !== 'none'; };
+      if (open('patron-login-modal')) window.HJ.closeClientLoginPopup();
+      if (open('appointment-modal')) window.HJ.closeAppointmentModal();
+      if (open('track-order-modal')) window.HJ.closeTrackOrderModal();
+    });
     initPatronLoginTrigger();
     if (sessionStorage.getItem('hj_editor_active') === 'true') {
       setTimeout(() => window.HJ.toggleEditorMode(true), 250);

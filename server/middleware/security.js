@@ -21,12 +21,12 @@ function securityHeaders(req, res, next) {
   // Content Security Policy (CSP)
   const csp = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://cdn.razorpay.com https://api.razorpay.com https://cdnjs.cloudflare.com https://accounts.google.com",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://cdn.razorpay.com https://api.razorpay.com https://cdnjs.cloudflare.com https://accounts.google.com https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.cdnfonts.com https://accounts.google.com",
     "font-src 'self' https://fonts.gstatic.com https://fonts.cdnfonts.com data:",
     "img-src 'self' data: blob: https:",
     "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com",
-    "connect-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://lumberjack.razorpay.com https://*.supabase.co https://api.github.com https://houseofjewelux.vercel.app https://accounts.google.com"
+    "connect-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://lumberjack.razorpay.com https://*.supabase.co https://api.github.com https://houseofjewelux.vercel.app https://accounts.google.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms"
   ].join('; ');
 
   res.setHeader('Content-Security-Policy', csp);

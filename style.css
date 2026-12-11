@@ -6919,7 +6919,7 @@ img, video, canvas, svg {
   .blog-grid { grid-template-columns: minmax(0, 1fr); }
   .blog-tools { flex-direction: column; align-items: stretch; }
   .blog-search { max-width: none; flex: none; } /* in a column, a flex-basis would become the height */
-  .blog-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.3rem; }
+  .blog-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.3rem; max-width: 100%; min-width: 0; }
   .blog-chip { flex: none; }
   .blog-prose { font-size: 1rem; }
 }
