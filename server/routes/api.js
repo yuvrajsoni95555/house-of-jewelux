@@ -56,6 +56,10 @@ router.post('/payment/webhook', paymentController.handleWebhook);
 router.post('/auth/register', authController.register);
 router.post('/auth/login', authController.login);
 router.post('/auth/recover-password', authController.recoverPassword);
+router.get('/auth/config', authController.authConfig);
+router.post('/auth/google', authController.googleLogin);
+router.post('/auth/google/password', authController.googleSetPassword);
+router.get('/auth/me', authController.me);
 
 // 4. Appointments & Concierge
 router.post('/appointments', appointmentController.createAppointment);

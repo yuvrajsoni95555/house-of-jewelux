@@ -52,7 +52,7 @@ app.use(express.static(config.rootDir, {
 
 // Rate limiting
 app.use('/api', globalLimiter);
-app.use('/api/auth', authLimiter);
+app.use('/api/auth', (req, res, next) => (req.method === 'GET' ? next() : authLimiter(req, res, next))); // page-load checks (/auth/me, /auth/config) are not login attempts
 app.use('/api/payment', paymentLimiter);
 
 // REST API Router mounted at /api

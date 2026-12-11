@@ -419,6 +419,7 @@ const customers = {
             customerData.createdAt || new Date().toISOString()
           ]
         );
+        return customerData;
       } catch (err) {
         throw err; // no JSON fallback once Postgres is configured
       }
